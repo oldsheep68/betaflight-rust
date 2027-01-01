@@ -1,0 +1,30 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "adcConfig"
+pgn = 510
+version = 0
+registry_order = 21
+c_type = "adcConfig_t"
+length = 1
+element_size = 24
+total_size = 24
+reset = "function"
+reset_fn = "pgResetFn_adcConfig"
+fields = [
+  { offset = 0, name = "vbat.enabled", type = "bool" },
+  { offset = 1, name = "vbat.ioTag", type = "u8" },
+  { offset = 2, name = "vbat.device", type = "i8" },
+  { offset = 3, name = "rssi.enabled", type = "bool" },
+  { offset = 4, name = "rssi.ioTag", type = "u8" },
+  { offset = 5, name = "rssi.device", type = "i8" },
+  { offset = 6, name = "current.enabled", type = "bool" },
+  { offset = 7, name = "current.ioTag", type = "u8" },
+  { offset = 8, name = "current.device", type = "i8" },
+  { offset = 9, name = "external1.enabled", type = "bool" },
+  { offset = 10, name = "external1.ioTag", type = "u8" },
+  { offset = 11, name = "external1.device", type = "i8" },
+  { offset = 12, name = "device", type = "i8" },
+  { offset = 14, name = "vrefIntCalibration", type = "u16" },
+  { offset = 16, name = "tempSensorCalibration1", type = "u16" },
+  { offset = 18, name = "tempSensorCalibration2", type = "u16" },
+  { offset = 20, name = "dmaopt", type = "i8", dim = [3] },
+]

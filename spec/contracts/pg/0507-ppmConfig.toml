@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "ppmConfig"
+pgn = 507
+version = 0
+registry_order = 89
+c_type = "ppmConfig_t"
+length = 1
+element_size = 1
+total_size = 1
+reset = "function"
+reset_fn = "pgResetFn_ppmConfig"
+fields = [
+  { offset = 0, name = "ioTag", type = "u8" },
+]

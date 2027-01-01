@@ -1,0 +1,18 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 11
+pg = "batteryConfig"
+values = [
+  { index = 144, name = "vbat_hysteresis", type = "u8", section = "master", mode = "direct", offset = 7, field = "vbathysteresis", min = 0, max = 250 },
+  { index = 145, name = "current_meter", type = "u8", section = "hardware", mode = "lookup", offset = 4, field = "currentMeterSource", table = 15 },
+  { index = 146, name = "battery_meter", type = "u8", section = "hardware", mode = "lookup", offset = 3, field = "voltageMeterSource", table = 16 },
+  { index = 147, name = "vbat_detect_cell_voltage", type = "u16", section = "master", mode = "direct", offset = 0, field = "vbatnotpresentcellvoltage", min = 0, max = 2000 },
+  { index = 148, name = "use_vbat_alerts", type = "u8", section = "master", mode = "lookup", offset = 5, field = "useVBatAlerts", table = 0 },
+  { index = 149, name = "use_cbat_alerts", type = "u8", section = "master", mode = "lookup", offset = 6, field = "useConsumptionAlerts", table = 0 },
+  { index = 150, name = "vbat_cutoff_percent", type = "u8", section = "master", mode = "direct", offset = 2, field = "lvcPercentage", min = 0, max = 100 },
+  { index = 151, name = "vbat_display_lpf_period", type = "u8", section = "master", mode = "direct", offset = 8, field = "vbatDisplayLpfPeriod", min = 1, max = 255 },
+  { index = 152, name = "vbat_sag_lpf_period", type = "u8", section = "master", mode = "direct", offset = 12, field = "vbatSagLpfPeriod", min = 1, max = 255 },
+  { index = 153, name = "ibat_lpf_period", type = "u8", section = "master", mode = "direct", offset = 9, field = "ibatLpfPeriod", min = 0, max = 255 },
+  { index = 154, name = "vbat_duration_for_warning", type = "u8", section = "master", mode = "direct", offset = 10, field = "vbatDurationForWarning", min = 0, max = 150 },
+  { index = 155, name = "vbat_duration_for_critical", type = "u8", section = "master", mode = "direct", offset = 11, field = "vbatDurationForCritical", min = 0, max = 150 },
+  { index = 163, name = "battery_continue", type = "u8", section = "master", mode = "lookup", offset = 13, field = "isBatteryContinueEnabled", table = 0 },
+]

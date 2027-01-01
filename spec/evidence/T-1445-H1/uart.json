@@ -1,0 +1,975 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "name": "UART1",
+   "ok": true,
+   "soll": "20x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "20x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "UART2",
+   "ok": true,
+   "soll": "20x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "20x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "UART3",
+   "ok": true,
+   "soll": "20x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "20x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "UART4",
+   "ok": true,
+   "soll": "20x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "20x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "UART5",
+   "ok": true,
+   "soll": "nicht vorhanden",
+   "ist": "None"
+  },
+  {
+   "name": "UART6",
+   "ok": true,
+   "soll": "20x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "20x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "Gyro verloren",
+   "ok": true,
+   "soll": "0",
+   "ist": "0"
+  }
+ ],
+ "results": [
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   }
+  }
+ ],
+ "gyro": [
+  [
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 8767,
+    "done": 4742,
+    "aborted": 0,
+    "frames": 4710,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 15,
+    "gyro": "-5,-4,-5",
+    "acc": "-168,-95,2041",
+    "temp": "41",
+    "mid": 311178.2768729765,
+    "duration": 0.05044688901398331
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 9174,
+    "done": 5149,
+    "aborted": 0,
+    "frames": 5091,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 15,
+    "gyro": "-6,-4,-7",
+    "acc": "-168,-93,2043",
+    "temp": "41",
+    "mid": 311178.3273223955,
+    "duration": 0.050442510982975364
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 9580,
+    "done": 5555,
+    "aborted": 0,
+    "frames": 5472,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 15,
+    "gyro": "-8,-3,-4",
+    "acc": "-165,-103,2037",
+    "temp": "41",
+    "mid": 311178.377758259,
+    "duration": 0.050424346001818776
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 9986,
+    "done": 5961,
+    "aborted": 0,
+    "frames": 5853,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 15,
+    "gyro": "-3,-6,-6",
+    "acc": "-170,-91,2040",
+    "temp": "41",
+    "mid": 311178.4282641335,
+    "duration": 0.05058303498663008
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 10393,
+    "done": 6368,
+    "aborted": 0,
+    "frames": 6235,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 15,
+    "gyro": "-9,-4,-5",
+    "acc": "-162,-98,2037",
+    "temp": "41",
+    "mid": 311178.47903376503,
+    "duration": 0.050950937962625176
+   }
+  ],
+  [
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 198148,
+    "done": 194123,
+    "aborted": 0,
+    "frames": 13835,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 19,
+    "gyro": "-6,-5,-7",
+    "acc": "-166,-99,2031",
+    "temp": "41",
+    "mid": 311201.7965203925,
+    "duration": 0.05026704102056101
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 198553,
+    "done": 194528,
+    "aborted": 0,
+    "frames": 14214,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 19,
+    "gyro": "-6,-4,-7",
+    "acc": "-167,-96,2027",
+    "temp": "41",
+    "mid": 311201.84677269054,
+    "duration": 0.050234188965987414
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 198957,
+    "done": 194932,
+    "aborted": 0,
+    "frames": 14592,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 19,
+    "gyro": "-7,-4,-7",
+    "acc": "-164,-100,2029",
+    "temp": "41",
+    "mid": 311201.897012626,
+    "duration": 0.05024323600810021
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 199362,
+    "done": 195337,
+    "aborted": 0,
+    "frames": 14971,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 19,
+    "gyro": "-5,-5,-8",
+    "acc": "-169,-98,2025",
+    "temp": "41",
+    "mid": 311201.947256092,
+    "duration": 0.05023982998682186
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 199766,
+    "done": 195741,
+    "aborted": 0,
+    "frames": 15349,
+    "min_us": 114,
+    "max_us": 135,
+    "dma_us": 19,
+    "gyro": "-7,-4,-4",
+    "acc": "-163,-97,2026",
+    "temp": "41",
+    "mid": 311201.99750117154,
+    "duration": 0.05024768499424681
+   }
+  ]
+ ]
+}

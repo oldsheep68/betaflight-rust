@@ -1,0 +1,19 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "servoConfig"
+pgn = 52
+version = 0
+registry_order = 82
+c_type = "servoConfig_t"
+length = 1
+element_size = 16
+total_size = 16
+reset = "function"
+reset_fn = "pgResetFn_servoConfig"
+fields = [
+  { offset = 0, name = "dev.servoCenterPulse", type = "u16" },
+  { offset = 2, name = "dev.servoPwmRate", type = "u16" },
+  { offset = 4, name = "dev.ioTags", type = "u8", dim = [8] },
+  { offset = 12, name = "servo_lowpass_freq", type = "u16" },
+  { offset = 14, name = "tri_unarmed_servo", type = "u8" },
+  { offset = 15, name = "channelForwardingStartChannel", type = "u8" },
+]

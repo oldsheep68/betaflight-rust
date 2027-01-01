@@ -1,0 +1,250 @@
+vtx_info
+level 1 dBm, power 1 mW
+level 1 dBm, power 1 mW
+level 1 dBm, power 1 mW
+level 1 dBm, power 1 mW
+level 1 dBm, power 1 mW
+level 1 dBm, power 1 mW
+level 1 dBm, power 1 mW
+level 1 dBm, power 1 mW
+
+# 
+resource show all
+Currently active IO resource assignments:
+(reboot to update)
+--------------------
+A00: ADC_BATT
+A01: ADC_CURR
+A02: SERIAL_TX 2
+A03: FREE
+A04: GYRO_CS 1
+A05: SPI_SCK 1
+A06: SPI_SDI 1
+A07: SPI_SDO 1
+A08: BEEPER
+A09: FREE
+A10: FREE
+A11: USB
+A12: USB
+A13: SWD
+A14: SWD
+A15: I2C_SCL 1
+B00: MOTOR 1
+B01: MOTOR 2
+B02: FREE
+B03: SPI_SCK 3
+B04: SPI_SDI 3
+B05: SPI_SDO 3
+B06: MOTOR 3
+B07: I2C_SDA 1
+B08: FREE
+B09: FLASH_CS
+B10: SERIAL_TX 3
+B11: SERIAL_RX 3
+B12: OSD_CS
+B13: SPI_SCK 2
+B14: SPI_SDI 2
+B15: SPI_SDO 2
+C00: FREE
+C01: FREE
+C02: FREE
+C03: FREE
+C04: GYRO_EXTI
+C05: FREE
+C06: FREE
+C07: FREE
+C08: FREE
+C09: FREE
+C10: FREE
+C11: FREE
+C12: FREE
+C13: MOTOR 4
+C14: LED 2
+C15: LED 1
+D00: FREE
+D01: FREE
+D02: FREE
+D03: FREE
+D04: FREE
+D05: FREE
+D06: FREE
+D07: FREE
+D08: FREE
+D09: FREE
+D10: FREE
+D11: FREE
+D12: FREE
+D13: FREE
+D14: FREE
+D15: FREE
+E00: FREE
+E01: FREE
+E02: FREE
+E03: FREE
+E04: FREE
+E05: FREE
+E06: FREE
+E07: FREE
+E08: FREE
+E09: FREE
+E10: FREE
+E11: FREE
+E12: FREE
+E13: FREE
+E14: FREE
+E15: FREE
+F00: FREE
+F01: FREE
+F02: FREE
+F03: FREE
+F04: FREE
+F05: FREE
+F06: FREE
+F07: FREE
+F08: FREE
+F09: FREE
+F10: FREE
+F11: FREE
+F12: FREE
+F13: FREE
+F14: FREE
+F15: FREE
+
+Currently active Timers:
+-----------------------
+TIM1: FREE
+TIM2: FREE
+TIM3: FREE
+TIM4: FREE
+TIM5: FREE
+TIM6: FREE
+TIM7: FREE
+TIM8:
+    CH1 : DSHOT_BITBANG 2
+    CH2 : DSHOT_BITBANG 3
+TIM15: FREE
+TIM16: FREE
+TIM17: FREE
+TIM20: FREE
+
+Currently active DMA:
+--------------------
+DMA1 Channel 1: DSHOT_BITBANG 2
+DMA1 Channel 2: DSHOT_BITBANG 3
+DMA1 Channel 3: FREE
+DMA1 Channel 4: FREE
+DMA1 Channel 5: FREE
+DMA1 Channel 6: FREE
+DMA1 Channel 7: ADC 1
+DMA1 Channel 8: FREE
+DMA2 Channel 1: SPI_SDI 3
+DMA2 Channel 2: SPI_SDO 3
+DMA2 Channel 3: SPI_SDO 2
+DMA2 Channel 4: SPI_SDI 2
+DMA2 Channel 5: FREE
+DMA2 Channel 6: SPI_SDI 1
+DMA2 Channel 7: SPI_SDO 1
+DMA2 Channel 8: FREE
+
+# 
+get vtx
+osd_vtx_channel_pos = 2081
+Allowed range: 0 - 65535
+Default value: 341
+
+osd_sys_vtx_voltage_pos = 341
+Allowed range: 0 - 65535
+
+osd_sys_vtx_dvr_pos = 341
+Allowed range: 0 - 65535
+
+osd_sys_vtx_temp_pos = 341
+Allowed range: 0 - 65535
+
+vtx_band = 5
+Allowed range: 0 - 8
+Default value: 0
+
+vtx_channel = 4
+Allowed range: 0 - 8
+Default value: 0
+
+vtx_power = 2
+Allowed range: 0 - 7
+Default value: 0
+
+vtx_low_power_disarm = OFF
+Allowed values: OFF, ON, UNTIL_FIRST_ARM
+
+vtx_softserial_alt = OFF
+Allowed values: OFF, ON
+
+vtx_freq = 5769
+Allowed range: 0 - 5999
+Default value: 0
+
+vtx_pit_mode_freq = 0
+Allowed range: 0 - 5999
+
+vtx_halfduplex = ON
+Allowed values: OFF, ON
+
+# 
+get osd_displayport
+osd_displayport_device = AUTO
+Allowed values: NONE, AUTO, MAX7456, MSP, FRSKYOSD
+Default value: MSP
+
+# 
+get vcd
+vcd_video_system = AUTO
+Allowed values: AUTO, PAL, NTSC, HD
+Default value: HD
+
+vcd_h_offset = 0
+Allowed range: -32 - 31
+
+vcd_v_offset = 0
+Allowed range: -15 - 16
+
+# 
+get max7456
+max7456_clock = NOMINAL
+Allowed values: HALF, NOMINAL, DOUBLE
+
+max7456_spi_bus = 2
+Allowed range: 0 - 4
+
+max7456_preinit_opu = OFF
+Allowed values: OFF, ON
+
+displayport_max7456_col_adjust = 0
+Allowed range: -6 - 0
+
+displayport_max7456_row_adjust = 0
+Allowed range: -3 - 0
+
+displayport_max7456_inv = OFF
+Allowed values: OFF, ON
+
+displayport_max7456_blk = 0
+Allowed range: 0 - 3
+
+displayport_max7456_wht = 2
+Allowed range: 0 - 3
+
+# 
+vtxtable
+vtxtable bands 6
+vtxtable channels 8
+vtxtable band 1 BOSCAM_A A FACTORY 5865 5845 5825 5805 5785 5765 5745 5725
+vtxtable band 2 BOSCAM_B B FACTORY 5733 5752 5771 5790 5809 5828 5847 5866
+vtxtable band 3 BOSCAM_E E FACTORY 5705 5685 5665 5645 5885 5905 5925 5945
+vtxtable band 4 FATSHARK F FACTORY 5740 5760 5780 5800 5820 5840 5860 5880
+vtxtable band 5 RACEBAND R FACTORY 5658 5695 5732 5769 5806 5843 5880 5917
+vtxtable band 6 LOWRACE  L FACTORY 5362 5399 5436 5473 5510 5547 5584 5621
+vtxtable powerlevels 5
+vtxtable powervalues 1 2 3 4 0
+vtxtable powerlabels 25 100 200 400 PIT
+
+# 

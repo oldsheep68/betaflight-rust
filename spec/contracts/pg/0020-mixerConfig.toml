@@ -1,0 +1,24 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "mixerConfig"
+pgn = 20
+version = 2
+registry_order = 55
+c_type = "mixerConfig_t"
+length = 1
+element_size = 16
+total_size = 16
+reset = "function"
+reset_fn = "pgResetFn_mixerConfig"
+fields = [
+  { offset = 0, name = "mixerMode", type = "u8" },
+  { offset = 1, name = "yaw_motors_reversed", type = "bool" },
+  { offset = 2, name = "crashflip_motor_percent", type = "u8" },
+  { offset = 3, name = "crashflip_rate", type = "u8" },
+  { offset = 4, name = "crashflip_auto_rearm", type = "bool" },
+  { offset = 5, name = "mixer_type", type = "u8" },
+  { offset = 6, name = "rpm_limit", type = "bool" },
+  { offset = 8, name = "rpm_limit_p", type = "u16" },
+  { offset = 10, name = "rpm_limit_i", type = "u16" },
+  { offset = 12, name = "rpm_limit_d", type = "u16" },
+  { offset = 14, name = "rpm_limit_value", type = "u16" },
+]

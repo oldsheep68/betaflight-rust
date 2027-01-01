@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "rxFailsafeChannelConfigs"
+pgn = 43
+version = 0
+registry_order = 13
+c_type = "rxFailsafeChannelConfig_t"
+length = 18
+element_size = 2
+total_size = 36
+reset = "function"
+reset_fn = "pgResetFn_rxFailsafeChannelConfigs"
+fields = [
+  { offset = 0, name = "mode", type = "u8" },
+  { offset = 1, name = "step", type = "u8" },
+]

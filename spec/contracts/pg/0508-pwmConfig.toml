@@ -1,0 +1,18 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "pwmConfig"
+pgn = 508
+version = 0
+registry_order = 90
+c_type = "pwmConfig_t"
+length = 1
+element_size = 9
+total_size = 9
+reset = "function"
+reset_fn = "pgResetFn_pwmConfig"
+fields = [
+  { offset = 0, name = "ioTags", type = "u8", dim = [8] },
+  { offset = 8, name = "inputFilteringMode", type = "u8", enum = "inputFilteringMode_e" },
+]
+[enums.inputFilteringMode_e]
+INPUT_FILTERING_DISABLED = 0
+INPUT_FILTERING_ENABLED = 1

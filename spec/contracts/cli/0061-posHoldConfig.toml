@@ -1,0 +1,9 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 61
+pg = "posHoldConfig"
+values = [
+  { index = 252, name = "pos_hold_deadband", type = "u8", section = "master", mode = "direct", offset = 0, field = "deadband", min = 0, max = 50 },
+  { index = 253, name = "poshold_position_source", type = "u8", section = "master", mode = "lookup", offset = 1, field = "positionSource", table = 37 },
+  { index = 254, name = "poshold_opticalflow_quality_min", type = "u8", section = "master", mode = "direct", offset = 2, field = "opticalflowQualityMin", min = 0, max = 100 },
+  { index = 255, name = "poshold_opticalflow_max_range", type = "u16", section = "master", mode = "direct", offset = 4, field = "opticalflowMaxRange", min = 50, max = 1000 },
+]

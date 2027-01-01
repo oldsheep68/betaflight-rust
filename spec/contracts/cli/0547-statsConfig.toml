@@ -1,0 +1,11 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 547
+pg = "statsConfig"
+values = [
+  { index = 661, name = "stats_min_armed_time_s", type = "i8", section = "master", mode = "direct", offset = 12, field = "stats_min_armed_time_s", min = -1, max = 127 },
+  { index = 662, name = "stats_total_flights", type = "u32", section = "master", mode = "direct", offset = 0, field = "stats_total_flights", min = 0, max = 4294967295 },
+  { index = 663, name = "stats_total_time_s", type = "u32", section = "master", mode = "direct", offset = 4, field = "stats_total_time_s", min = 0, max = 4294967295 },
+  { index = 664, name = "stats_total_dist_m", type = "u32", section = "master", mode = "direct", offset = 8, field = "stats_total_dist_m", min = 0, max = 4294967295 },
+  { index = 665, name = "stats_save_move_limit", type = "u8", section = "master", mode = "direct", offset = 20, field = "statsSaveMoveLimit", min = 0, max = 255 },
+  { index = 666, name = "stats_mah_used", type = "u32", section = "master", mode = "direct", offset = 16, field = "stats_mah_used", min = 0, max = 4294967295 },
+]

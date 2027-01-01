@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "pinioConfig"
+pgn = 529
+version = 0
+registry_order = 91
+c_type = "pinioConfig_t"
+length = 1
+element_size = 8
+total_size = 8
+reset = "function"
+reset_fn = "pgResetFn_pinioConfig"
+fields = [
+  { offset = 0, name = "ioTag", type = "u8", dim = [4] },
+  { offset = 4, name = "config", type = "u8", dim = [4] },
+]

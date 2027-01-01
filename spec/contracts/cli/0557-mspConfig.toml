@@ -1,0 +1,12 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 557
+pg = "mspConfig"
+values = [
+  { index = 645, name = "serialmsp_halfduplex", type = "u8", section = "master", mode = "lookup", offset = 0, field = "halfDuplex", table = 0 },
+  { index = 646, name = "msp_1_uart", type = "i8", section = "master", mode = "identifier", offset = 1, field = "msp_uart", identifier_kind = 0 },
+  { index = 647, name = "msp_1_baud", type = "u8", section = "master", mode = "lookup", offset = 4, field = "msp_baud", table = 68 },
+  { index = 648, name = "msp_2_uart", type = "i8", section = "master", mode = "identifier", offset = 2, field = "", identifier_kind = 0 },
+  { index = 649, name = "msp_2_baud", type = "u8", section = "master", mode = "lookup", offset = 5, field = "", table = 68 },
+  { index = 650, name = "msp_3_uart", type = "i8", section = "master", mode = "identifier", offset = 3, field = "", identifier_kind = 0 },
+  { index = 651, name = "msp_3_baud", type = "u8", section = "master", mode = "lookup", offset = 6, field = "", table = 68 },
+]

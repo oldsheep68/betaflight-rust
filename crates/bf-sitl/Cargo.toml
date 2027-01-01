@@ -1,0 +1,14 @@
+[package]
+name = "bf-sitl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bf-cli.workspace = true
+bf-common.workspace = true
+bf-config.workspace = true
+bf-core.workspace = true
+bf-hal-api.workspace = true
+bf-msp.workspace = true

@@ -1,0 +1,14 @@
+uart_test
+runs = 1
+uart1 = 0,4688,0,0,1000
+uart2 = 0,4688,0,0,1000
+uart3 = 0,4688,0,0,1000
+uart4 = 0,4688,0,0,1000
+uart5 = NONE
+uart6 = 0,4688,0,0,1000
+
+# 
+uart_test start
+start = OK
+
+# 

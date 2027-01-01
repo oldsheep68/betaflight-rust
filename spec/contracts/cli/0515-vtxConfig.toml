@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 515
+pg = "vtxConfig"
+values = [
+  { index = 578, name = "vtx_halfduplex", type = "u8", section = "master", mode = "lookup", offset = 60, field = "halfDuplex", table = 0 },
+]

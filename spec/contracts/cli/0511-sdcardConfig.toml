@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 511
+pg = "sdcardConfig"
+values = [
+  { index = 432, name = "sdcard_detect_inverted", type = "u8", section = "hardware", mode = "lookup", offset = 3, field = "cardDetectInverted", table = 0 },
+  { index = 433, name = "sdcard_mode", type = "u8", section = "hardware", mode = "lookup", offset = 4, field = "mode", table = 48 },
+]

@@ -1,0 +1,68 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "autopilotConfig"
+pgn = 60
+version = 13
+registry_order = 48
+c_type = "autopilotConfig_t"
+length = 1
+element_size = 86
+total_size = 86
+reset = "template"
+reset_bytes = "0700fb044c046c071e1e1e1e1e1e1e1e1e1e1e0a3232f401f401c80032003200dc00b801fa00fa000c00c409dc05001e96002c010803e803d007320a0100c8000a32640001001400e803102710270805000000000000"
+fields = [
+  { offset = 0, name = "landingAltitudeM", type = "u8" },
+  { offset = 2, name = "hoverThrottle", type = "u16" },
+  { offset = 4, name = "throttleMin", type = "u16" },
+  { offset = 6, name = "throttleMax", type = "u16" },
+  { offset = 8, name = "altitudeP", type = "u8" },
+  { offset = 9, name = "altitudeI", type = "u8" },
+  { offset = 10, name = "altitudeD", type = "u8" },
+  { offset = 11, name = "altitudeA", type = "u8" },
+  { offset = 12, name = "altitudeF", type = "u8" },
+  { offset = 13, name = "positionP", type = "u8" },
+  { offset = 14, name = "positionI", type = "u8" },
+  { offset = 15, name = "positionD", type = "u8" },
+  { offset = 16, name = "positionA", type = "u8" },
+  { offset = 17, name = "positionF", type = "u8" },
+  { offset = 18, name = "positionCutoff", type = "u8" },
+  { offset = 19, name = "stopThreshold", type = "u8" },
+  { offset = 20, name = "maxAngle", type = "u8" },
+  { offset = 21, name = "velocityDragCoeff", type = "u8" },
+  { offset = 22, name = "maxVelocity", type = "u16" },
+  { offset = 24, name = "waypointArrivalRadius", type = "u16" },
+  { offset = 26, name = "waypointHoldRadius", type = "u16" },
+  { offset = 28, name = "stickDeadband", type = "u16" },
+  { offset = 30, name = "throttleDeadband", type = "u16" },
+  { offset = 32, name = "navCornerSpeed", type = "u16" },
+  { offset = 34, name = "navCornerDeltaV", type = "u16" },
+  { offset = 36, name = "navDecel", type = "u16" },
+  { offset = 38, name = "navAccel", type = "u16" },
+  { offset = 40, name = "navCarrotLeadTime", type = "u8" },
+  { offset = 42, name = "navCarrotLeadMax", type = "u16" },
+  { offset = 44, name = "navPreturnDist", type = "u16" },
+  { offset = 46, name = "yawMode", type = "u8" },
+  { offset = 47, name = "yawP", type = "u8" },
+  { offset = 48, name = "maxYawRate", type = "u8" },
+  { offset = 50, name = "minForwardVelocity", type = "u16" },
+  { offset = 52, name = "velocityBuildupMaxPitch", type = "u8" },
+  { offset = 53, name = "maxTurnRate", type = "u8" },
+  { offset = 54, name = "holdOrbitRadius", type = "u16" },
+  { offset = 56, name = "holdFigure8Width", type = "u16" },
+  { offset = 58, name = "landingDescentRate", type = "u8" },
+  { offset = 59, name = "landingDetectionTime", type = "u8" },
+  { offset = 60, name = "landingSpiralEnable", type = "u8" },
+  { offset = 62, name = "landingSpiralRadius", type = "u16" },
+  { offset = 64, name = "landingSpiralRate", type = "u8" },
+  { offset = 65, name = "landingVelocityThreshold", type = "u8" },
+  { offset = 66, name = "landingThrottleThreshold", type = "u16" },
+  { offset = 68, name = "l1Enable", type = "u8" },
+  { offset = 70, name = "l1Period", type = "u16" },
+  { offset = 72, name = "l1MinLookahead", type = "u16" },
+  { offset = 74, name = "l1MaxLookahead", type = "u16" },
+  { offset = 76, name = "l1MaxCrossTrackError", type = "u16" },
+  { offset = 78, name = "l1TurnRate", type = "u8" },
+  { offset = 79, name = "minNavAltitudeM", type = "u8" },
+  { offset = 80, name = "rxLossPolicy", type = "u8" },
+  { offset = 82, name = "maxDistanceFromHomeM", type = "u16" },
+  { offset = 84, name = "geofenceAction", type = "u8" },
+]

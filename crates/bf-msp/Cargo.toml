@@ -1,0 +1,15 @@
+[package]
+name = "bf-msp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bf-common.workspace = true
+bf-config.workspace = true
+libm.workspace = true
+
+[dev-dependencies]
+toml.workspace = true
+bf-oracle-fc.workspace = true

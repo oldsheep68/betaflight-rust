@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "escSerialConfig"
+pgn = 521
+version = 0
+registry_order = 95
+c_type = "escSerialConfig_t"
+length = 1
+element_size = 1
+total_size = 1
+reset = "template"
+reset_bytes = "00"
+fields = [
+  { offset = 0, name = "ioTag", type = "u8" },
+]

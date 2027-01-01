@@ -1,0 +1,27 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 5
+pg = "blackboxConfig"
+values = [
+  { index = 85, name = "blackbox_sample_rate", type = "u8", section = "master", mode = "lookup", offset = 4, field = "sample_rate", table = 14 },
+  { index = 86, name = "blackbox_device", type = "u8", section = "hardware", mode = "lookup", offset = 5, field = "device", table = 12 },
+  { index = 87, name = "blackbox_disable_pids", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 0 },
+  { index = 88, name = "blackbox_disable_rc", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 1 },
+  { index = 89, name = "blackbox_disable_setpoint", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 2 },
+  { index = 90, name = "blackbox_disable_bat", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 3 },
+  { index = 91, name = "blackbox_disable_mag", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 4 },
+  { index = 92, name = "blackbox_disable_alt", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 5 },
+  { index = 93, name = "blackbox_disable_rssi", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 6 },
+  { index = 94, name = "blackbox_disable_gyro", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 7 },
+  { index = 95, name = "blackbox_disable_gyrounfilt", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 14 },
+  { index = 96, name = "blackbox_disable_acc", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 9 },
+  { index = 97, name = "blackbox_disable_attitude", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 8 },
+  { index = 98, name = "blackbox_disable_debug", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 10 },
+  { index = 99, name = "blackbox_disable_motors", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 11 },
+  { index = 100, name = "blackbox_disable_servos", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 15 },
+  { index = 101, name = "blackbox_disable_rpm", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 13 },
+  { index = 102, name = "blackbox_disable_gps", type = "u32", section = "master", mode = "bitset", offset = 0, field = "fields_disabled_mask", bit = 12 },
+  { index = 103, name = "blackbox_mode", type = "u8", section = "master", mode = "lookup", offset = 6, field = "mode", table = 13 },
+  { index = 104, name = "blackbox_high_resolution", type = "u8", section = "master", mode = "lookup", offset = 7, field = "high_resolution", table = 0 },
+  { index = 105, name = "blackbox_uart", type = "i8", section = "master", mode = "identifier", offset = 8, field = "blackbox_uart", identifier_kind = 0 },
+  { index = 106, name = "blackbox_baud", type = "u8", section = "master", mode = "lookup", offset = 9, field = "blackbox_baud", table = 68 },
+]

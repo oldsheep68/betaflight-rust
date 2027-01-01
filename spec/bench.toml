@@ -1,0 +1,50 @@
+[[setup]]
+id = "bench-f405"
+target = "fc-f405"
+probe = "keine; Flashen über USB-DFU 0483:df11 mit dfu-util"
+lock = "fc-f405"
+supply = "5 V über USB. Akku abgeklemmt, Propeller entfernt."
+hazard = "none"
+safe_state = "USB abgezogen"
+restore = "Originalfirmware und 'diff all' aus T-005 zurückspielen"
+wiring = ["FC-USB direkt am PC, ohne Verteiler"]
+
+[[setup.instrument]]
+id = "pc-usb"
+kind = "PC als USB-Gegenstelle: spec/tools/fcio.py, lsusb, dfu-util"
+resolution = "1 ms"
+
+[[setup.instrument]]
+id = "pc-clock"
+kind = "Monotone Uhr des PCs, unabhängig vom Prüfling"
+resolution = "1 ms, über 60 s 0,002 %"
+
+# Am selben PC steckt zeitweise ein STM32G431-ESC-Board an einem ST-Link (0483:374b). Es gehört zu einem anderen
+# Vorhaben und ist TABU: kein st-flash, st-info, openocd, probe-rs, keine Verbindung zu seiner seriellen Schnittstelle.
+[[setup]]
+id = "bench-bp"
+target = "bp-f411"
+probe = "keine; Flashen nur über USB-DFU 0483:df11 mit hil/dfu_flash.py --board STM32F411"
+lock = "bp-f411"
+supply = "5 V über USB. Keine weiteren Leitungen am Board."
+hazard = "none"
+safe_state = "USB abgezogen"
+restore = "nicht nötig, Testboard. Vergleichsfirmware: hil/build_c_blackpill.sh"
+# Am USB-Verteiler meldete sich der ROM-Bootloader dieses Boards nicht, direkt am PC schon.
+# Dort blieben nach einem Neustart auch Antworten der Firmware liegen (T-470), direkt am PC nicht.
+# Das Board kam mit Schreibschutz auf den Sektoren 6 und 7: dfu-util meldete Erfolg, gelöscht wurde nichts. Am 2026-12-28
+# aufgehoben (FLASH_OPTCR = 0x0FFFAAED). Beim ersten Versuch entstand dabei Leseschutz Stufe 1. Option Bytes nur mit Freigabe
+# des Nutzers ändern, und bis zum Ende des Vorgangs nicht zugreifen oder zurücksetzen.
+wiring = ["USB-C der Black Pill direkt am PC, ohne Verteiler", "Logic Analyzer FX2, GND an GND: D0 PA8 (Motor 1), D1 PA9 (Motor 2), D2 PA10 (Motor 3), D3 PB0 (Motor 4), D4 PA2 (UART2 TX), D5 PC13 (LED), D6 und D7 frei", "Brücke PA2 an PA3"]
+# Verdrahtung prüfen: firmware/f411/examples/pin_test.rs. Rechtecke mit 1000, 2000, 4000, 500, 250 Hz an D0 bis D4, D5 zeigt
+# den Pegel von PA3 (250 Hz, wenn die Brücke sitzt). Am 2026-12-30 so gemessen.
+
+[[setup.instrument]]
+id = "pc-usb"
+kind = "PC als USB-Gegenstelle: hil/fc_app.py, hil/usb_echo.py, lsusb, dfu-util"
+resolution = "1 ms"
+
+[[setup.instrument]]
+id = "pc-clock"
+kind = "Monotone Uhr des PCs, unabhängig vom Prüfling"
+resolution = "1 ms, über 60 s 0,002 %"

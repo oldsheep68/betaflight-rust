@@ -1,0 +1,14 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 259
+pg = "vtxSettingsConfig"
+values = [
+  { index = 569, name = "vtx_band", type = "u8", section = "master", mode = "direct", offset = 0, field = "band", min = 0, max = 8 },
+  { index = 570, name = "vtx_channel", type = "u8", section = "master", mode = "direct", offset = 1, field = "channel", min = 0, max = 8 },
+  { index = 571, name = "vtx_power", type = "u8", section = "master", mode = "direct", offset = 2, field = "power", min = 0, max = 8 },
+  { index = 572, name = "vtx_low_power_disarm", type = "u8", section = "master", mode = "lookup", offset = 8, field = "lowPowerDisarm", table = 47 },
+  { index = 573, name = "vtx_softserial_alt", type = "u8", section = "master", mode = "lookup", offset = 9, field = "softserialAlt", table = 0 },
+  { index = 574, name = "vtx_type", type = "u8", section = "master", mode = "lookup", offset = 10, field = "vtx_type", table = 60 },
+  { index = 575, name = "vtx_uart", type = "i8", section = "master", mode = "identifier", offset = 11, field = "vtx_uart", identifier_kind = 0 },
+  { index = 576, name = "vtx_freq", type = "u16", section = "master", mode = "direct", offset = 4, field = "freq", min = 0, max = 5999 },
+  { index = 577, name = "vtx_pit_mode_freq", type = "u16", section = "master", mode = "direct", offset = 6, field = "pitModeFreq", min = 0, max = 5999 },
+]

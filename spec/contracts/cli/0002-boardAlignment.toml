@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 2
+pg = "boardAlignment"
+values = [
+  { index = 132, name = "align_board_roll", type = "i16", section = "master", mode = "direct", offset = 0, field = "rollDegrees", min = -180, max = 360 },
+  { index = 133, name = "align_board_pitch", type = "i16", section = "master", mode = "direct", offset = 4, field = "pitchDegrees", min = -180, max = 360 },
+  { index = 134, name = "align_board_yaw", type = "i16", section = "master", mode = "direct", offset = 8, field = "yawDegrees", min = -180, max = 360 },
+]

@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "currentSensorVirtualConfig"
+pgn = 257
+version = 0
+registry_order = 71
+c_type = "currentSensorVirtualConfig_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "zero"
+fields = [
+  { offset = 0, name = "scale", type = "i16" },
+  { offset = 2, name = "offset", type = "u16" },
+]

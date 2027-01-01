@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 517
+pg = "escSensorConfig"
+values = [
+  { index = 595, name = "esc_sensor_halfduplex", type = "u8", section = "master", mode = "lookup", offset = 0, field = "halfDuplex", table = 0 },
+  { index = 596, name = "esc_sensor_current_offset", type = "u16", section = "master", mode = "direct", offset = 2, field = "offset", min = 0, max = 16000 },
+  { index = 597, name = "esc_sensor_uart", type = "i8", section = "master", mode = "identifier", offset = 4, field = "esc_sensor_uart", identifier_kind = 0 },
+]

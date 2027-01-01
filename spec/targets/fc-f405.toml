@@ -1,0 +1,429 @@
+# Pilot: JHEF405PRO (JHEF) mit STM32F405, loses Board. T-005 am 2026-12-29: ICM42688P, DPS310, MAX7456, 8 MB Flash, Betaflight 4.5.1.
+# Nur die in der Pilotphase benutzte Belegung. LED PC14 laut ref/config/configs/JHEF/JHEF405PRO/config.h.
+id = "fc-f405"
+kind = "product"
+chip = "STM32F405RGTx"
+silicon_rev = "nicht gelesen"
+rust_target = "thumbv7em-none-eabihf"
+hal = "stm32-metapac, Feature stm32f405rg"
+clock_hz = 168_000_000
+clock_source = "HSE 8 MHz über PLL (A-01, bestätigt in T-005)"
+docs = ["RM0090", "Datenblatt STM32F405/407", "Errata ES0182", "ref/betaflight"]
+
+[budget]
+flash_kib = 200
+ram_kib = 64
+cpu_percent = 50
+
+[[pin]]
+pin = "PA11"
+signal = "USB_DM"
+function = "OTG_FS_DM, AF10"
+reset_state = "Eingang"
+owner = "usb"
+source = "src/platform/STM32/vcpf4/usb_bsp.c:76"
+
+[[pin]]
+pin = "PA12"
+signal = "USB_DP"
+function = "OTG_FS_DP, AF10"
+reset_state = "Eingang"
+owner = "usb"
+source = "src/platform/STM32/vcpf4/usb_bsp.c:76"
+
+[[pin]]
+pin = "PC14"
+signal = "LED"
+function = "GPIO, nur mit niedriger Flankensteilheit treiben"
+reset_state = "Eingang"
+owner = "led"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h, LED0_PIN"
+
+[[pin]]
+pin = "PA5"
+signal = "SPI1_SCK"
+function = "SPI1, AF5"
+reset_state = "Eingang"
+owner = "gyro"
+source = "ref/betaflight/src/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PA6"
+signal = "SPI1_SDI"
+function = "SPI1, AF5"
+reset_state = "Eingang"
+owner = "gyro"
+source = "ref/betaflight/src/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PA7"
+signal = "SPI1_SDO"
+function = "SPI1, AF5"
+reset_state = "Eingang"
+owner = "gyro"
+source = "ref/betaflight/src/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PB12"
+signal = "GYRO_CS"
+function = "GPIO, Ausgang, Ruhe high"
+reset_state = "Eingang"
+owner = "gyro"
+source = "ref/betaflight/src/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PB13"
+signal = "GYRO_EXTI"
+function = "GPIO-Eingang, EXTI13, steigende Flanke"
+reset_state = "Eingang"
+owner = "gyro"
+source = "ref/betaflight/src/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PB8"
+signal = "I2C1_SCL"
+function = "I2C1, AF4, Open-Drain, Pull-up auf dem Board"
+reset_state = "Eingang"
+owner = "i2c1"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h:66"
+
+[[pin]]
+pin = "PB9"
+signal = "I2C1_SDA"
+function = "I2C1, AF4, Open-Drain, Pull-up auf dem Board"
+reset_state = "Eingang"
+owner = "i2c1"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h:67"
+
+[[peripheral]]
+name = "I2C1"
+config = "Master, 7-Bit-Adressen, 800 kHz (CCR 17, TRISE 13 bei PCLK1 42 MHz)"
+owner = "i2c1"
+source = "src/platform/STM32/bus_i2c_stm32f4xx.c:434"
+
+[[irq]]
+vector = "I2C1_EV"
+priority = 0
+max_us = 3
+owner = "i2c1"
+source = "src/main/drivers/nvic.h:96, NVIC_PRIO_I2C_EV"
+
+[[irq]]
+vector = "I2C1_ER"
+priority = 0
+max_us = 3
+owner = "i2c1"
+source = "src/main/drivers/nvic.h:95, NVIC_PRIO_I2C_ER"
+
+[[pin]]
+pin = "PC10"
+signal = "SPI3_SCK"
+function = "SPI3, AF6"
+reset_state = "Eingang"
+owner = "spi3"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PC11"
+signal = "SPI3_SDI"
+function = "SPI3, AF6"
+reset_state = "Eingang"
+owner = "spi3"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PC12"
+signal = "SPI3_SDO"
+function = "SPI3, AF6"
+reset_state = "Eingang"
+owner = "spi3"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PB3"
+signal = "FLASH_CS"
+function = "GPIO, Ausgang, Ruhe high"
+reset_state = "Eingang"
+owner = "spi3"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PB14"
+signal = "OSD_CS"
+function = "GPIO, Ausgang, Ruhe high"
+reset_state = "Eingang"
+owner = "spi3"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[peripheral]]
+name = "SPI3"
+config = "Master, Betriebsart 3, 8 Bit, bis 21 MHz (APB1 42 MHz, Teiler 2), ohne DMA"
+owner = "spi3"
+source = "src/platform/STM32/bus_spi_stdperiph.c:45"
+
+[[pin]]
+pin = "PC3"
+signal = "ADC_VBAT"
+function = "ADC1 Kanal 13, analog ohne Widerstand"
+reset_state = "Eingang"
+owner = "adc"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PC2"
+signal = "ADC_CURR"
+function = "ADC1 Kanal 12, analog ohne Widerstand"
+reset_state = "Eingang"
+owner = "adc"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PC0"
+signal = "ADC_RSSI"
+function = "ADC1 Kanal 10, analog ohne Widerstand"
+reset_state = "Eingang"
+owner = "adc"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[peripheral]]
+name = "ADC1"
+config = "12 Bit, 10,5 MHz, fortlaufend, 480 Takte je Kanal; interne Kanäle 16 und 17 als eingeschobene Gruppe mit 1 Hz"
+owner = "adc"
+source = "src/platform/STM32/adc_stm32f4xx.c"
+
+[[dma]]
+controller = "DMA2"
+channel = "Stream0"
+request = "ADC1, Kanal 0"
+mode = "im Kreis, bis 4 Halbworte, Priorität hoch"
+memory = "SRAM ab 0x20000000, nicht CCM"
+owner = "adc"
+source = "src/platform/STM32/dma_reqmap_mcu.c, ADC1_DMA_OPT 0 des Boards"
+
+[[pin]]
+pin = "PB6"
+signal = "UART1_TX"
+function = "USART1, AF7, Pull-up"
+reset_state = "Eingang"
+owner = "uart1"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PA10"
+signal = "UART1_RX"
+function = "USART1, AF7, Pull-up"
+reset_state = "Eingang"
+owner = "uart1"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[peripheral]]
+name = "USART1"
+config = "16-fache Abtastung, APB2 84 MHz, Interrupt je Byte, ohne DMA"
+owner = "uart1"
+source = "src/platform/STM32/serial_uart_stm32f4xx.c"
+
+[[irq]]
+vector = "USART1"
+priority = 5
+max_us = 2
+owner = "uart1"
+source = "src/main/drivers/nvic.h, NVIC_PRIO_SERIALUART1"
+
+[[pin]]
+pin = "PD5"
+signal = "UART2_TX"
+function = "USART2, AF7, Pull-up"
+reset_state = "Eingang"
+owner = "uart2"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PD6"
+signal = "UART2_RX"
+function = "USART2, AF7, Pull-up"
+reset_state = "Eingang"
+owner = "uart2"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[peripheral]]
+name = "USART2"
+config = "16-fache Abtastung, APB1 42 MHz, Interrupt je Byte, ohne DMA"
+owner = "uart2"
+source = "src/platform/STM32/serial_uart_stm32f4xx.c"
+
+[[irq]]
+vector = "USART2"
+priority = 6
+max_us = 2
+owner = "uart2"
+source = "src/main/drivers/nvic.h, NVIC_PRIO_SERIALUART2"
+
+[[pin]]
+pin = "PB10"
+signal = "UART3_TX"
+function = "USART3, AF7, Pull-up"
+reset_state = "Eingang"
+owner = "uart3"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PB11"
+signal = "UART3_RX"
+function = "USART3, AF7, Pull-up"
+reset_state = "Eingang"
+owner = "uart3"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[peripheral]]
+name = "USART3"
+config = "16-fache Abtastung, APB1 42 MHz, Interrupt je Byte, ohne DMA"
+owner = "uart3"
+source = "src/platform/STM32/serial_uart_stm32f4xx.c"
+
+[[irq]]
+vector = "USART3"
+priority = 6
+max_us = 2
+owner = "uart3"
+source = "src/main/drivers/nvic.h, NVIC_PRIO_SERIALUART3"
+
+[[pin]]
+pin = "PA0"
+signal = "UART4_TX"
+function = "UART4, AF8, Pull-up"
+reset_state = "Eingang"
+owner = "uart4"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PA1"
+signal = "UART4_RX"
+function = "UART4, AF8, Pull-up"
+reset_state = "Eingang"
+owner = "uart4"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[peripheral]]
+name = "UART4"
+config = "16-fache Abtastung, APB1 42 MHz, Interrupt je Byte, ohne DMA"
+owner = "uart4"
+source = "src/platform/STM32/serial_uart_stm32f4xx.c"
+
+[[irq]]
+vector = "UART4"
+priority = 6
+max_us = 2
+owner = "uart4"
+source = "src/main/drivers/nvic.h, NVIC_PRIO_SERIALUART4"
+
+[[pin]]
+pin = "PC6"
+signal = "UART6_TX"
+function = "USART6, AF8, Pull-up"
+reset_state = "Eingang"
+owner = "uart6"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[pin]]
+pin = "PC7"
+signal = "UART6_RX"
+function = "USART6, AF8, Pull-up"
+reset_state = "Eingang"
+owner = "uart6"
+source = "ref/config/configs/JHEF/JHEF405PRO/config.h"
+
+[[peripheral]]
+name = "USART6"
+config = "16-fache Abtastung, APB2 84 MHz, Interrupt je Byte, ohne DMA"
+owner = "uart6"
+source = "src/platform/STM32/serial_uart_stm32f4xx.c"
+
+[[irq]]
+vector = "USART6"
+priority = 6
+max_us = 2
+owner = "uart6"
+source = "src/main/drivers/nvic.h, NVIC_PRIO_SERIALUART6"
+
+[[peripheral]]
+name = "SPI1"
+config = "Master, Betriebsart 3, 8 Bit, 21 MHz im Betrieb, 1 MHz bei der Erkennung"
+owner = "gyro"
+source = "src/platform/STM32/bus_spi_stdperiph.c:45"
+
+# Strom 0 bliebe für ADC1 (ADC1_DMA_OPT 0 des Boards), darum Strom 2 für den Empfang.
+[[dma]]
+controller = "DMA2"
+channel = "Stream2"
+request = "SPI1_RX, Kanal 3"
+mode = "einmalig, 15 Byte, Priorität mittel"
+memory = "SRAM ab 0x20000000, nicht CCM"
+owner = "gyro"
+source = "src/platform/STM32/dma_reqmap_mcu.c:990"
+
+[[dma]]
+controller = "DMA2"
+channel = "Stream3"
+request = "SPI1_TX, Kanal 3"
+mode = "einmalig, 15 Byte, Priorität niedrig"
+memory = "SRAM ab 0x20000000, nicht CCM"
+owner = "gyro"
+source = "src/platform/STM32/dma_reqmap_mcu.c:989"
+
+[[irq]]
+vector = "EXTI15_10"
+priority = 0
+max_us = 3
+owner = "gyro"
+source = "src/main/drivers/nvic.h, NVIC_PRIO_MPU_INT_EXTI"
+
+[[irq]]
+vector = "DMA2_Stream2"
+priority = 0
+max_us = 2
+owner = "gyro"
+source = "src/main/drivers/nvic.h, NVIC_PRIO_SPI_DMA"
+
+[[peripheral]]
+name = "OTG_FS"
+config = "Device, Full Speed, 48 MHz aus PLL Q = 7"
+owner = "usb"
+source = "src/platform/STM32/startup/system_stm32f4xx.c:437"
+
+[[peripheral]]
+name = "SysTick"
+config = "1 kHz aus SYSCLK"
+owner = "time"
+source = "src/platform/STM32/system_stm32f4xx.c, systemInit"
+
+[[peripheral]]
+name = "DWT"
+config = "CYCCNT aktiv"
+owner = "time"
+source = "src/platform/common/stm32/system.c:95"
+
+[[peripheral]]
+name = "RTC_BKP"
+config = "Backup-Register 0 bis 7, ohne RTC-Takt"
+owner = "persistent"
+source = "src/platform/STM32/persistent.c"
+
+[[peripheral]]
+name = "FLASH"
+config = "Sektor 1, 0x08004000, 16 KiB, wortweise"
+owner = "config"
+source = "src/platform/common/stm32/config_flash.c:679"
+
+[[irq]]
+vector = "SysTick"
+priority = 15
+max_us = 2
+owner = "time"
+source = "CMSIS SysTick_Config setzt niedrigste Priorität"
+
+[[irq]]
+vector = "OTG_FS"
+priority = 8
+max_us = 50
+owner = "usb"
+source = "src/main/drivers/nvic.h:97, NVIC_BUILD_PRIORITY(2, 0) bei 2 Bit Haupt- und 2 Bit Unterpriorität"

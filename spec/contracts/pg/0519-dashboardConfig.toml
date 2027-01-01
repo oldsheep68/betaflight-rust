@@ -1,0 +1,28 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "dashboardConfig"
+pgn = 519
+version = 0
+registry_order = 45
+c_type = "dashboardConfig_t"
+length = 1
+element_size = 2
+total_size = 2
+reset = "template"
+reset_bytes = "003c"
+fields = [
+  { offset = 0, name = "device", type = "u8", enum = "i2cDevice_e" },
+  { offset = 1, name = "address", type = "u8" },
+]
+[enums.i2cDevice_e]
+I2CINVALID = -1
+I2CDEV_FIRST = 0
+I2CDEV_1 = 0
+I2CDEV_2 = 1
+I2CDEV_3 = 2
+I2CDEV_4 = 3
+I2CDEV_5 = 4
+I2CDEV_6 = 5
+I2CDEV_7 = 6
+I2CDEV_8 = 7
+I2CDEV_9 = 8
+I2CDEV_10 = 9

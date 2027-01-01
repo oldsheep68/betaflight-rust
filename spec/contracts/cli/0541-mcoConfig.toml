@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 541
+pg = "mcoConfig"
+values = [
+  { index = 634, name = "mco2_on_pc9", type = "u8", section = "hardware", mode = "lookup", offset = 3, field = "enabled", table = 0 },
+]

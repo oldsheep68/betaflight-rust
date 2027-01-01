@@ -1,0 +1,36 @@
+[package]
+name = "bf-fw-stm32"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Hardware statt PC
+hw = []
+stm32f4 = ["hw", "bf-hal-stm32/stm32f4", "dep:stm32-metapac", "stm32-metapac/pac", "stm32-metapac/rt"]
+stm32f405 = ["stm32f4", "bf-hal-stm32/stm32f405", "stm32-metapac/stm32f405rg"]
+stm32f411 = ["stm32f4", "bf-config/stm32f411", "bf-hal-stm32/stm32f411", "stm32-metapac/stm32f411ce"]
+stm32g474 = ["hw", "bf-hal-g4/stm32g474", "dep:stm32-metapac", "stm32-metapac/pac", "stm32-metapac/rt", "stm32-metapac/stm32g473ce"]
+pilot-diag = ["bf-core/pilot-diag"]
+# Anzeige im Videobild über MAX7456; braucht rund 30 KB Flash
+osd = []
+
+[dependencies]
+bf-msp.workspace = true
+libm.workspace = true
+bf-core.workspace = true
+bf-config.workspace = true
+bf-hal-api.workspace = true
+bf-hal-g4.workspace = true
+bf-hal-stm32.workspace = true
+bf-drivers.workspace = true
+bf-sensors.workspace = true
+bf-io.workspace = true
+bf-flight.workspace = true
+cortex-m.workspace = true
+stm32-metapac = { workspace = true, optional = true }
+
+[dev-dependencies]
+bf-oracle-hw.workspace = true
+bf-oracle-fc.workspace = true

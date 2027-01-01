@@ -1,0 +1,17 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "opticalflowConfig"
+pgn = 560
+version = 3
+registry_order = 67
+c_type = "opticalflowConfig_t"
+length = 1
+element_size = 6
+total_size = 6
+reset = "template"
+reset_bytes = "0000000000ff"
+fields = [
+  { offset = 0, name = "opticalflow_hardware", type = "u8" },
+  { offset = 2, name = "rotation", type = "u16" },
+  { offset = 4, name = "flip_x", type = "u8" },
+  { offset = 5, name = "opticalflow_uart", type = "i8" },
+]

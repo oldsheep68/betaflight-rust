@@ -1,0 +1,10 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 52
+pg = "servoConfig"
+values = [
+  { index = 185, name = "servo_center_pulse", type = "u16", section = "master", mode = "direct", offset = 0, field = "dev.servoCenterPulse", min = 750, max = 2250 },
+  { index = 186, name = "servo_pwm_rate", type = "u16", section = "master", mode = "direct", offset = 2, field = "dev.servoPwmRate", min = 50, max = 498 },
+  { index = 187, name = "servo_lowpass_hz", type = "u16", section = "master", mode = "direct", offset = 12, field = "servo_lowpass_freq", min = 0, max = 400 },
+  { index = 188, name = "tri_unarmed_servo", type = "i8", section = "master", mode = "lookup", offset = 14, field = "tri_unarmed_servo", table = 0 },
+  { index = 189, name = "channel_forwarding_start", type = "u8", section = "master", mode = "direct", offset = 15, field = "channelForwardingStartChannel", min = 4, max = 18 },
+]

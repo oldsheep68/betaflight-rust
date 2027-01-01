@@ -1,0 +1,1577 @@
+diff --git a/crates/bf-rx/src/spektrum.rs b/crates/bf-rx/src/spektrum.rs
+index 2cda8b1..cbea34c 100644
+--- a/crates/bf-rx/src/spektrum.rs
++++ b/crates/bf-rx/src/spektrum.rs
+@@ -1,2 +1,873 @@
+ // SPDX-License-Identifier: GPL-3.0-or-later
+-//! Entsteht in Aufgabe T-865.
++// Portiert aus Betaflight 2026.12.2, src/main/rx/spektrum.c, src/main/io/spektrum_rssi.c
++//! Spektrum-Empfänger (DSM2, DSMX, SRXL).
++//!
++//! C: src/main/rx/spektrum.c, src/main/rx/spektrum.h,
++//! src/main/io/spektrum_rssi.c, src/main/io/spektrum_rssi.h,
++//! src/main/io/spektrum_vtx_control.h.
++//! Rahmen: 16 Byte ohne Sync- und Prüfbyte; 7 Slots zu je 2 Byte ab
++//! Offset 3, in jedem Slot die Kanalnummer (obere Bits) und einen
++//! 11-Bit- (2048) oder 10-Bit-Wert (1024). Die ersten zwei Byte
++//! tragen Fade-Zähler und Systemtyp für die virtuelle RSSI.
++//! `srxlEnabled` bleibt hier immer `false`: `USE_TELEMETRY_SRXL` ist
++//! im Oracle-Build (`shim/target.h`, SITL `target.h`) auskommentiert,
++//! `spektrumInit` setzt `srxlEnabled` nur unter diesem Makro. Die
++//! echte dBm-RSSI und die Telemetrie sind also erst später dran;
++//! `status` meldet nie `PROCESSING_REQUIRED`. VTX-Steuerung wird
++//! nur erkannt (Kanaldaten 4 Byte kürzer), nicht ausgeführt.
++
++use bf_config::gen_pg::RxConfig;
++
++use crate::frame::{status, LinkReport, SerialSettings};
++
++/// C: `SPEKTRUM_MAX_SUPPORTED_CHANNEL_COUNT`.
++pub const MAX_SUPPORTED_CHANNEL_COUNT: usize = 12;
++
++/// C: `SPEK_FRAME_SIZE`.
++const FRAME_SIZE: usize = 16;
++
++/// C: `SPEKTRUM_NEEDED_FRAME_INTERVAL`.
++const NEEDED_FRAME_INTERVAL: i32 = 5000;
++
++/// C: `SPEKTRUM_BAUDRATE`.
++const BAUDRATE: u32 = 115_200;
++
++/// C: `SERIALRX_SPEKTRUM2048`.
++const PROVIDER_2048: u8 = 1;
++
++/// C: `SERIALRX_SRXL`.
++const PROVIDER_SRXL: u8 = 10;
++
++/// C: `SERIALRX_SPEKTRUM1024`.
++const PROVIDER_1024: u8 = 15;
++
++/// C: `SPEKTRUM_DSM2_22`.
++const DSM2_22: u8 = 0x01;
++
++/// C: `SPEKTRUM_DSM2_11`.
++const DSM2_11: u8 = 0x12;
++
++/// C: `SPEKTRUM_DSMX_22`.
++const DSMX_22: u8 = 0xa2;
++
++/// C: `SPEKTRUM_DSMX_11`.
++const DSMX_11: u8 = 0xb2;
++
++/// C: `SPEKTRUM_RSSI_MAX`.
++const RSSI_MAX: i8 = -42;
++
++/// C: `SPEKTRUM_RSSI_MIN`.
++const RSSI_MIN: i8 = -92;
++
++/// C: `SPEKTRUM_RSSI_FADE_LIMIT`.
++const RSSI_FADE_LIMIT: i8 = -100;
++
++/// C: `SPEKTRUM_MAX_FADE_PER_SEC`.
++const MAX_FADE_PER_SEC: i32 = 40;
++
++/// C: `SPEKTRUM_FADE_REPORTS_PER_SEC`.
++const FADE_REPORTS_PER_SEC: u32 = 2;
++
++/// C: `SPEKTRUM_RSSI_LINK_LOSS_FADES`.
++const LINK_LOSS_FADES: u8 = 5;
++
++/// C: `SPEKTRUM_VTX_CONTROL_FRAME_MASK`.
++const VTX_CONTROL_FRAME_MASK: u32 = 0x_f000_f000;
++
++/// C: `SPEKTRUM_VTX_CONTROL_FRAME`.
++const VTX_CONTROL_FRAME: u32 = 0xe000_e000;
++
++/// C: `SPEKTRUM_VTX_CONTROL_SIZE`.
++const VTX_CONTROL_SIZE: usize = 4;
++
++/// C: `drivers/time.h`: `cmpTimeUs`.
++fn cmp_time_us(current: u32, start: u32) -> i32 {
++    current.wrapping_sub(start) as i32
++}
++
++/// C: `map` (`io/spektrum_rssi.c`): lineare Interpolation in
++/// `int32_t`-Arithmetik, Division wie in C (Abrundung zum Nullpunkt).
++fn map(x: i32, in_min: i32, in_max: i32, out_min: i32, out_max: i32) -> i32 {
++    (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min
++}
++
++/// C: `constrain` (`common/maths.h`).
++fn constrain(amt: i32, low: i32, high: i32) -> i32 {
++    if amt < low {
++        low
++    } else if amt > high {
++        high
++    } else {
++        amt
++    }
++}
++
++/// C: `dBm2range` (`io/spektrum_rssi.c`): dBm in Prozent, mit
++/// Interpolation zwischen den Tabellenpunkten.
++fn dbm2range(d_bm: i8) -> i8 {
++    const TABLE: [(i8, u8); 13] = [
++        (RSSI_MAX, 101),
++        (-49, 100),
++        (-56, 98),
++        (-61, 95),
++        (-66, 89),
++        (-69, 83),
++        (-71, 78),
++        (-73, 72),
++        (-74, 69),
++        (-75, 66),
++        (-76, 63),
++        (-77, 60),
++        (RSSI_MIN, 0),
++    ];
++    let mut retval: i32 = TABLE[0].1 as i32;
++    let d_bm = constrain(d_bm as i32, RSSI_MIN as i32, RSSI_MAX as i32) as i8;
++    for i in 1..TABLE.len() {
++        if d_bm >= TABLE[i].0 {
++            retval = map(
++                d_bm as i32,
++                TABLE[i - 1].0 as i32,
++                TABLE[i].0 as i32,
++                TABLE[i - 1].1 as i32,
++                TABLE[i].1 as i32,
++            );
++            break;
++        }
++    }
++    constrain(retval, 0, 100) as i8
++}
++
++pub struct Spektrum {
++    /// C: `spek_chan_shift`.
++    chan_shift: u8,
++    /// C: `spek_chan_mask`.
++    chan_mask: u8,
++    /// C: `spekHiRes`.
++    hi_res: bool,
++    /// C: `resolution`.
++    resolution: i32,
++    /// C: `rxRuntimeState->channelCount`.
++    channel_count: usize,
++    /// C: `spekFrame`.
++    frame: [u8; FRAME_SIZE],
++    /// C: `spekFramePosition`.
++    frame_position: usize,
++    /// C: `spekTimeLast`.
++    time_last: u32,
++    /// C: `rcFrameComplete`.
++    rc_frame_complete: bool,
++    /// C: `spekChannelData`.
++    channel_data: [u32; MAX_SUPPORTED_CHANNEL_COUNT],
++    /// C: `rxRuntimeState->lastRcFrameTimeUs`.
++    last_rc_frame_time_us: u32,
++    /// C: `rssi_channel` (0 = aus; in der Konfiguration 1-basiert).
++    rssi_channel: u8,
++    /// C: `srxlEnabled` (im Oracle-Build immer `false`, siehe oben).
++    srxl_enabled: bool,
++    /// C: `spek_last_rssi` (`io/spektrum_rssi.c`).
++    last_rssi: i8,
++    /// C: `spek_fade_count` (`io/spektrum_rssi.c`).
++    fade_count: u8,
++    /// C: `spektrumSatInternal` (`io/spektrum_rssi.c`).
++    sat_internal: bool,
++    /// C: `spek_fade_last_sec` (`io/spektrum_rssi.c`).
++    fade_last_sec: u32,
++    /// C: `spek_fade_last_sec_count` (`io/spektrum_rssi.c`).
++    fade_last_sec_count: u16,
++}
++
++impl Spektrum {
++    /// C: `SPEKTRUM_2048_CHANNEL_COUNT` (auch SRXL).
++    pub const CHANNELS: usize = 12;
++
++    /// C: `spektrumInit` (ohne Bind, Port und Telemetrie): 2048 und
++    /// SRXL (Fallthrough) mit 11 Bit, 12 Kanälen; 1024 mit 10 Bit,
++    /// 7 Kanälen. `rssi_channel` aus der Konfiguration minus 1
++    /// (Überlauf bei 0), mindestens Kanalzahl heisst aus (`0`).
++    pub fn new(cfg: &RxConfig, provider: u8) -> Self {
++        let (chan_shift, chan_mask, hi_res, resolution, channel_count) = match provider {
++            PROVIDER_2048 | PROVIDER_SRXL => (3, 0x07, true, 2048, 12),
++            PROVIDER_1024 => (2, 0x03, false, 1024, 7),
++            // C: `default: break` — die statischen Werte bleiben 0.
++            _ => (0, 0, false, 0, 0),
++        };
++        let mut rssi_channel = cfg.rssi_channel.wrapping_sub(1);
++        if rssi_channel as usize >= channel_count {
++            rssi_channel = 0;
++        }
++        Self {
++            chan_shift,
++            chan_mask,
++            hi_res,
++            resolution,
++            channel_count,
++            frame: [0; FRAME_SIZE],
++            frame_position: 0,
++            time_last: 0,
++            rc_frame_complete: false,
++            channel_data: [0; MAX_SUPPORTED_CHANNEL_COUNT],
++            last_rc_frame_time_us: 0,
++            rssi_channel,
++            srxl_enabled: false,
++            last_rssi: RSSI_MAX,
++            fade_count: 0,
++            sat_internal: true,
++            fade_last_sec: 0,
++            fade_last_sec_count: 0,
++        }
++    }
++
++    /// C: `rxRuntimeState->channelCount`.
++    pub fn channel_count(&self) -> usize {
++        self.channel_count
++    }
++
++    /// C: `spektrumInit`: `SPEKTRUM_BAUDRATE`, `MODE_RX`
++    /// (`portShared || srxlEnabled` ist hier `false`), `SERIAL_INVERTED`
++    /// nach `serialrx_inverted`, `SERIAL_BIDIR` nach `halfDuplex`.
++    pub fn settings(cfg: &RxConfig) -> SerialSettings {
++        SerialSettings {
++            baud: BAUDRATE,
++            tx: false,
++            two_stop_bits: false,
++            even_parity: false,
++            inverted: cfg.serialrx_inverted != 0,
++            half_duplex: cfg.halfDuplex != 0,
++            push_pull: false,
++        }
++    }
++
++    /// C: `spektrumDataReceive`: `microsISR()` ist hier `now_us`.
++    /// Nach einer Pause von mehr als `SPEKTRUM_NEEDED_FRAME_INTERVAL`
++    /// beginnt der Rahmen wieder bei Position 0; beim 16. Byte
++    /// wird `lastRcFrameTimeUs` gesetzt und der Rahmen als fertig
++    /// markiert. Bytes nach einem fertigen Rahmen bleiben stehen,
++    /// bis eine Pause den Zähler zurücksetzt.
++    pub fn byte(&mut self, now_us: u32, b: u8) {
++        let interval = cmp_time_us(now_us, self.time_last);
++        self.time_last = now_us;
++        if interval > NEEDED_FRAME_INTERVAL {
++            self.frame_position = 0;
++        }
++        if self.frame_position < FRAME_SIZE {
++            if let Some(slot) = self.frame.get_mut(self.frame_position) {
++                *slot = b;
++            }
++            self.frame_position += 1;
++            if self.frame_position < FRAME_SIZE {
++                self.rc_frame_complete = false;
++            } else {
++                self.last_rc_frame_time_us = now_us;
++                self.rc_frame_complete = true;
++            }
++        }
++    }
++
++    /// C: `spektrumHandleRSSI` (`io/spektrum_rssi.c`): schreibt nur,
++    /// wenn `rssi_channel` passt (nicht 0). Die echte dBm-RSSI
++    /// (SRXL, Prozent-Tabelle) wird hier nie erreicht, weil
++    /// `srxlEnabled` immer `false` ist; es gilt die virtuelle RSSI
++    /// aus den Fade-Zählern. `micros()` ist hier `now_us`.
++    fn handle_rssi(&mut self, now_us: u32) {
++        if self.srxl_enabled {
++            // C: echte RSSI in dBm, nur von SRXL-Telemetrie.
++            let mut rssi = self.frame[0] as i8;
++            if rssi <= RSSI_FADE_LIMIT {
++                self.fade_count = self.fade_count.wrapping_add(1);
++                if self.fade_count < LINK_LOSS_FADES {
++                    rssi = self.last_rssi;
++                } else {
++                    rssi = RSSI_MIN;
++                }
++            } else {
++                self.fade_count = 0;
++            }
++            if self.rssi_channel != 0 {
++                let value = map(dbm2range(rssi) as i32, 0, 100, 0, self.resolution) as u16;
++                if let Some(slot) = self.channel_data.get_mut(self.rssi_channel as usize) {
++                    *slot = value as u32;
++                }
++            }
++            self.last_rssi = rssi;
++            return;
++        }
++
++        // C: virtuelle RSSI aus den Fade-Zählern.
++        let current_secs = now_us / 1000 / (1000 / FADE_REPORTS_PER_SEC);
++        let fade;
++        if self.sat_internal {
++            fade = self.frame[0] as u16;
++            let system = self.frame[1];
++            // C benutzt `|` statt `||`; die Wahrheitswerte sind gleich.
++            if !(system == DSM2_22 || system == DSM2_11 || system == DSMX_22 || system == DSMX_11) {
++                self.sat_internal = false;
++            }
++        } else {
++            fade = ((self.frame[0] as u16) << 8) + self.frame[1] as u16;
++        }
++        if self.fade_last_sec == 0 {
++            self.fade_last_sec_count = fade;
++            self.fade_last_sec = current_secs;
++        } else if self.fade_last_sec != current_secs {
++            if current_secs.wrapping_sub(self.fade_last_sec) == 1 && self.rssi_channel != 0 {
++                let value = map(
++                    fade as i32 - self.fade_last_sec_count as i32,
++                    MAX_FADE_PER_SEC / FADE_REPORTS_PER_SEC as i32,
++                    0,
++                    0,
++                    self.resolution,
++                ) as u16;
++                if let Some(slot) = self.channel_data.get_mut(self.rssi_channel as usize) {
++                    *slot = value as u32;
++                }
++            }
++            self.fade_last_sec_count = fade;
++            self.fade_last_sec = current_secs;
++        }
++    }
++
++    /// C: `spektrumFrameStatus`: bei einem fertigen Rahmen zuerst
++    /// `spektrumHandleRSSI`, dann Kanaldaten; VTX-Steuerung wird
++    /// nur erkannt (Kanaldaten 4 Byte kürzer), nicht ausgeführt.
++    /// Ohne Telemetrie gibt es nie `PROCESSING_REQUIRED`; der
++    /// Bericht bleibt unverändert.
++    pub fn status(&mut self, now_us: u32, _link: &mut LinkReport) -> u8 {
++        if !self.rc_frame_complete {
++            return status::PENDING;
++        }
++        self.rc_frame_complete = false;
++
++        self.handle_rssi(now_us);
++
++        let vtx_control = ((self.frame[FRAME_SIZE - 4] as u32) << 24)
++            | ((self.frame[FRAME_SIZE - 3] as u32) << 16)
++            | ((self.frame[FRAME_SIZE - 2] as u32) << 8)
++            | self.frame[FRAME_SIZE - 1] as u32;
++        let rc_data_size = if (vtx_control & VTX_CONTROL_FRAME_MASK) == VTX_CONTROL_FRAME
++            && (self.frame[2] & 0x80) == 0
++        {
++            FRAME_SIZE - VTX_CONTROL_SIZE
++        } else {
++            FRAME_SIZE
++        };
++
++        let mut b = 3;
++        while b < rc_data_size {
++            let channel = 0x0F & (self.frame[b - 1] >> self.chan_shift);
++            if (channel as usize) < self.channel_count
++                && (channel as usize) < MAX_SUPPORTED_CHANNEL_COUNT
++                && (self.rssi_channel == 0 || channel != self.rssi_channel)
++            {
++                if let Some(slot) = self.channel_data.get_mut(channel as usize) {
++                    *slot =
++                        (((self.frame[b - 1] & self.chan_mask) as u32) << 8) + self.frame[b] as u32;
++                }
++            }
++            b += 2;
++        }
++        status::COMPLETE
++    }
++
++    /// C: `spektrumReadRawRC`: 2048-Modus `0.5f * Wert + 988`,
++    /// 1024-Modus `Wert + 988`; ausserhalb der Kanäle `0`.
++    pub fn raw(&self, ch: usize) -> f32 {
++        if ch >= self.channel_count {
++            return 0.0;
++        }
++        let Some(value) = self.channel_data.get(ch) else {
++            return 0.0;
++        };
++        if self.hi_res {
++            0.5 * (*value as f32) + 988.0
++        } else {
++            *value as f32 + 988.0
++        }
++    }
++
++    /// C: `rxRuntimeState->lastRcFrameTimeUs` (vom letzten Byte
++    /// eines fertigen Rahmens; 0 = unbekannt).
++    pub fn frame_time_us(&self) -> u32 {
++        self.last_rc_frame_time_us
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use bf_oracle_fc::flight::test_config;
++
++    /// SRXL-Zustand mit aktivierter echter RSSI, wie ihn
++    /// `spektrumInit` unter `USE_TELEMETRY_SRXL` setzen würde.
++    /// Die öffentliche `new` setzt ihn nie (Oracle-Build), daher
++    /// wird der tote Zweig hier direkt geprüft.
++    fn srxl(rssi_channel: u8) -> Spektrum {
++        Spektrum {
++            chan_shift: 3,
++            chan_mask: 0x07,
++            hi_res: true,
++            resolution: 2048,
++            channel_count: 12,
++            frame: [0; FRAME_SIZE],
++            frame_position: 0,
++            time_last: 0,
++            rc_frame_complete: false,
++            channel_data: [0; MAX_SUPPORTED_CHANNEL_COUNT],
++            last_rc_frame_time_us: 0,
++            rssi_channel,
++            srxl_enabled: true,
++            last_rssi: RSSI_MAX,
++            fade_count: 0,
++            sat_internal: true,
++            fade_last_sec: 0,
++            fade_last_sec_count: 0,
++        }
++    }
++
++    fn complete_srxl(rx: &mut Spektrum, b0: u8) {
++        rx.frame = [0; FRAME_SIZE];
++        rx.frame[0] = b0;
++        rx.rc_frame_complete = true;
++        let mut link = LinkReport::default();
++        rx.status(0, &mut link);
++    }
++
++    /// Zustand mit synthetischem `chan_shift = 0`, damit die
++    /// VTX-Slots Kanal 0 liefern und die Erkennung beobachtbar
++    /// wird. Die öffentlichen Shifts geben für `0xE0`-Bytes
++    /// immer ungültige Kanalnummern, also wäre VTX sonst
++    /// beobachtbar nie.
++    fn vtx_rx() -> Spektrum {
++        Spektrum {
++            chan_shift: 0,
++            chan_mask: 0xFF,
++            hi_res: false,
++            resolution: 0,
++            channel_count: 12,
++            frame: [0; FRAME_SIZE],
++            frame_position: 0,
++            time_last: 0,
++            rc_frame_complete: false,
++            channel_data: [0; MAX_SUPPORTED_CHANNEL_COUNT],
++            last_rc_frame_time_us: 0,
++            rssi_channel: 0,
++            srxl_enabled: false,
++            last_rssi: RSSI_MAX,
++            fade_count: 0,
++            sat_internal: true,
++            fade_last_sec: 0,
++            fade_last_sec_count: 0,
++        }
++    }
++
++    fn complete_vtx(rx: &mut Spektrum, byte12: u8, byte2: u8) {
++        rx.frame[0] = 0;
++        rx.frame[1] = DSMX_22;
++        rx.frame[2] = byte2;
++        rx.frame[10] = 0;
++        rx.frame[11] = 0x55;
++        rx.frame[12] = byte12;
++        rx.frame[13] = 0x11;
++        rx.frame[14] = 0xE0;
++        rx.frame[15] = 0x22;
++        rx.rc_frame_complete = true;
++        let mut link = LinkReport::default();
++        rx.status(0, &mut link);
++    }
++
++    #[test]
++    fn constants_match_c() {
++        assert_eq!(DSM2_22, 0x01);
++        assert_eq!(DSM2_11, 0x12);
++        assert_eq!(DSMX_22, 0xa2);
++        assert_eq!(DSMX_11, 0xb2);
++        assert_eq!(RSSI_MAX, -42);
++        assert_eq!(RSSI_MIN, -92);
++        assert_eq!(RSSI_FADE_LIMIT, -100);
++        assert_eq!(LINK_LOSS_FADES, 5);
++        assert_eq!(FADE_REPORTS_PER_SEC, 2);
++        assert_eq!(MAX_FADE_PER_SEC, 40);
++        assert_eq!(VTX_CONTROL_FRAME_MASK, 0xf000_f000);
++        assert_eq!(VTX_CONTROL_FRAME, 0xe000_e000);
++        assert_eq!(MAX_SUPPORTED_CHANNEL_COUNT, 12);
++        assert_eq!(FRAME_SIZE, 16);
++        assert_eq!(NEEDED_FRAME_INTERVAL, 5000);
++        assert_eq!(BAUDRATE, 115_200);
++        assert_eq!(PROVIDER_2048, 1);
++        assert_eq!(PROVIDER_SRXL, 10);
++        assert_eq!(PROVIDER_1024, 15);
++        assert_eq!(Spektrum::CHANNELS, 12);
++    }
++
++    #[test]
++    fn provider_defaults_match_c() {
++        let cfg = test_config();
++        let rx = Spektrum::new(cfg.get::<RxConfig>(), PROVIDER_2048);
++        assert_eq!(
++            (
++                rx.chan_shift,
++                rx.chan_mask,
++                rx.hi_res,
++                rx.resolution,
++                rx.channel_count
++            ),
++            (3, 0x07, true, 2048, 12)
++        );
++        let rx = Spektrum::new(cfg.get::<RxConfig>(), PROVIDER_SRXL);
++        assert_eq!(
++            (
++                rx.chan_shift,
++                rx.chan_mask,
++                rx.hi_res,
++                rx.resolution,
++                rx.channel_count
++            ),
++            (3, 0x07, true, 2048, 12)
++        );
++        let rx = Spektrum::new(cfg.get::<RxConfig>(), PROVIDER_1024);
++        assert_eq!(
++            (
++                rx.chan_shift,
++                rx.chan_mask,
++                rx.hi_res,
++                rx.resolution,
++                rx.channel_count
++            ),
++            (2, 0x03, false, 1024, 7)
++        );
++        let rx = Spektrum::new(cfg.get::<RxConfig>(), 99);
++        assert_eq!(
++            (
++                rx.chan_shift,
++                rx.chan_mask,
++                rx.hi_res,
++                rx.resolution,
++                rx.channel_count
++            ),
++            (0, 0, false, 0, 0)
++        );
++        assert_eq!(rx.channel_count(), 0);
++        // C-Statikwerte: `time_last`/`fade_count`/`fade_last_sec`
++        // und `fade_last_sec_count` starten bei 0, `last_rssi` bei
++        // `RSSI_MAX`, `sat_internal` ist `true` ("Assume internal").
++        // `rssi_channel` (0) wird über `wrapping_sub(1)` zu 255 und
++        // damit deaktiviert.
++        for provider in [PROVIDER_2048, PROVIDER_SRXL, PROVIDER_1024, 99] {
++            let rx = Spektrum::new(cfg.get::<RxConfig>(), provider);
++            assert_eq!(rx.time_last, 0, "Provider {provider}");
++            assert_eq!(rx.fade_count, 0, "Provider {provider}");
++            assert_eq!(rx.last_rssi, RSSI_MAX, "Provider {provider}");
++            assert!(rx.sat_internal, "Provider {provider}");
++            assert_eq!(rx.fade_last_sec, 0, "Provider {provider}");
++            assert_eq!(rx.fade_last_sec_count, 0, "Provider {provider}");
++            assert_eq!(rx.frame_position, 0, "Provider {provider}");
++            assert!(!rx.rc_frame_complete, "Provider {provider}");
++            assert_eq!(rx.last_rc_frame_time_us, 0, "Provider {provider}");
++            assert_eq!(rx.rssi_channel, 0, "Provider {provider}");
++            assert!(!rx.srxl_enabled, "Provider {provider}");
++            assert!(
++                rx.channel_data.iter().all(|&v| v == 0),
++                "Provider {provider}"
++            );
++        }
++    }
++
++    #[test]
++    fn map_uses_c_integer_arithmetic() {
++        assert_eq!(map(0, 0, 100, 0, 2048), 0);
++        assert_eq!(map(100, 0, 100, 0, 2048), 2048);
++        assert_eq!(map(50, 0, 100, 0, 2048), 1024);
++        // `in_min`/`out_min` dürfen nicht weggelassen werden.
++        assert_eq!(map(10, 5, 20, 0, 100), 33);
++        assert_eq!(map(5, 5, 20, 0, 100), 0);
++        assert_eq!(map(20, 5, 20, 0, 100), 100);
++        assert_eq!(map(10, 0, 20, 10, 110), 60);
++        assert_eq!(map(0, 0, 20, 10, 110), 10);
++        assert_eq!(map(20, 0, 20, 10, 110), 110);
++        // C abrundet zur Null, nicht zum Minus-Unendlichen.
++        assert_eq!(map(-1, 0, 100, 0, 2048), -20);
++        assert_eq!(map(-20, 0, 100, 0, 2048), -409);
++        // Negative Spanne wie bei der virtuellen RSSI.
++        assert_eq!(map(10, 20, 0, 0, 2048), 1024);
++        assert_eq!(map(20, 20, 0, 0, 2048), 0);
++        assert_eq!(map(0, 20, 0, 0, 2048), 2048);
++    }
++
++    #[test]
++    fn constrain_clamps() {
++        assert_eq!(constrain(-5, 0, 100), 0);
++        assert_eq!(constrain(0, 0, 100), 0);
++        assert_eq!(constrain(42, 0, 100), 42);
++        assert_eq!(constrain(100, 0, 100), 100);
++        assert_eq!(constrain(105, 0, 100), 100);
++    }
++
++    #[test]
++    fn dbm2range_interpolation_uses_previous_point() {
++        // Erster Tabellenabschnitt: `TABLE[i - 1]`, nicht `TABLE[i + 1]`.
++        assert_eq!(dbm2range(-50), 100);
++        assert_eq!(dbm2range(-53), 99);
++        assert_eq!(dbm2range(-56), 98);
++        assert_eq!(dbm2range(-91), 4);
++        assert_eq!(dbm2range(-78), 56);
++        assert_eq!(dbm2range(-77), 60);
++    }
++
++    #[test]
++    fn dbm2range_table_and_clamps() {
++        let expected: [(i8, i8); 51] = [
++            (-92, 0),
++            (-91, 4),
++            (-90, 8),
++            (-89, 12),
++            (-88, 16),
++            (-87, 20),
++            (-86, 24),
++            (-85, 28),
++            (-84, 32),
++            (-83, 36),
++            (-82, 40),
++            (-81, 44),
++            (-80, 48),
++            (-79, 52),
++            (-78, 56),
++            (-77, 60),
++            (-76, 63),
++            (-75, 66),
++            (-74, 69),
++            (-73, 72),
++            (-72, 75),
++            (-71, 78),
++            (-70, 81),
++            (-69, 83),
++            (-68, 85),
++            (-67, 87),
++            (-66, 89),
++            (-65, 91),
++            (-64, 92),
++            (-63, 93),
++            (-62, 94),
++            (-61, 95),
++            (-60, 96),
++            (-59, 97),
++            (-58, 97),
++            (-57, 98),
++            (-56, 98),
++            (-55, 99),
++            (-54, 99),
++            (-53, 99),
++            (-52, 100),
++            (-51, 100),
++            (-50, 100),
++            (-49, 100),
++            (-48, 100),
++            (-47, 100),
++            (-46, 100),
++            (-45, 100),
++            (-44, 100),
++            (-43, 100),
++            (-42, 100),
++        ];
++        for (d_bm, want) in expected {
++            assert_eq!(dbm2range(d_bm), want, "dBm {d_bm}");
++        }
++        // Außerhalb der Tabelle wird auf die Grenzen geklemmt.
++        assert_eq!(dbm2range(-127), 0);
++        assert_eq!(dbm2range(-93), 0);
++        assert_eq!(dbm2range(-41), 100);
++        assert_eq!(dbm2range(0), 100);
++        assert_eq!(dbm2range(127), 100);
++    }
++
++    #[test]
++    fn real_rssi_good_values() {
++        // `dbm2range` -> `map(..., 0, 100, 0, resolution)`:
++        // -91 -> 4 -> 81, -92 -> 0 -> 0, -56 -> 98 -> 2007,
++        // -42 -> 100 -> 2048.
++        for (b0, want) in [(0xA5u8, 81u32), (0xA4, 0), (0xC8, 2007), (0xD6, 2048)] {
++            let mut rx = srxl(2);
++            complete_srxl(&mut rx, b0);
++            assert_eq!(rx.channel_data[2], want, "Byte {b0:#x}");
++            assert_eq!(rx.fade_count, 0);
++        }
++    }
++
++    #[test]
++    fn real_rssi_fade_limit_is_inclusive() {
++        // `rssi <= RSSI_FADE_LIMIT`: -100 und -101 zählen als Fade
++        // und behalten `last_rssi` (-42 -> 2048).
++        for b0 in [0x9Cu8, 0x9B] {
++            let mut rx = srxl(2);
++            complete_srxl(&mut rx, b0);
++            assert_eq!(rx.channel_data[2], 2048, "Byte {b0:#x}");
++            assert_eq!(rx.fade_count, 1, "Byte {b0:#x}");
++        }
++    }
++
++    #[test]
++    fn real_rssi_link_loss_after_five_fades() {
++        let mut rx = srxl(2);
++        for i in 0..4 {
++            complete_srxl(&mut rx, 0x9C);
++            assert_eq!(rx.channel_data[2], 2048, "Fade {i}");
++        }
++        complete_srxl(&mut rx, 0x9C);
++        assert_eq!(rx.channel_data[2], 0, "fünfter Fade");
++        assert_eq!(rx.fade_count, 5);
++    }
++
++    #[test]
++    fn real_rssi_fade_count_reset_on_good_frame() {
++        let mut rx = srxl(2);
++        complete_srxl(&mut rx, 0xD6);
++        assert_eq!(rx.fade_count, 0);
++        for _ in 0..4 {
++            complete_srxl(&mut rx, 0x9C);
++        }
++        assert_eq!(rx.channel_data[2], 2048, "vier Fades nach gutem Rahmen");
++        assert_eq!(rx.fade_count, 4);
++        complete_srxl(&mut rx, 0x9C);
++        assert_eq!(rx.channel_data[2], 0, "fünfter Fade");
++    }
++
++    #[test]
++    fn real_rssi_channel_zero_never_writes() {
++        let mut rx = srxl(0);
++        rx.channel_data[0] = 777;
++        // Alle Slot-Köpfe geben Kanal 1, also überschreibt die
++        // Kanaldaten-Schleife Kanal 0 nicht.
++        rx.frame[2] = 8;
++        rx.frame[4] = 8;
++        rx.frame[6] = 8;
++        rx.frame[8] = 8;
++        rx.frame[10] = 8;
++        rx.frame[12] = 8;
++        rx.frame[14] = 8;
++        rx.frame[0] = 0xA5;
++        rx.rc_frame_complete = true;
++        let mut link = LinkReport::default();
++        rx.status(0, &mut link);
++        assert_eq!(rx.channel_data[0], 777);
++        assert_eq!(rx.channel_data[1], 0);
++    }
++
++    #[test]
++    fn real_rssi_channel_nonzero_writes() {
++        let mut rx = srxl(2);
++        rx.channel_data[2] = 777;
++        complete_srxl(&mut rx, 0xA5);
++        assert_eq!(rx.channel_data[2], 81);
++    }
++
++    #[test]
++    fn vtx_control_recognized_skips_last_slots() {
++        let mut rx = vtx_rx();
++        complete_vtx(&mut rx, 0xE0, 0);
++        assert_eq!(rx.channel_data[0], 0x55);
++    }
++
++    #[test]
++    fn vtx_control_other_top_nibble_writes_last_slots() {
++        let mut rx = vtx_rx();
++        complete_vtx(&mut rx, 0xD0, 0);
++        // Slot 13 schreibt 0xD011, Slot 15 schreibt 0xE022.
++        assert_eq!(rx.channel_data[0], 0xE022);
++    }
++
++    #[test]
++    fn vtx_control_frame2_high_bit_writes_last_slots() {
++        let mut rx = vtx_rx();
++        complete_vtx(&mut rx, 0xE0, 0x80);
++        assert_eq!(rx.channel_data[0], 0xE022);
++    }
++
++    #[test]
++    fn virtual_rssi_external_fade_is_16_bit() {
++        // Externer Satellit: `fade = (frame[0] << 8) + frame[1]`.
++        // Fade 1, System 0x00: `fade` = 256, `map(256, 20, 0, 0, 2048)`
++        // = -24166 (u16 41370). `<< 9` ergäbe 512 und einen anderen Wert.
++        let mut rx = srxl(2);
++        rx.srxl_enabled = false;
++        rx.frame[0] = 0;
++        rx.frame[1] = 0x00;
++        rx.rc_frame_complete = true;
++        let mut link = LinkReport::default();
++        rx.status(500_000, &mut link);
++        rx.frame[0] = 1;
++        rx.frame[1] = 0x00;
++        rx.rc_frame_complete = true;
++        rx.status(1_000_000, &mut link);
++        assert!(!rx.sat_internal);
++        assert_eq!(rx.channel_data[2], 41370);
++        // System 0xff: `fade` = 256 + 255 = 511,
++        // `map(511, 20, 0, 0, 2048)` = -50278 (u16 15258).
++        let mut rx = srxl(2);
++        rx.srxl_enabled = false;
++        rx.frame[0] = 0;
++        rx.frame[1] = 0xff;
++        rx.rc_frame_complete = true;
++        let mut link = LinkReport::default();
++        rx.status(500_000, &mut link);
++        rx.frame[0] = 1;
++        rx.frame[1] = 0xff;
++        rx.rc_frame_complete = true;
++        rx.status(1_000_000, &mut link);
++        assert!(!rx.sat_internal);
++        assert_eq!(rx.channel_data[2], 15258);
++    }
++
++    #[test]
++    fn virtual_rssi_exact_second_boundary() {
++        // `current_secs = now_us / 1000 / (1000 / 2)`: exakt
++        // 500_000 µs ist Sekunde 1, exakt 1_000_000 µs Sekunde 2.
++        // Eine Division durch 1001 gäbe 0 und 1 und würde den
++        // zweiten Rahmen als erste Initialisierung behandeln.
++        let mut rx = srxl(2);
++        rx.srxl_enabled = false;
++        rx.frame[0] = 0;
++        rx.frame[1] = DSMX_22;
++        rx.rc_frame_complete = true;
++        let mut link = LinkReport::default();
++        rx.status(500_000, &mut link);
++        assert_eq!(rx.fade_last_sec, 1);
++        rx.frame[0] = 10;
++        rx.frame[1] = DSMX_22;
++        rx.rc_frame_complete = true;
++        rx.status(1_000_000, &mut link);
++        assert_eq!(rx.fade_last_sec, 2);
++        assert_eq!(rx.channel_data[2], 1024);
++    }
++
++    #[test]
++    fn vtx_control_byte2_low_bit_still_recognized() {
++        // `(frame[2] & 0x80) == 0` prüft nur Bit 7: Byte 0x01
++        // und 0x7f erkennen VTX trotzdem (letzte Slots übersprungen).
++        // Eine Maske 0x81 würde 0x01/0x7f als normale Kanaldaten
++        // schreiben (0xE022).
++        for byte2 in [0x01u8, 0x7f] {
++            let mut rx = vtx_rx();
++            complete_vtx(&mut rx, 0xE0, byte2);
++            assert_eq!(rx.channel_data[0], 0x55, "Byte 2 {byte2:#x}");
++        }
++        // Bit 7 gesetzt (0x81): normale Kanaldaten.
++        let mut rx = vtx_rx();
++        complete_vtx(&mut rx, 0xE0, 0x81);
++        assert_eq!(rx.channel_data[0], 0xE022);
++    }
++
++    #[test]
++    fn virtual_rssi_dsm2_22_stays_internal() {
++        let mut rx = srxl(2);
++        rx.srxl_enabled = false;
++        rx.frame[0] = 0;
++        rx.frame[1] = DSM2_22;
++        rx.rc_frame_complete = true;
++        let mut link = LinkReport::default();
++        rx.status(500_000, &mut link);
++        rx.frame[0] = 10;
++        rx.frame[1] = DSM2_22;
++        rx.rc_frame_complete = true;
++        rx.status(1_000_000, &mut link);
++        assert!(rx.sat_internal);
++        assert_eq!(rx.channel_data[2], 1024);
++    }
++}
+diff --git a/crates/bf-rx/tests/spektrum.rs b/crates/bf-rx/tests/spektrum.rs
+new file mode 100644
+index 0000000..340d742
+--- /dev/null
++++ b/crates/bf-rx/tests/spektrum.rs
+@@ -0,0 +1,692 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Aufgabe T-865: Empfänger Spektrum (DSM2, DSMX, SRXL).
++// REQ-RX-001: Status, Kanäle und Rahmenzeit nach jedem Byte gegen
++// den C-Decoder (200000 Zufallsbytes), dazu 500 gültige Rahmen
++// mit Zufallskanälen und verfälschte, abgeschnittene, doppelte
++// und zeitlich gedehnte Rahmen sowie Müll.
++
++use bf_config::gen_pg::RxConfig;
++use bf_oracle_fc::flight::{test_config, CReceiver};
++use bf_rx::frame::{status, LinkReport, SerialSettings};
++use bf_rx::spektrum::{Spektrum, MAX_SUPPORTED_CHANNEL_COUNT};
++
++struct Rng(u64);
++
++impl Rng {
++    fn next(&mut self) -> u64 {
++        self.0 ^= self.0 << 13;
++        self.0 ^= self.0 >> 7;
++        self.0 ^= self.0 << 17;
++        self.0
++    }
++    fn byte(&mut self) -> u8 {
++        (self.next() & 0xff) as u8
++    }
++    fn range(&mut self, min: u32, max: u32) -> u32 {
++        min + (self.next() % (max - min + 1) as u64) as u32
++    }
++}
++
++/// C: `SERIALRX_SPEKTRUM2048` / `SERIALRX_SRXL` / `SERIALRX_SPEKTRUM1024`.
++fn make(provider: u8) -> (Spektrum, CReceiver, LinkReport) {
++    let cfg = test_config();
++    let rx = Spektrum::new(cfg.get::<RxConfig>(), provider);
++    let c = CReceiver::new(provider, |_| ());
++    (rx, c, LinkReport::default())
++}
++
++/// C: `SERIALRX_*` mit geändertem `rssi_channel`.
++fn make_rssi(provider: u8, rssi_channel: u8) -> (Spektrum, CReceiver, LinkReport) {
++    let mut cfg = test_config();
++    cfg.get_mut::<RxConfig>().rssi_channel = rssi_channel;
++    let rx = Spektrum::new(cfg.get::<RxConfig>(), provider);
++    let c = CReceiver::new(provider, |cfg| {
++        cfg.get_mut::<RxConfig>().rssi_channel = rssi_channel;
++    });
++    (rx, c, LinkReport::default())
++}
++
++/// Ein gültiger Rahmen: Fade-Byte, Systemtyp `DSMX_22` (`0xa2`),
++/// 7 Slots (Kanal = Slotnummer, Zufallswert, 2048: 11 Bit,
++/// 1024: 10 Bit), VTX-Byte 2 mit Bit 7 = 0.
++fn build_frame(rng: &mut Rng, provider: u8, fade: u8) -> [u8; 16] {
++    let (shift, mask, max) = match provider {
++        15 => (2, 0x03, 1023),
++        _ => (3, 0x07, 2047),
++    };
++    let mut frame = [0u8; 16];
++    frame[0] = fade;
++    frame[1] = 0xa2;
++    frame[2] = 0;
++    for slot in 0..7 {
++        let value = rng.range(0, max) as u16;
++        let b = 3 + 2 * slot;
++        frame[b - 1] = ((slot << shift) | ((value >> 8) as usize & mask)) as u8;
++        frame[b] = (value & 0xFF) as u8;
++    }
++    frame
++}
++
++/// Rahmen mit zufälligem Fade-Byte.
++fn build_frame_random(rng: &mut Rng, provider: u8) -> [u8; 16] {
++    let fade = rng.byte();
++    build_frame(rng, provider, fade)
++}
++
++/// Rahmen wie `build_frame`, aber mit freiem Systemtyp in Byte 1.
++fn build_frame_sys(rng: &mut Rng, provider: u8, fade: u8, system: u8) -> [u8; 16] {
++    let (shift, mask, max) = match provider {
++        15 => (2, 0x03, 1023),
++        _ => (3, 0x07, 2047),
++    };
++    let mut frame = [0u8; 16];
++    frame[0] = fade;
++    frame[1] = system;
++    frame[2] = 0;
++    for slot in 0..7 {
++        let value = rng.range(0, max) as u16;
++        let b = 3 + 2 * slot;
++        frame[b - 1] = ((slot << shift) | ((value >> 8) as usize & mask)) as u8;
++        frame[b] = (value & 0xFF) as u8;
++    }
++    frame
++}
++
++fn feed_byte(rx: &mut Spektrum, c: &CReceiver, link: &mut LinkReport, now: u32, b: u8) -> u8 {
++    rx.byte(now, b);
++    c.byte(now as u64, b);
++    let rust_status = rx.status(now, link);
++    let c_status = c.status();
++    assert_eq!(rust_status, c_status, "Status nach Byte {b} bei {now}");
++    for ch in 0..Spektrum::CHANNELS {
++        assert_eq!(
++            rx.raw(ch).to_bits(),
++            c.raw(ch as u8).to_bits(),
++            "Kanal {ch} nach Byte {b} bei {now}"
++        );
++    }
++    assert_eq!(rx.frame_time_us(), c.frame_time(), "Rahmenzeit bei {now}");
++    rust_status
++}
++
++/// Ein ganzer Rahmen mit `step_us` µs Abstand zwischen den Bytes.
++/// Zählt als gültig bei `COMPLETE`, sonst als verworfen.
++fn feed_frame(
++    rx: &mut Spektrum,
++    c: &CReceiver,
++    link: &mut LinkReport,
++    start: u32,
++    frame: &[u8; 16],
++    step_us: u32,
++    counters: &mut (usize, usize),
++) -> u32 {
++    let mut last = status::PENDING;
++    for (i, b) in frame.iter().enumerate() {
++        last = feed_byte(rx, c, link, start + (i as u32) * step_us, *b);
++    }
++    if last == status::COMPLETE {
++        counters.0 += 1;
++    } else {
++        counters.1 += 1;
++    }
++    start + 15 * step_us
++}
++
++fn expected_settings(cfg: &RxConfig) -> SerialSettings {
++    SerialSettings {
++        baud: 115_200,
++        tx: false,
++        two_stop_bits: false,
++        even_parity: false,
++        inverted: cfg.serialrx_inverted != 0,
++        half_duplex: cfg.halfDuplex != 0,
++        push_pull: false,
++    }
++}
++
++#[test]
++fn initial_state_and_settings() {
++    for provider in [1, 10, 15] {
++        let (mut rx, c, mut link) = make(provider);
++        assert_eq!(rx.channel_count(), c.channel_count() as usize);
++        assert_eq!(rx.channel_count(), if provider == 15 { 7 } else { 12 });
++        assert_eq!(MAX_SUPPORTED_CHANNEL_COUNT, 12);
++        assert!(c.process(), "keine Nachbearbeitung (keine SRXL-Telemetrie)");
++        for ch in 0..rx.channel_count() {
++            // Startwert der Kanäle ist 0, raw also 988.
++            assert_eq!(rx.raw(ch).to_bits(), 988.0_f32.to_bits());
++            assert_eq!(rx.raw(ch).to_bits(), c.raw(ch as u8).to_bits());
++        }
++        assert_eq!(rx.raw(rx.channel_count()).to_bits(), 0.0_f32.to_bits());
++        assert_eq!(rx.raw(Spektrum::CHANNELS).to_bits(), 0.0_f32.to_bits());
++        assert_eq!(rx.frame_time_us(), 0);
++        assert_eq!(rx.status(0, &mut link), status::PENDING);
++        assert_eq!(rx.status(0, &mut link), c.status());
++        let cfg = test_config();
++        let settings = Spektrum::settings(cfg.get::<RxConfig>());
++        assert_eq!(settings, expected_settings(cfg.get::<RxConfig>()));
++        let (baud, mode, options) = c.fc.uart_settings(0).expect("UART1 offen");
++        assert_eq!(settings.baud, baud);
++        assert_eq!(settings.baud, 115_200);
++        assert_eq!(settings.tx, mode & 2 != 0);
++        assert_eq!(settings.two_stop_bits, options & 2 != 0);
++        assert_eq!(settings.even_parity, options & 4 != 0);
++        assert_eq!(settings.inverted, options & 1 != 0);
++        assert_eq!(settings.half_duplex, options & 8 != 0);
++        assert_eq!(settings.push_pull, options & 16 != 0);
++    }
++}
++
++#[test]
++fn settings_inverted_and_half_duplex() {
++    for provider in [1, 10, 15] {
++        let mut cfg_inv = test_config();
++        cfg_inv.get_mut::<RxConfig>().serialrx_inverted = 1;
++        let mut cfg_hd = test_config();
++        cfg_hd.get_mut::<RxConfig>().halfDuplex = 1;
++
++        let c_inv = CReceiver::new(provider, |cfg| {
++            cfg.get_mut::<RxConfig>().serialrx_inverted = 1;
++        });
++        let settings_inv = Spektrum::settings(cfg_inv.get::<RxConfig>());
++        assert_eq!(settings_inv, expected_settings(cfg_inv.get::<RxConfig>()));
++        let (baud, mode, options) = c_inv.fc.uart_settings(0).expect("UART1 offen");
++        assert_eq!(settings_inv.baud, baud);
++        assert_eq!(settings_inv.tx, mode & 2 != 0);
++        assert_eq!(settings_inv.inverted, options & 1 != 0);
++        assert!(settings_inv.inverted);
++        assert!(!settings_inv.half_duplex);
++
++        let c_hd = CReceiver::new(provider, |cfg| {
++            cfg.get_mut::<RxConfig>().halfDuplex = 1;
++        });
++        let settings_hd = Spektrum::settings(cfg_hd.get::<RxConfig>());
++        assert_eq!(settings_hd, expected_settings(cfg_hd.get::<RxConfig>()));
++        let (baud, mode, options) = c_hd.fc.uart_settings(0).expect("UART1 offen");
++        assert_eq!(settings_hd.baud, baud);
++        assert_eq!(settings_hd.tx, mode & 2 != 0);
++        assert_eq!(settings_hd.half_duplex, options & 8 != 0);
++        assert!(settings_hd.half_duplex);
++        assert!(!settings_hd.inverted);
++    }
++}
++
++#[test]
++fn random_bytes_match_c() {
++    let (mut rx, c, mut link) = make(1);
++    let mut rng = Rng(0x1234_5678_9abc_def1);
++    let mut now = 0u32;
++    for _ in 0..200_000 {
++        now = now.wrapping_add(rng.range(1, 300));
++        feed_byte(&mut rx, &c, &mut link, now, rng.byte());
++    }
++}
++
++#[test]
++fn random_bytes_match_c_srxl() {
++    let (mut rx, c, mut link) = make(10);
++    let mut rng = Rng(0x2234_5678_9abc_def1);
++    let mut now = 0u32;
++    for _ in 0..20_000 {
++        now = now.wrapping_add(rng.range(1, 300));
++        feed_byte(&mut rx, &c, &mut link, now, rng.byte());
++    }
++}
++
++#[test]
++fn random_bytes_match_c_1024() {
++    let (mut rx, c, mut link) = make(15);
++    let mut rng = Rng(0x3234_5678_9abc_def1);
++    let mut now = 0u32;
++    for _ in 0..20_000 {
++        now = now.wrapping_add(rng.range(1, 300));
++        feed_byte(&mut rx, &c, &mut link, now, rng.byte());
++    }
++}
++
++#[test]
++fn valid_frames_and_corrupted_frames() {
++    for provider in [1, 10, 15] {
++        let (mut rx, c, mut link) = make(provider);
++        let mut rng = Rng(0x4234_5678_9abc_def1 + provider as u64);
++        let mut counters = (0usize, 0usize); // (gültig, verworfen)
++        let mut aborted = 0usize;
++        let mut now = 0u32;
++
++        for _ in 0..500 {
++            let frame = build_frame_random(&mut rng, provider);
++            now = feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++            now = now.wrapping_add(7000); // > 5000 µs Pause zum nächsten Rahmen
++        }
++
++        // Verfälschte Rahmen: ohne Prüfbyte wird nichts verworfen,
++        // die Werte ändern sich aber (oder ein ungültiger Systemtyp
++        // schaltet die Fade-Auswertung auf externe Satelliten um).
++        for _ in 0..20 {
++            let mut frame = build_frame_random(&mut rng, provider);
++            frame[10] ^= 0xFF;
++            now = feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++            now = now.wrapping_add(7000);
++        }
++        for _ in 0..10 {
++            let mut frame = build_frame_random(&mut rng, provider);
++            frame[1] = 0xFF; // kein DSM2/DSMX-Systemtyp
++            now = feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++            now = now.wrapping_add(7000);
++        }
++
++        // Doppelte Rahmen: derselbe Rahmen zweimal hintereinander.
++        let frame = build_frame_random(&mut rng, provider);
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++        now = now.wrapping_add(7000);
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++        now = now.wrapping_add(7000);
++
++        // Abgeschnittene Rahmen: nur die ersten 10 Byte, dann abgebrochen.
++        for _ in 0..10 {
++            let frame = build_frame_random(&mut rng, provider);
++            for (i, b) in frame.iter().take(10).enumerate() {
++                feed_byte(&mut rx, &c, &mut link, now + (i as u32) * 120, *b);
++            }
++            aborted += 1;
++            now = now.wrapping_add(7000);
++        }
++
++        // Zeitlich gedehnte Rahmen: Pause > 5000 µs mitten im Rahmen.
++        for _ in 0..10 {
++            let frame = build_frame_random(&mut rng, provider);
++            for (i, b) in frame.iter().take(8).enumerate() {
++                feed_byte(&mut rx, &c, &mut link, now + (i as u32) * 120, *b);
++            }
++            let rest_start = now + 7 * 120 + 6001;
++            for (i, b) in frame.iter().skip(8).enumerate() {
++                feed_byte(&mut rx, &c, &mut link, rest_start + (i as u32) * 120, *b);
++            }
++            // Die zweite Hälfte füllt nur Positionen 0..7: kein fertiger Rahmen.
++            assert_eq!(rx.status(rest_start + 7 * 120, &mut link), c.status());
++            counters.1 += 1;
++            aborted += 1;
++            now = rest_start + 7 * 120 + 7000;
++        }
++
++        // Müll zwischen den Rahmen.
++        for _ in 0..100 {
++            now = now.wrapping_add(120);
++            feed_byte(&mut rx, &c, &mut link, now, rng.byte());
++        }
++        now = now.wrapping_add(7000);
++
++        // Nach dem Müll wieder ein gültiger Rahmen.
++        let frame = build_frame_random(&mut rng, provider);
++        feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++
++        assert!(
++            counters.0 > 0,
++            "keine gültigen Rahmen (Provider {provider})"
++        );
++        assert!(
++            counters.1 > 0,
++            "keine verworfenen Rahmen (Provider {provider})"
++        );
++        assert!(
++            aborted > 0,
++            "keine abgebrochenen Rahmen (Provider {provider})"
++        );
++        assert!(
++            counters.0 >= 500,
++            "zu wenige gültige Rahmen (Provider {provider})"
++        );
++    }
++}
++
++#[test]
++fn interbyte_timeout_boundary() {
++    for provider in [1, 10, 15] {
++        let (mut rx, c, mut link) = make(provider);
++        let mut rng = Rng(0x5234_5678_9abc_def1 + provider as u64);
++        let frame = build_frame(&mut rng, provider, 0);
++
++        // Pause von genau 5000 µs: Rahmen wird fertig (Abstand > 5000).
++        let mut now = 0u32;
++        for (i, b) in frame.iter().take(8).enumerate() {
++            feed_byte(&mut rx, &c, &mut link, now + (i as u32) * 120, *b);
++        }
++        let rest_start = now + 7 * 120 + 5000;
++        let mut last = status::PENDING;
++        for (i, b) in frame.iter().skip(8).enumerate() {
++            last = feed_byte(&mut rx, &c, &mut link, rest_start + (i as u32) * 120, *b);
++        }
++        assert_eq!(last, status::COMPLETE);
++
++        // Pause von 5001 µs: Rahmen wird abgebrochen.
++        now = rest_start + 7 * 120 + 7000;
++        for (i, b) in frame.iter().take(8).enumerate() {
++            feed_byte(&mut rx, &c, &mut link, now + (i as u32) * 120, *b);
++        }
++        let rest_start = now + 7 * 120 + 5001;
++        let mut last = status::PENDING;
++        for (i, b) in frame.iter().skip(8).enumerate() {
++            last = feed_byte(&mut rx, &c, &mut link, rest_start + (i as u32) * 120, *b);
++        }
++        assert_eq!(last, status::PENDING);
++    }
++}
++
++#[test]
++fn vtx_control_recognized_only() {
++    for provider in [1, 10, 15] {
++        let (mut rx, c, mut link) = make(provider);
++        let mut rng = Rng(0x6234_5678_9abc_def1 + provider as u64);
++        let mut counters = (0usize, 0usize);
++        let mut now = 0u32;
++
++        // VTX-Maske mit Bit 7 = 0 in Byte 2: Kanaldaten 4 Byte kürzer.
++        let mut frame = build_frame(&mut rng, provider, 0);
++        frame[12] = 0xE0;
++        frame[13] = 0x00;
++        frame[14] = 0xE0;
++        frame[15] = 0x00;
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++        now = now.wrapping_add(7000);
++
++        // VTX-Maske, aber Bit 7 gesetzt in Byte 2: normale Kanaldaten.
++        let mut frame = build_frame(&mut rng, provider, 0);
++        frame[12] = 0xE0;
++        frame[13] = 0x00;
++        frame[14] = 0xE0;
++        frame[15] = 0x00;
++        frame[2] = 0x80;
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++        now = now.wrapping_add(7000);
++
++        // Nahe, aber keine VTX-Maske.
++        let mut frame = build_frame(&mut rng, provider, 0);
++        frame[12] = 0xE0;
++        frame[13] = 0x00;
++        frame[14] = 0xE0;
++        frame[15] = 0x01;
++        feed_frame(&mut rx, &c, &mut link, now, &frame, 120, &mut counters);
++
++        assert_eq!(counters.0, 3, "Provider {provider}");
++        assert_eq!(counters.1, 0, "Provider {provider}");
++    }
++}
++
++#[test]
++fn rssi_channel_writes_after_second() {
++    // rssi_channel = 2 (1-basiert, also Kanal 1): erst nach dem
++    // zweiten Rahmen mit genau einer Sekunde Differenz wird
++    // `spekChannelData[1]` aus den Fade-Zählern geschrieben.
++    for provider in [1, 10, 15] {
++        let (mut rx, c, mut link) = make_rssi(provider, 2);
++        let mut rng = Rng(0x7234_5678_9abc_def1 + provider as u64);
++        let frame1 = build_frame(&mut rng, provider, 0);
++        let frame2 = build_frame(&mut rng, provider, 10);
++        let mut counters = (0usize, 0usize);
++
++        // Erster Rahmen: nur die Fade-Initialisierung, kein RSSI-Schreiben.
++        let mut now = 1_000_000u32;
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame1, 120, &mut counters);
++        // Zweiter Rahmen genau 500000 µs später: `current_secs` wächst um 1.
++        now = now.wrapping_add(500_000);
++        feed_frame(&mut rx, &c, &mut link, now, &frame2, 120, &mut counters);
++
++        assert_eq!(counters.0, 2, "Provider {provider}");
++        assert!(
++            rx.raw(1) != 988.0,
++            "kein RSSI-Schreiben (Provider {provider})"
++        );
++        assert_eq!(rx.raw(1).to_bits(), c.raw(1).to_bits());
++    }
++}
++
++#[test]
++fn rssi_channel_disabled_values() {
++    // 0, 13 (2048) und 8 (1024) bzw. 255: minus 1 >= Kanalzahl => aus.
++    for provider in [1, 10, 15] {
++        for rssi_channel in [0u8, 13, 255] {
++            let (mut rx, c, mut link) = make_rssi(provider, rssi_channel);
++            let mut rng = Rng(0x8234_5678_9abc_def1 + provider as u64 + rssi_channel as u64);
++            let frame1 = build_frame(&mut rng, provider, 0);
++            let frame2 = build_frame(&mut rng, provider, 10);
++            let mut counters = (0usize, 0usize);
++            let mut now = 1_000_000u32;
++            now = feed_frame(&mut rx, &c, &mut link, now, &frame1, 120, &mut counters);
++            now = now.wrapping_add(500_000);
++            feed_frame(&mut rx, &c, &mut link, now, &frame2, 120, &mut counters);
++            assert_eq!(counters.0, 2, "Provider {provider}, rssi {rssi_channel}");
++            // Kanal 1 bleibt aus der Kanaldaten-Schleife heraus (nicht
++            // der RSSI-Kanal), aber ohne Schreiben bleibt er der
++            // normale Slot-Kanal; die C-Vergleich in feed_byte
++            // prüft das bereits.
++        }
++    }
++}
++
++#[test]
++fn rssi_channel_first_channel() {
++    // rssi_channel = 1 -> Index 0: `rssi_channel == 0`, also wird
++    // Kanal 0 in der Kanaldaten-Schleife nicht übersprungen und
++    // `handle_rssi` schreibt nie (Index 0). `feed_byte` vergleicht
++    // den Kanalwert nach jedem Byte mit C.
++    for provider in [1, 10, 15] {
++        let (mut rx, c, mut link) = make_rssi(provider, 1);
++        let mut rng = Rng(0x9234_5678_9abc_def1 + provider as u64);
++        let frame1 = build_frame(&mut rng, provider, 0);
++        let frame2 = build_frame(&mut rng, provider, 10);
++        let mut counters = (0usize, 0usize);
++        let mut now = 1_000_000u32;
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame1, 120, &mut counters);
++        assert_eq!(rx.raw(0).to_bits(), c.raw(0).to_bits());
++        now = now.wrapping_add(500_000);
++        feed_frame(&mut rx, &c, &mut link, now, &frame2, 120, &mut counters);
++        assert_eq!(counters.0, 2, "Provider {provider}");
++        assert_eq!(rx.raw(0).to_bits(), c.raw(0).to_bits());
++    }
++}
++
++#[test]
++fn internal_system_types_stay_internal() {
++    // DSM2/DSMX 22 und 11 sind interne Satelliten: Fade ist nur
++    // Byte 0. Unbekannte Systemtypen sind externe Satelliten: Fade
++    // ist Byte 0/1 als 16-Bit-Wert. Der erste Rahmen steht bei
++    // Sekunde 1, der zweite bei Sekunde 2, damit ein Fade-Delta
++    // von 1 Sekunde RSSI schreibt. `feed_byte` vergleicht alle
++    // Kanäle nach jedem Byte mit C.
++    for provider in [1, 10, 15] {
++        let resolution = if provider == 15 { 1024 } else { 2048 };
++        let expected = if provider == 15 {
++            (resolution / 2) as f32 + 988.0
++        } else {
++            0.5 * (resolution / 2) as f32 + 988.0
++        };
++        for system in [0x01, 0x12, 0xa2, 0xb2] {
++            let (mut rx, c, mut link) = make_rssi(provider, 2);
++            let mut rng = Rng(0x51_5e_73_72 + provider as u64 * 17 + system as u64);
++            let frame1 = build_frame_sys(&mut rng, provider, 0, system);
++            let frame2 = build_frame_sys(&mut rng, provider, 10, system);
++            let mut counters = (0usize, 0usize);
++            let mut now = 500_000u32;
++            now = feed_frame(&mut rx, &c, &mut link, now, &frame1, 120, &mut counters);
++            now = now.wrapping_add(500_000);
++            feed_frame(&mut rx, &c, &mut link, now, &frame2, 120, &mut counters);
++            assert_eq!(counters.0, 2, "Provider {provider}, System {system:#x}");
++            assert_eq!(
++                rx.raw(1).to_bits(),
++                expected.to_bits(),
++                "Provider {provider}, System {system:#x}"
++            );
++        }
++        for system in [0x00, 0xff] {
++            let (mut rx, c, mut link) = make_rssi(provider, 2);
++            let mut rng = Rng(0x51_5e_73_72 + provider as u64 * 17 + system as u64);
++            let frame1 = build_frame_sys(&mut rng, provider, 0, system);
++            let frame2 = build_frame_sys(&mut rng, provider, 10, system);
++            let mut counters = (0usize, 0usize);
++            let mut now = 500_000u32;
++            now = feed_frame(&mut rx, &c, &mut link, now, &frame1, 120, &mut counters);
++            now = now.wrapping_add(500_000);
++            feed_frame(&mut rx, &c, &mut link, now, &frame2, 120, &mut counters);
++            assert_eq!(counters.0, 2, "Provider {provider}, System {system:#x}");
++            // Externer Fade 10<<8 + system: Delta 2560, also kein
++            // halber Resolution-Wert.
++            assert_ne!(
++                rx.raw(1).to_bits(),
++                expected.to_bits(),
++                "Provider {provider}, System {system:#x}"
++            );
++            assert_eq!(rx.raw(1).to_bits(), c.raw(1).to_bits());
++        }
++    }
++}
++
++#[test]
++fn virtual_rssi_first_frame_at_zero_seconds() {
++    // Erster Rahmen bei Sekunde 0, zweiter bei Sekunde 1 mit
++    // gleichem Fade: `fade_last_sec` bleibt 0 (Sentinel), also
++    // initialisiert der zweite Rahmen erneut und schreibt kein
++    // RSSI. Ein `== 1`-Sentinel würde dagegen mit Ständ 0
++    // schreiben.
++    for provider in [1, 10, 15] {
++        let (mut rx, c, mut link) = make_rssi(provider, 2);
++        let mut rng = Rng(0x8e_20_00_00 + provider as u64);
++        let frame1 = build_frame(&mut rng, provider, 10);
++        let frame2 = build_frame(&mut rng, provider, 10);
++        let mut counters = (0usize, 0usize);
++        let mut now = 0u32;
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame1, 120, &mut counters);
++        now = now.wrapping_add(500_000);
++        feed_frame(&mut rx, &c, &mut link, now, &frame2, 120, &mut counters);
++        assert_eq!(counters.0, 2, "Provider {provider}");
++        // `fade_last_sec` bleibt 0 (Sentinel), also initialisiert
++        // der zweite Rahmen erneut und schreibt kein RSSI.
++        assert_eq!(
++            rx.raw(1).to_bits(),
++            988.0f32.to_bits(),
++            "Provider {provider}"
++        );
++    }
++}
++
++#[test]
++fn virtual_rssi_gap_over_one_second_no_write() {
++    // Sekundendifferenz > 1 schreibt kein RSSI, Sekundendifferenz
++    // 1 schreibt. Der zweite Rahmen steht bei Sekunde 4, der
++    // dritte bei Sekunde 5.
++    for provider in [1, 10, 15] {
++        let resolution = if provider == 15 { 1024 } else { 2048 };
++        let expected = if provider == 15 {
++            (resolution / 2) as f32 + 988.0
++        } else {
++            0.5 * (resolution / 2) as f32 + 988.0
++        };
++        let (mut rx, c, mut link) = make_rssi(provider, 2);
++        let mut rng = Rng(0x9a_10_00_00 + provider as u64);
++        let frame1 = build_frame(&mut rng, provider, 0);
++        let frame2 = build_frame(&mut rng, provider, 20);
++        let frame3 = build_frame(&mut rng, provider, 30);
++        let mut counters = (0usize, 0usize);
++        let mut now = 500_000u32;
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame1, 120, &mut counters);
++        now = now.wrapping_add(1_500_000);
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame2, 120, &mut counters);
++        assert_eq!(
++            rx.raw(1).to_bits(),
++            988.0f32.to_bits(),
++            "Provider {provider}"
++        );
++        now = now.wrapping_add(500_000);
++        feed_frame(&mut rx, &c, &mut link, now, &frame3, 120, &mut counters);
++        assert_eq!(counters.0, 3, "Provider {provider}");
++        assert_eq!(
++            rx.raw(1).to_bits(),
++            expected.to_bits(),
++            "Provider {provider}"
++        );
++    }
++}
++
++#[test]
++fn virtual_rssi_exact_second_boundary() {
++    // Das letzte Byte steht exakt bei 500_000 und 1_000_000 µs
++    // (`current_secs` 1 und 2): ein zweiter Rahmen schreibt RSSI.
++    // Die Starts sind 1800 µs früher, damit `feed_frame` das
++    // letzte Byte auf die exakte Sekundengrenze trifft.
++    // Eine Division durch 1001 gäbe 0 und 1 und würde den
++    // zweiten Rahmen erneut als erste Initialisierung behandeln.
++    for provider in [1, 10, 15] {
++        let resolution = if provider == 15 { 1024 } else { 2048 };
++        let expected = if provider == 15 {
++            (resolution / 2) as f32 + 988.0
++        } else {
++            0.5 * (resolution / 2) as f32 + 988.0
++        };
++        let (mut rx, c, mut link) = make_rssi(provider, 2);
++        let mut rng = Rng(0x9c_00_00_00 + provider as u64);
++        let frame1 = build_frame(&mut rng, provider, 0);
++        let frame2 = build_frame(&mut rng, provider, 10);
++        let mut counters = (0usize, 0usize);
++        feed_frame(&mut rx, &c, &mut link, 498_200, &frame1, 120, &mut counters);
++        feed_frame(&mut rx, &c, &mut link, 998_200, &frame2, 120, &mut counters);
++        assert_eq!(counters.0, 2, "Provider {provider}");
++        assert_eq!(
++            rx.raw(1).to_bits(),
++            expected.to_bits(),
++            "Provider {provider}"
++        );
++    }
++}
++
++#[test]
++fn virtual_rssi_external_fade_is_16_bit() {
++    // Unbekannter Systemtyp schaltet auf externe Satelliten um:
++    // `fade = (Byte 0 << 8) + Byte 1`. Fade 1, System 0x00:
++    // `fade` = 256 und `map(256, 20, 0, 0, resolution)` ergibt
++    // als u16 41370 (2048) bzw. 53453 (1024). `<< 9` ergäbe 512
++    // und einen anderen Kanalwert. Die Starts treffen das letzte
++    // Byte exakt auf Sekunde 1 und 2.
++    for provider in [1, 10, 15] {
++        let expected: f32 = if provider == 15 {
++            53453.0 + 988.0
++        } else {
++            0.5 * 41370.0 + 988.0
++        };
++        let (mut rx, c, mut link) = make_rssi(provider, 2);
++        let mut rng = Rng(0x9d_00_00_00 + provider as u64);
++        let frame1 = build_frame_sys(&mut rng, provider, 0, 0x00);
++        let frame2 = build_frame_sys(&mut rng, provider, 1, 0x00);
++        let mut counters = (0usize, 0usize);
++        feed_frame(&mut rx, &c, &mut link, 498_200, &frame1, 120, &mut counters);
++        feed_frame(&mut rx, &c, &mut link, 998_200, &frame2, 120, &mut counters);
++        assert_eq!(counters.0, 2, "Provider {provider}");
++        assert_eq!(
++            rx.raw(1).to_bits(),
++            expected.to_bits(),
++            "Provider {provider}"
++        );
++        assert_eq!(rx.raw(1).to_bits(), c.raw(1).to_bits());
++    }
++}
++
++#[test]
++fn virtual_rssi_same_second_no_write() {
++    // Zwei Rahmen in derselben Sekunde schreiben kein RSSI; der
++    // Fade-Zähler wird erst bei Sekundendifferenz 1 ausgewertet.
++    for provider in [1, 10, 15] {
++        let (mut rx, c, mut link) = make_rssi(provider, 2);
++        let mut rng = Rng(0x9b_20_00_00 + provider as u64);
++        let frame1 = build_frame(&mut rng, provider, 10);
++        let frame2 = build_frame(&mut rng, provider, 20);
++        let mut counters = (0usize, 0usize);
++        let mut now = 500_000u32;
++        now = feed_frame(&mut rx, &c, &mut link, now, &frame1, 120, &mut counters);
++        now = now.wrapping_add(7_000);
++        feed_frame(&mut rx, &c, &mut link, now, &frame2, 120, &mut counters);
++        assert_eq!(counters.0, 2, "Provider {provider}");
++        assert_eq!(
++            rx.raw(1).to_bits(),
++            988.0f32.to_bits(),
++            "Provider {provider}"
++        );
++    }
++}

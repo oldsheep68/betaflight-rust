@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 527
+pg = "rangefinderConfig"
+values = [
+  { index = 608, name = "rangefinder_hardware", type = "u8", section = "master", mode = "lookup", offset = 0, field = "rangefinder_hardware", table = 35 },
+  { index = 609, name = "rangefinder_uart", type = "i8", section = "master", mode = "identifier", offset = 1, field = "rangefinder_uart", identifier_kind = 0 },
+]

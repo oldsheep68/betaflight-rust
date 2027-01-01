@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "sonarConfig"
+pgn = 516
+version = 1
+registry_order = 84
+c_type = "sonarConfig_t"
+length = 1
+element_size = 2
+total_size = 2
+reset = "template"
+reset_bytes = "0000"
+fields = [
+  { offset = 0, name = "triggerTag", type = "u8" },
+  { offset = 1, name = "echoTag", type = "u8" },
+]

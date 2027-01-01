@@ -1,0 +1,10 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 22
+pg = "imuConfig"
+values = [
+  { index = 212, name = "imu_dcm_kp", type = "u16", section = "master", mode = "direct", offset = 0, field = "imu_dcm_kp", min = 0, max = 32000 },
+  { index = 213, name = "imu_dcm_ki", type = "u16", section = "master", mode = "direct", offset = 2, field = "imu_dcm_ki", min = 0, max = 32000 },
+  { index = 214, name = "small_angle", type = "u8", section = "master", mode = "direct", offset = 4, field = "small_angle", min = 0, max = 180 },
+  { index = 215, name = "imu_process_denom", type = "u8", section = "master", mode = "direct", offset = 5, field = "imu_process_denom", min = 1, max = 4 },
+  { index = 216, name = "mag_declination", type = "i16", section = "master", mode = "direct", offset = 6, field = "mag_declination", min = -300, max = 300 },
+]

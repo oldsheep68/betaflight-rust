@@ -1,0 +1,9 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 512
+pg = "displayPortProfileMsp"
+values = [
+  { index = 586, name = "displayport_msp_col_adjust", type = "i8", section = "master", mode = "direct", offset = 0, field = "colAdjust", min = -6, max = 0 },
+  { index = 587, name = "displayport_msp_row_adjust", type = "i8", section = "master", mode = "direct", offset = 1, field = "rowAdjust", min = -3, max = 0 },
+  { index = 588, name = "displayport_msp_fonts", type = "u8", section = "master", mode = "array", offset = 5, field = "fontSelection", length = 4 },
+  { index = 589, name = "displayport_msp_use_device_blink", type = "u8", section = "master", mode = "lookup", offset = 9, field = "useDeviceBlink", table = 0 },
+]

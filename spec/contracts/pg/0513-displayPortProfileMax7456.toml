@@ -1,0 +1,20 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "displayPortProfileMax7456"
+pgn = 513
+version = 0
+registry_order = 86
+c_type = "displayPortProfile_t"
+length = 1
+element_size = 10
+total_size = 10
+reset = "function"
+reset_fn = "pgResetFn_displayPortProfileMax7456"
+fields = [
+  { offset = 0, name = "colAdjust", type = "i8" },
+  { offset = 1, name = "rowAdjust", type = "i8" },
+  { offset = 2, name = "invert", type = "bool" },
+  { offset = 3, name = "blackBrightness", type = "u8" },
+  { offset = 4, name = "whiteBrightness", type = "u8" },
+  { offset = 5, name = "fontSelection", type = "u8", dim = [4] },
+  { offset = 9, name = "useDeviceBlink", type = "u8" },
+]

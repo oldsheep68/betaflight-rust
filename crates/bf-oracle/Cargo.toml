@@ -1,0 +1,12 @@
+[package]
+name = "bf-oracle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+cc.workspace = true
+
+[dependencies]
+bf-hal-api.workspace = true

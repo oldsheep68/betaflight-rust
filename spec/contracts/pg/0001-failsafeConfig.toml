@@ -1,0 +1,21 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "failsafeConfig"
+pgn = 1
+version = 2
+registry_order = 24
+c_type = "failsafeConfig_t"
+length = 1
+element_size = 12
+total_size = 12
+reset = "template"
+reset_bytes = "e80364000f3c000105001e00"
+fields = [
+  { offset = 0, name = "failsafe_throttle", type = "u16" },
+  { offset = 2, name = "failsafe_throttle_low_delay", type = "u16" },
+  { offset = 4, name = "failsafe_delay", type = "u8" },
+  { offset = 5, name = "failsafe_landing_time", type = "u8" },
+  { offset = 6, name = "failsafe_switch_mode", type = "u8" },
+  { offset = 7, name = "failsafe_procedure", type = "u8" },
+  { offset = 8, name = "failsafe_recovery_delay", type = "u16" },
+  { offset = 10, name = "failsafe_stick_threshold", type = "u8" },
+]

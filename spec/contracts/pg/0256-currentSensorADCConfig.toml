@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "currentSensorADCConfig"
+pgn = 256
+version = 0
+registry_order = 72
+c_type = "currentSensorADCConfig_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "template"
+reset_bytes = "90010000"
+fields = [
+  { offset = 0, name = "scale", type = "i16" },
+  { offset = 2, name = "offset", type = "i16" },
+]

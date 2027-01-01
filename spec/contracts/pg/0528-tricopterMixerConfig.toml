@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "tricopterMixerConfig"
+pgn = 528
+version = 0
+registry_order = 97
+c_type = "tricopterMixerConfig_t"
+length = 1
+element_size = 1
+total_size = 1
+reset = "template"
+reset_bytes = "00"
+fields = [
+  { offset = 0, name = "dummy", type = "u8" },
+]

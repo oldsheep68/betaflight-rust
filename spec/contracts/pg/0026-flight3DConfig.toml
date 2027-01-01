@@ -1,0 +1,20 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "flight3DConfig"
+pgn = 26
+version = 0
+registry_order = 61
+c_type = "flight3DConfig_t"
+length = 1
+element_size = 14
+total_size = 14
+reset = "template"
+reset_bytes = "7e05ea05b4053200e803d0070000"
+fields = [
+  { offset = 0, name = "deadband3d_low", type = "u16" },
+  { offset = 2, name = "deadband3d_high", type = "u16" },
+  { offset = 4, name = "neutral3d", type = "u16" },
+  { offset = 6, name = "deadband3d_throttle", type = "u16" },
+  { offset = 8, name = "limit3d_low", type = "u16" },
+  { offset = 10, name = "limit3d_high", type = "u16" },
+  { offset = 12, name = "switched_mode3d", type = "u8" },
+]

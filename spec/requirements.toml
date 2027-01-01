@@ -1,0 +1,586 @@
+# Anforderungen der Pilotphase M1. Spätere: requirements-backlog.toml
+[[req]]
+id = "REQ-MEM-001"
+text = "Das F405-Abbild belegt nur 0x08000000-0x08003FFF und ab 0x08008000. Der Konfigurationssektor 0x08004000-0x08007FFF ist im Hex nicht enthalten."
+verify = ["host"]
+rationale = "Gleiche Aufteilung wie stm32_flash_f405.ld; ein Update ohne Vollständiges Löschen erhält die Konfiguration."
+
+[[req]]
+id = "REQ-MEM-002"
+text = "Das Pilotabbild belegt höchstens 200 KiB Flash und 64 KiB RAM."
+verify = ["host"]
+rationale = "Früher Hinweis auf Grössenprobleme."
+
+[[req]]
+id = "REQ-UPD-001"
+text = "Die unveränderte Betaflight App flasht das lokale Hex per DFU und verbindet sich danach."
+verify = ["manual"]
+targets = ["fc-f405", "bp-f411"]
+rationale = "Updatefähigkeit wie beim Original."
+
+[[req]]
+id = "REQ-UPD-002"
+text = "CLI-Befehl 'bl' und MSP_REBOOT mit Modus 1 starten den ROM-Bootloader (USB 0483:df11) innerhalb von 5 s."
+verify = ["hil"]
+targets = ["fc-f405", "bp-f411"]
+rationale = "Die App löst Updates ohne Tastendruck aus."
+
+[[req]]
+id = "REQ-CFG-001"
+text = "Grösse und Feldoffsets aller 98 F405-Parametergruppen stimmen mit contracts/pg überein."
+verify = ["host"]
+rationale = "Binärkompatibilität der gespeicherten Konfiguration."
+
+[[req]]
+id = "REQ-CFG-002"
+text = "Ein vom C-Original geschriebenes Konfigurationsabbild wird gelesen, und jede seiner Gruppen wird mit gleicher Version und gleichem Inhalt wieder geschrieben. Zusätzliche Gruppen und eine andere Reihenfolge sind erlaubt. Werte bleiben beim Wechsel in beide Richtungen erhalten."
+verify = ["host", "hil"]
+targets = ["fc-f405"]
+rationale = "Wechsel zwischen C und Rust ohne Datenverlust."
+
+[[req]]
+id = "REQ-CFG-003"
+text = "Beschädigte Abbilder (falsche CRC, Länge, Magic) werden erkannt, ohne Lesezugriff ausserhalb des Sektors."
+verify = ["host"]
+rationale = "Stromausfall beim Speichern."
+
+[[req]]
+id = "REQ-MSP-001"
+text = "Anfragen und Antworten in V1, V1 Jumbo, V2 über V1 und V2 nativ sind bytegleich zum C-Original."
+verify = ["host"]
+rationale = "App, Funkfernsteuerungs-Skripte und HD-Systeme nutzen verschiedene Formate."
+
+[[req]]
+id = "REQ-MSP-002"
+text = "Die Kennungsnachrichten (1-5, 160, 0x300C) liefern dieselben Bytes wie das C-Original auf demselben Board, ausgenommen Builddatum, Zeit und Revision sowie Felder aus noch nicht portierten Teilen (Sensoren, Motoren, Empfänger, Signatur)."
+verify = ["host", "hil"]
+targets = ["fc-f405", "bp-f411"]
+rationale = "Die App erkennt daran Firmware, Board und Funktionen."
+
+[[req]]
+id = "REQ-MSP-003"
+text = "Eine Million zufällige oder verstümmelte Eingabebytes führen zu keinem Panic; danach wird eine gültige Anfrage beantwortet."
+verify = ["host"]
+rationale = "Störungen auf der Leitung dürfen die Firmware nicht stoppen."
+
+[[req]]
+id = "REQ-CLI-001"
+text = "'get', 'set', 'dump' und 'help' erzeugen für portierte Parameter zeichengleiche Ausgaben zum C-Original."
+verify = ["host", "hil"]
+targets = ["fc-f405", "bp-f411"]
+rationale = "App und Presets werten CLI-Text aus."
+
+[[req]]
+id = "REQ-CLI-002"
+text = "'set' mit Werten ausserhalb der Grenzen ändert nichts und meldet denselben Fehlertext wie das C-Original."
+verify = ["host"]
+rationale = "Schutz vor ungültiger Konfiguration."
+
+[[req]]
+id = "REQ-SCH-001"
+text = "Der Scheduler wählt bei gleicher Zeitfolge dieselben Tasks in derselben Reihenfolge wie das C-Original."
+verify = ["host"]
+rationale = "Zeitverhalten ist Teil des Flugverhaltens."
+
+[[req]]
+id = "REQ-NUM-001"
+text = "Filterfunktionen ohne libm-Aufruf liefern bitgleiche f32-Ergebnisse zum C-Original; mit libm höchstens 1e-5 relative Abweichung."
+verify = ["host"]
+rationale = "Gleiches Regelverhalten."
+
+[[req]]
+id = "REQ-CLK-001"
+text = "Die Systemzeit weicht über 60 s höchstens 0,05 % von der Zeit des PCs ab; auf Flugcontrollern höchstens 0,02 % von der Uhr des C-Originals auf demselben Board."
+verify = ["hil"]
+targets = ["fc-f405", "bp-f411"]
+rationale = "Nachweis, dass der Takt aus dem Quarz stammt; interner Oszillator läge bei bis zu 1 %. Billige Taktgeber auf Flugcontrollern weichen selbst stärker ab (JHEF405PRO: -0,075 %), das darf nicht als Fehler der Firmware zählen."
+
+[[req]]
+id = "REQ-USB-001"
+text = "USB meldet sich als 0483:5740, Hersteller 'Betaflight', und nimmt nach 100 Trennungen durch Neustart weiterhin Verbindungen an."
+verify = ["hil"]
+targets = ["fc-f405", "bp-f411"]
+rationale = "Treiberzuordnung und App-Erkennung."
+
+[[req]]
+id = "REQ-SAFE-001"
+text = "Motorpins steuert nur die Motorausgabe an. Sie wird erst eingerichtet, wenn der Flugregler steht oder ein Motortest verlangt ist, und sendet unscharf ohne Auftrag nur Stopp."
+verify = ["host"]
+rationale = "Ohne fertigen Flugregler bleiben die Motorausgänge im Reset-Zustand."
+
+[[req]]
+id = "REQ-MEM-003"
+text = "Das F411-Abbild belegt nur 0x08000000-0x08003FFF und 0x08008000-0x0807FFFF; die Vektortabelle beginnt mit Stapelzeiger 0x20020000."
+verify = ["host"]
+rationale = "Gleiche Aufteilung wie stm32_flash_f411.ld. Der F411 hat kein CCM, der Stapel liegt im RAM."
+
+[[req]]
+id = "REQ-CFG-004"
+text = "Eine mit 'set' und 'save' geänderte Einstellung ist nach dem Neustart unverändert vorhanden."
+verify = ["hil"]
+targets = ["bp-f411"]
+rationale = "Nachweis des Flash-Treibers auf echter Hardware, bevor ein Flugcontroller beschrieben wird."
+
+[[req]]
+id = "REQ-SAFE-002"
+text = "Das Flashwerkzeug schreibt nur, wenn genau ein DFU-Gerät angeschlossen ist und dessen Speicherplan zum gewählten Board passt."
+verify = ["host"]
+rationale = "Am selben PC hängen fremde STM32-Boards, die sich im DFU-Modus mit derselben USB-Kennung melden."
+
+[[req]]
+id = "REQ-SAFE-003"
+text = "Auf einem Chip mit unerwarteter Kennung (DBGMCU_IDCODE) stellt die Firmware weder Takt noch USB ein."
+verify = ["host"]
+rationale = "Die Black Pill gibt es auch mit STM32F401 (höchstens 84 MHz); im DFU-Modus ist er nicht vom F411 zu unterscheiden."
+
+[[req]]
+id = "REQ-SAFE-004"
+text = "Drei Abstürze ohne 10 s störungsfreien Lauf dazwischen führen in den ROM-Bootloader; gewollte Neustarts zählen nicht."
+verify = ["host"]
+rationale = "Eine fehlerhafte Firmware bleibt ohne Taster ersetzbar."
+
+[[req]]
+id = "REQ-CFG-005"
+text = "Nach vollständigem Löschen stimmen die Standardwerte aller Parametergruppen mit denen des C-Originals auf demselben Board überein, ausgenommen die in spec/contracts/golden/board-defaults.toml genannten Laufzeitwerte."
+verify = ["host", "manual"]
+targets = ["fc-f405"]
+rationale = "Fehlt eine Gruppe, setzt das C-Original beim nächsten Start alle Einstellungen zurück."
+
+[[req]]
+id = "REQ-GYRO-001"
+text = "Gyrodaten werden mit der Rate des Sensors gelesen; verlorene Abtastungen in 60 s: 0."
+verify = ["host", "hil"]
+targets = ["fc-f405"]
+rationale = "Grundlage der Regelung. Host: Zählwerk und Ablauf, HIL: Messung am Board."
+
+[[req]]
+id = "REQ-GYRO-002"
+text = "Ausrichtung, Kalibrierung, Filter und Schutzfunktionen folgen dem C-Original: Gyro höchstens 0,01 °/s Abweichung, Beschleunigung höchstens 1e-4 relativ."
+verify = ["host"]
+rationale = "Gleiches Flugverhalten bei gleicher Konfiguration."
+
+[[req]]
+id = "REQ-GYRO-003"
+text = "MPU-6000, BMI270 und ICM-426xx werden mit derselben Registerfolge erkannt und eingerichtet wie im C-Original."
+verify = ["host"]
+rationale = "Bestückung der F405-Boards; weitere Sensoren folgen nach demselben Muster."
+
+[[req]]
+id = "REQ-SET-001"
+text = "Laden, Prüfen, Zurücksetzen und Speichern der Konfiguration ergeben dieselben Werte wie das C-Original; der Zustand „eingerichtet' bleibt nach dem Speichern erhalten."
+verify = ["host"]
+rationale = "Die App fragt sonst bei jeder Verbindung nach der Ersteinrichtung."
+
+[[req]]
+id = "REQ-CLI-010"
+text = "'dump all' und 'diff all' sind bei gleicher Konfiguration zeichengleich zum C-Original, ausgenommen die im Test genannten Zeilen, und lassen sich verlustfrei zurückspielen."
+verify = ["host"]
+rationale = "Sicherung und Wiederherstellung über die App."
+
+[[req]]
+id = "REQ-ATT-001"
+text = "Die Lageberechnung liefert bei gleichen Eingaben dieselben Winkel wie das C-Original (0,1° Auflösung, gleiche Werte)."
+verify = ["host"]
+rationale = "Grundlage von ANGLE und HORIZON."
+
+[[req]]
+id = "REQ-RC-001"
+text = "Sollraten, Glättung und Vorsteuerung folgen dem C-Original mit höchstens 1e-5 relativer Abweichung."
+verify = ["host"]
+rationale = "Steuergefühl."
+
+[[req]]
+id = "REQ-MIX-001"
+text = "Der Mischer liefert für alle Mischertypen dieselben Motorwerte wie das C-Original mit höchstens 1e-5 relativer Abweichung."
+verify = ["host"]
+rationale = "Flugverhalten."
+
+[[req]]
+id = "REQ-PID-001"
+text = "PID, Mixer und Lageschätzung folgen einer aufgezeichneten Eingabefolge des C-Originals mit höchstens 1e-4 relativer Abweichung."
+verify = ["host"]
+rationale = "Gleiches Flugverhalten bei gleicher Konfiguration."
+
+[[req]]
+id = "REQ-RX-001"
+text = "Alle seriellen Empfängerprotokolle des F405-Builds ausser Jeti EX Bus und MAVLink liefern bei gleicher Bytefolge dieselben Kanalwerte und Zustände wie das C-Original; beliebige Bytes führen nie zu einem Absturz."
+verify = ["host"]
+rationale = "Eingabe von aussen."
+
+[[req]]
+id = "REQ-RX-002"
+text = "Kanalbereiche, Reihenfolge, Ersatzwerte bei Signalverlust, RSSI und Verbindungsqualität sind gleich dem C-Original."
+verify = ["host"]
+rationale = "Bedienung und Warnungen."
+
+[[req]]
+id = "REQ-FS-001"
+text = "Der Failsafe-Ablauf erreicht jede Phase zum selben Zeitpunkt wie das C-Original (Raster 10 ms)."
+verify = ["host"]
+rationale = "Sicherheit bei Verbindungsverlust."
+
+[[req]]
+id = "REQ-ARM-001"
+text = "Scharfschalten ist genau dann möglich, wenn das C-Original es zulässt; alle Sperrgründe sind gleich."
+verify = ["host"]
+rationale = "Kein unerwartetes Anlaufen."
+
+[[req]]
+id = "REQ-MOT-002"
+text = "Bei Entschärfen, Failsafe, Durchgehen und interner Notabschaltung liefert die Regelung spätestens einen Reglertakt nach dem C-Original den Ruhewert; NaN erreicht nie einen Motor."
+verify = ["host"]
+rationale = "Sicherheit; die Messung am Board folgt mit REQ-MOT-004."
+
+[[req]]
+id = "REQ-MOT-003"
+text = "DShot-Pakete, Befehlsfolgen und die Auswertung der Reglerantworten sind gleich dem C-Original."
+verify = ["host"]
+rationale = "Regler nehmen fehlerhafte Rahmen nicht an."
+
+[[req]]
+id = "REQ-BAT-001"
+text = "Spannung, Strom, Zellenzahl, Warnungen und Leistungsgrenze sind bei gleichen Messwerten gleich dem C-Original."
+verify = ["host"]
+rationale = "Schutz des Akkus."
+
+[[req]]
+id = "REQ-MSP-011"
+text = "MSP-Nachrichten zu Lage, Knüppeln, Motoren und Akku sind bei gleichem Zustand bytegleich."
+verify = ["host"]
+rationale = "Anzeige in der App."
+
+[[req]]
+id = "REQ-CLK-002"
+text = "Der AT32F435 läuft mit 288 MHz (APB1 und APB2 144 MHz, USB 48 MHz) aus 8 MHz HEXT; bleibt ein Bereit-Bit aus, läuft er mit 8 MHz aus HICK weiter."
+verify = ["host"]
+rationale = "Ohne Quarz bleibt das Board ansprechbar."
+
+[[req]]
+id = "REQ-UPD-003"
+text = "Der AT32F435 springt nach einem Wunsch genau einmal in den ROM-Bootloader; die Firmware beschreibt nie die User System Data."
+verify = ["host"]
+rationale = "Gleicher Updateweg wie im Original, Schutzbytes bleiben erhalten."
+
+[[req]]
+id = "REQ-GYRO-004"
+text = "SPI1, externer Interrupt und DMA des AT32F435 werden mit denselben Werten wie im C-Original eingestellt und haben Zeitgrenzen."
+verify = ["host"]
+rationale = "Gyro-Anbindung des JHEF435."
+
+[[req]]
+id = "REQ-USB-002"
+text = "Der AT32F435 meldet sich wie im Original als 2e3c:5740 mit der Seriennummer aus der Chip-ID und verwendet dieselben Puffer wie der F405."
+verify = ["host"]
+rationale = "Die App findet das Board unverändert."
+
+[[req]]
+id = "REQ-MEM-004"
+text = "Das AT32F435G-Abbild belegt nur 0x08000000-0x08003FFF und 0x08008000-0x080FFFFF; die Vektortabelle beginnt mit Stapelzeiger 0x20020000."
+verify = ["host"]
+rationale = "Gleiche Aufteilung wie at32_flash_f43xg.ld; 128 KiB RAM gibt es bei jeder Einstellung des Chips."
+
+[[req]]
+id = "REQ-CLK-003"
+text = "Der STM32G474 läuft mit 168 MHz aus HSE oder HSI, USB mit 48 MHz aus HSI48; bleibt ein Bereit-Bit aus, läuft er mit HSI weiter."
+verify = ["host"]
+rationale = "Gleicher Takt wie im Original, ohne dessen Endlosschleife."
+
+[[req]]
+id = "REQ-UPD-004"
+text = "Der STM32G474 springt nach einem Wunsch genau einmal in den ROM-Bootloader; die Firmware beschreibt nie Option Bytes."
+verify = ["host"]
+rationale = "Gleicher Updateweg wie im Original."
+
+[[req]]
+id = "REQ-GYRO-005"
+text = "SPI1, externer Interrupt und DMA des STM32G474 werden mit denselben Werten wie im C-Original eingestellt, haben Zeitgrenzen und benutzen nie CCM als DMA-Puffer."
+verify = ["host"]
+rationale = "Gyro-Anbindung der BETAFPVG473-Boards."
+
+[[req]]
+id = "REQ-USB-003"
+text = "Der STM32G474 verwendet dieselbe USB-Kennung und dieselben Puffer wie der F405."
+verify = ["host"]
+rationale = "Die App findet das Board unverändert."
+
+[[req]]
+id = "REQ-MEM-005"
+text = "Das STM32G474-Abbild belegt nur 0x08000000-0x080027FF und 0x08006000-0x0807FFFF; die Vektortabelle beginnt mit Stapelzeiger 0x20020000."
+verify = ["host"]
+rationale = "Gleiche Aufteilung wie stm32_flash_g474.ld, begrenzt auf das vorhandene Flash."
+
+[[req]]
+id = "REQ-BARO-001"
+text = "Jeder Barometertreiber erzeugt an I2C und SPI dieselben Busvorgänge, Wartezeiten und Messwerte wie das C-Original; Ausnahme sind die Funde F-034 bis F-040."
+verify = ["host"]
+rationale = "Gleiche Bausteine auf denselben Boards."
+
+[[req]]
+id = "REQ-BARO-002"
+text = "Auf dem JHEF405PRO liefert das Barometer über I2C1 mindestens 20 Messwerte je Sekunde ohne Busfehler, ohne dass eine Gyro-Messung verloren geht."
+verify = ["hil"]
+rationale = "Sensorbus und Gyro teilen sich Prozessor und Interruptpriorität."
+
+[[req]]
+id = "REQ-FLASH-002"
+text = "Auf dem JHEF405PRO beschreibt, liest und löscht der Flash-Treiber über SPI3 einen Sektor von 64 KiB ohne falsches Byte, das Löschen dauert höchstens 5 s, und keine Gyro-Messung geht verloren."
+verify = ["hil"]
+rationale = "Der Speicher für die Blackbox teilt sich den Bus mit dem OSD und den Prozessor mit dem Gyro."
+
+[[req]]
+id = "REQ-ADC-001"
+text = "Die Analogeingänge werden ohne CPU-Last fortlaufend gewandelt, belegen nie einen DMA-Strom des Gyros und laufen nach einem verpassten Wert von selbst weiter."
+verify = ["host"]
+rationale = "Akkuspannung und Strom sind sicherheitsrelevant, ein stehengebliebener Wert fällt niemandem auf."
+
+[[req]]
+id = "REQ-ADC-002"
+text = "Auf dem JHEF405PRO liegt die gemessene Versorgung bei 3300 mV ± 100 mV mit höchstens 20 mV Schwankung, die Chiptemperatur ohne Last zwischen 15 und 85 °C, und keine Gyro-Messung geht verloren."
+verify = ["hil"]
+rationale = "Beide Werte sind ohne Akku prüfbar und zeigen, dass Wandler und Werkskalibrierung stimmen."
+
+[[req]]
+id = "REQ-UART-001"
+text = "Jede serielle Schnittstelle sendet und empfängt mit den Einstellungen des Originals, liefert zu jedem Byte die Eintreffzeit auf 10 µs genau und zählt verlorene Bytes."
+verify = ["host"]
+rationale = "Empfängerprotokolle erkennen Rahmen am Abstand der Bytes."
+
+[[req]]
+id = "REQ-UART-002"
+text = "Auf dem JHEF405PRO überträgt jede Schnittstelle von 9600 Baud bis 1,87 MBaud ohne falsches, fehlendes oder verlorenes Byte, die Dauer weicht höchstens 5 Promille ab, und keine Gyro-Messung geht verloren."
+verify = ["hil"]
+rationale = "1,87 MBaud ist die schnellste Stufe von CRSF an den langsamen Schnittstellen; je Byte bleiben 5 µs."
+
+[[req]]
+id = "REQ-I2C-001"
+text = "Ein I2C-Auftrag endet nach höchstens 10 ms, und nach jedem Fehler ist der Bus ohne Neustart wieder benutzbar."
+verify = ["host"]
+rationale = "F-049 bis F-051: In C fällt das Barometer sonst bis zum Neustart aus."
+
+[[req]]
+id = "REQ-MAG-001"
+text = "Jeder Kompasstreiber erzeugt dieselben Busvorgänge, Wartezeiten und Messwerte wie das C-Original."
+verify = ["host"]
+rationale = "Gleiche Bausteine auf denselben Boards."
+
+[[req]]
+id = "REQ-TLM-002"
+text = "Jedes Telemetrieprotokoll sendet bei gleichem Flugzustand, gleicher Konfiguration und gleichen Zeitpunkten dieselben Bytes wie das C-Original; Ausnahme sind die Funde F-043, F-045 bis F-048, F-105 und F-108."
+verify = ["host"]
+rationale = "Fernsteuerungen und Empfänger arbeiten unverändert weiter."
+
+[[req]]
+id = "REQ-VTX-001"
+text = "SmartAudio und Tramp senden dieselben Befehle zu denselben Zeitpunkten und liefern denselben Gerätezustand wie das C-Original."
+verify = ["host"]
+rationale = "Vorhandene Videosender lassen sich unverändert steuern."
+
+[[req]]
+id = "REQ-BBX-001"
+text = "Zahlenkodierung und Huffman-Verdichtung des Flugschreibers sind bytegleich mit dem C-Original."
+verify = ["host"]
+rationale = "Blackbox Explorer und App lesen die Aufzeichnungen."
+
+[[req]]
+id = "REQ-FLASH-001"
+text = "Flash-Treiber und Flash-Dateisystem erzeugen dieselben Vorgänge am SPI und denselben Speicherinhalt wie das C-Original; Ausnahme sind die Funde F-057 bis F-059. Kein Aufruf wartet länger als 5 s je Vorgang."
+verify = ["host"]
+rationale = "Vorhandene Aufzeichnungen bleiben lesbar, Blackbox Explorer und App arbeiten unverändert."
+
+[[req]]
+id = "REQ-OSD-001"
+text = "Der Treiber für MAX7456 und AT7456E erzeugt dieselben Vorgänge am SPI und dasselbe Bild wie das C-Original; Ausnahme ist F-060."
+verify = ["host"]
+rationale = "Gleiche Anzeige auf denselben Boards."
+
+[[req]]
+id = "REQ-BEEP-001"
+text = "Tonfolgen, Vorrang, Warnleuchte und das Rufsignal über die Motoren verlaufen zu denselben Zeitpunkten wie im C-Original."
+verify = ["host"]
+rationale = "Der Pilot erkennt die Meldungen am Ton; das Rufsignal hilft beim Wiederfinden."
+
+[[req]]
+id = "REQ-BARO-003"
+text = "Die Höhe aus dem Barometer weicht höchstens 1,5 cm vom C-Original ab; Beginn und Ende des Abgleichs sind gleich."
+verify = ["host"]
+rationale = "Höhe halten und GPS-Rettung reagieren gleich. Die Abweichung stammt nur aus der letzten Stelle von powf."
+
+[[req]]
+id = "REQ-MAG-002"
+text = "Ausgerichteter Messwert und Abgleich des Kompasses sind bitgleich mit dem C-Original."
+verify = ["host"]
+rationale = "Vorhandene Einstellungen gelten weiter."
+
+[[req]]
+id = "REQ-SRV-001"
+text = "Stellung und Reihenfolge der Servoausgänge sind bei gleicher Konfiguration und gleichem Flugzustand gleich wie im C-Original."
+verify = ["host"]
+rationale = "Flugzeuge und Tricopter steuern gleich."
+
+[[req]]
+id = "REQ-ADJ-001"
+text = "Verstellungen im Flug ändern dieselben Werte zu denselben Zeitpunkten wie das C-Original; Ausnahme sind die Funde F-061 und F-062."
+verify = ["host"]
+rationale = "Vorhandene Schalterbelegungen gelten weiter."
+
+[[req]]
+id = "REQ-GPS-001"
+text = "Beide GPS-Protokolle liefern aus denselben Bytes denselben Zustand wie das C-Original, ebenso Datum, Entfernung und Richtung; Ausnahme sind die Funde F-064 bis F-067, F-069 und F-070."
+verify = ["host"]
+rationale = "Vorhandene Empfänger arbeiten unverändert; beliebige Eingaben führen nie zum Absturz."
+
+[[req]]
+id = "REQ-LED-001"
+text = "Die LED-Kette zeigt bei gleichen Einstellungen, gleichem Flugzustand und gleichen Zeitpunkten dieselben Farben wie das C-Original; Ausnahme ist der Fund F-074."
+verify = ["host"]
+rationale = "Eingestellte Muster und Warnungen bleiben nach dem Update gleich."
+
+[[req]]
+id = "REQ-OSD-002"
+text = "Das OSD zeigt bei gleichen Einstellungen, gleichem Flugzustand und gleichen Zeitpunkten dieselben Zeichen an denselben Stellen wie das C-Original; Ausnahmen sind die Funde F-076 bis F-078."
+verify = ["host"]
+rationale = "Eingerichtete Anzeigen und Warnungen bleiben nach dem Update gleich."
+
+[[req]]
+id = "REQ-BBX-002"
+text = "Der Flugschreiber schreibt bei gleichen Einstellungen, Messwerten und Zeitpunkten bytegleich dieselbe Aufzeichnung wie das C-Original, an serieller Schnittstelle und Flash; Ausnahme ist der Fund F-084."
+verify = ["host"]
+rationale = "Blackbox Explorer und App lesen Aufzeichnungen der portierten Firmware unverändert."
+
+[[req]]
+id = "REQ-SERIAL-001"
+text = "Welche Funktion an welcher seriellen Schnittstelle läuft, welche Belegungen erlaubt sind und was ein alter `serial`-Befehl ändert, ergibt sich aus derselben Konfiguration gleich wie im C-Original."
+verify = ["host"]
+rationale = "Reiter „Anschlüsse“ der App und gespeicherte Diffs funktionieren unverändert."
+
+[[req]]
+id = "REQ-TIME-001"
+text = "Datum und Uhrzeit, ihre Umrechnung und ihre Textform sind gleich wie im C-Original; Ausnahme ist der Fund F-086."
+verify = ["host"]
+rationale = "App, Kopfzeile des Flugschreibers und OSD zeigen dieselbe Zeit."
+
+[[req]]
+id = "REQ-ESC-001"
+text = "Aus denselben Bytes der Regler entstehen dieselben Temperaturen, Spannungen, Ströme, Drehzahlen und Altersangaben wie im C-Original; antwortet ein Regler nicht, wird spätestens 110 ms nach der Anfrage der nächste abgefragt, auch beim Überlauf der Uhr."
+verify = ["host"]
+rationale = "Akkuwarnung, OSD und Telemetrie stützen sich darauf (F-087)."
+
+[[req]]
+id = "REQ-STAT-001"
+text = "Flugzähler, Flugzeit, Strecke, verbrauchte Ladung und die Gasstatistik sind nach gleichen Flügen gleich wie im C-Original, und gespeichert wird zum gleichen Zeitpunkt; Ausnahme ist der Fund F-083."
+verify = ["host"]
+rationale = "Die App und das OSD zeigen dieselben Zahlen."
+
+[[req]]
+id = "REQ-CAM-001"
+text = "Kameras nach RunCam-Device-Protokoll erhalten dieselben Bytes zur selben Zeit wie im C-Original, und ihre Antworten wirken gleich; Ausnahmen sind die Funde F-088, F-089 und F-090."
+verify = ["host"]
+rationale = "Kameratasten und das Kameramenü gehen mit denselben Geräten."
+
+[[req]]
+id = "REQ-TLM-030"
+text = "MAVLink: Gültige Rahmen der Versionen 1 und 2 werden wie im C-Original erkannt, Anfragen und Befehle gleich beantwortet; beliebige Bytes führen nie zu einem Absturz. Ausnahme ist der Fund F-109."
+verify = ["host"]
+rationale = "Bodenstationen und ELRS im MAVLink-Betrieb arbeiten unverändert weiter."
+
+[[req]]
+id = "REQ-VTX-010"
+text = "Spektrum-Sender stellen Band, Kanal, Leistung und Pit-Modus des Videosenders wie im C-Original ein; Ausnahme sind die Funde F-106 und F-107."
+verify = ["host"]
+rationale = "Bedienung vom Sender aus ohne Menü."
+
+[[req]]
+id = "REQ-RX-020"
+text = "Der MAVLink-Empfänger sowie Telemetrie und Videosteuerung über Spektrum- und SRXL2-Empfänger verhalten sich wie im C-Original; Ausnahme ist der Fund F-110."
+verify = ["host"]
+rationale = "ELRS mit MAVLink und Spektrum-Empfänger mit Rückkanal sind im Einsatz."
+
+[[req]]
+id = "REQ-TLM-020"
+text = "MSP über Telemetrie: Aus denselben Teilrahmen entsteht dieselbe Anfrage, und dieselbe Antwort wird in dieselben Teilrahmen zerlegt wie im C-Original."
+verify = ["host"]
+rationale = "Lua-Skripte im Sender stellen darüber PIDs und Videosender ein."
+
+[[req]]
+id = "REQ-OSD-020"
+text = "Digitale Brillen erhalten über MSP dieselben Bytes wie vom C-Original."
+verify = ["host"]
+rationale = "HDZero, Walksnail und DJI lesen dieses Protokoll."
+
+[[req]]
+id = "REQ-RANGE-001"
+text = "Abstandssensoren am UART: Gleiche Bytes zur gleichen Zeit ergeben denselben Messwert in cm, dieselben Fehlerwerte und dieselben gesendeten Bytes wie im C-Original."
+verify = ["host"]
+rationale = "Höhe halten stützt sich in Bodennähe auf diesen Wert."
+
+[[req]]
+id = "REQ-4WAY-001"
+text = "ESC-Durchleitung: Der ESC-Konfigurator erreicht die Bootloader BLHeli_S, BLHeli_32/AM32, Atmel und SimonK über den Flugcontroller. Gleiche Befehle ergeben dieselben Flanken auf der Motorleitung mit derselben Zeit und dieselben Antworten wie im C-Original."
+verify = ["host"]
+rationale = "Die Konfigurationswerkzeuge für Regler sollen unverändert funktionieren."
+
+[[req]]
+id = "REQ-GYRO-010"
+text = "Weitere Gyros (MPU6500-Familie, ICM-20689, LSM6DSO, LSM6DSV16X/32X, LSM6DSK320X, BMI423, ICM-45605/45686, ICM-56686, ICM-40609D): Erkennung und Einrichtung erzeugen dieselben Registerzugriffe in derselben Reihenfolge mit denselben Pausen wie das C-Original."
+verify = ["host"]
+rationale = "Boards mit diesen Sensoren sollen ohne Änderung der Hardware laufen."
+
+[[req]]
+id = "REQ-NAV-001"
+text = "Positionsschätzung: Gleiche Messwerte ergeben bei jedem Durchlauf bitgleich dieselbe Position, Geschwindigkeit, Beschleunigung und Gültigkeit wie im C-Original."
+verify = ["host"]
+rationale = "Höhe halten, Position halten und GPS Rescue fliegen nach dieser Schätzung."
+
+[[req]]
+id = "REQ-NAV-002"
+text = "Höhe halten, Position halten und GPS Rescue: Gleiche Schätzung und gleiche Knüppel ergeben bitgleich dasselbe Gas, dieselben Winkel, dieselbe Gierrate und dieselben Abbrüche wie im C-Original auf Boards ohne Flugplan."
+verify = ["host"]
+rationale = "Diese Regler fliegen den Kopter ohne Pilot; jede Abweichung ist ein Absturzrisiko."
+
+[[req]]
+id = "REQ-CMS-001"
+text = "OSD-Menü: Gleiche Tasten ergeben nach jedem Schritt denselben Bildschirm, dieselben Einstellungen und dieselben Aufträge wie im C-Original mit den Berichtigungen F-097 bis F-103."
+verify = ["host"]
+rationale = "Piloten stellen auf dem Feld über das Menü ein; ein falscher Wert fliegt sofort mit."
+
+[[req]]
+id = "REQ-SD-001"
+text = "Auf Speicherkarten mit FAT16 und FAT32 entstehen bei gleichen Befehlen dieselben Schreibzugriffe und dieselben Dateien wie beim C-Original; Ausnahmen sind die Funde F-111, F-112 und F-114."
+rationale = "Karten müssen am PC lesbar bleiben, auch nach abgebrochenen Aufzeichnungen."
+verify = ["host"]
+
+[[req]]
+id = "REQ-SD-002"
+text = "Der Flugschreiber legt Aufzeichnungen fortlaufend nummeriert im Ordner LOGS ab, mit denselben Namen und demselben Inhalt wie das C-Original."
+rationale = "Blackbox Explorer und App lesen die Dateien unverändert."
+verify = ["host"]
+
+[[req]]
+id = "REQ-SD-003"
+text = "Der Treiber für Speicherkarten am SPI sendet dieselbe Bytefolge mit denselben Wartezeiten wie das C-Original; Ausnahme ist F-113."
+rationale = "Karten sind beim Start empfindlich, das C-Original ist mit vielen Karten erprobt."
+verify = ["host"]
+
+[[req]]
+id = "REQ-ELRS-001"
+text = "ExpressLRS am SPI, Version 3 und 4: Gleiche Pakete zu gleichen Zeiten ergeben dieselben Kanäle, dieselbe Frequenzfolge, denselben Timer und dieselben Verbindungszustände wie im C-Original; Ausnahme ist F-118."
+rationale = "Der Empfänger ist die einzige Verbindung zum Piloten; Abweichungen im Takt führen zu Failsafe."
+verify = ["host"]
+
+[[req]]
+id = "REQ-ELRS-002"
+text = "Der Funkkanal überträgt dieselben Telemetrierahmen in derselben Reihenfolge wie das C-Original und beantwortet MSP-Anfragen beliebiger Länge vollständig (F-116, F-117)."
+rationale = "Der Sender zeigt Akku und GPS an und stellt über MSP PID-Werte ein."
+verify = ["host"]
+
+[[req]]
+id = "REQ-ELRS-003"
+text = "Der Treiber für den SX1280 führt dieselben Zugriffe in derselben Reihenfolge aus wie das C-Original und wartet im Interrupt nie; ein hängender Baustein wird nach 1 ms abgebrochen."
+rationale = "Ein verpasster Frequenzwechsel kostet alle Pakete bis zum nächsten Abgleich."
+verify = ["host"]
+
+[[req]]
+id = "REQ-DSHOT-001"
+text = "Auf F405 und F411 stehen nach jedem Schritt der Motorausgabe (Timer, Burst, Bitbang, mit und ohne Telemetrie) dieselben Werte in Timer-, DMA- und GPIO-Registern wie im C-Original, und die DMA-Ströme übertragen dieselben Wörter; Ausnahmen sind F-119 bis F-121."
+rationale = "Die Regler sehen nur das Signal auf der Leitung; jede Abweichung kann einen Motor stoppen."
+verify = ["host"]

@@ -1,0 +1,18 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "rcdeviceConfig"
+pgn = 539
+version = 0
+registry_order = 12
+c_type = "rcdeviceConfig_t"
+length = 1
+element_size = 16
+total_size = 16
+reset = "function"
+reset_fn = "pgResetFn_rcdeviceConfig"
+fields = [
+  { offset = 0, name = "initDeviceAttempts", type = "u8" },
+  { offset = 4, name = "initDeviceAttemptInterval", type = "u32" },
+  { offset = 8, name = "feature", type = "u32" },
+  { offset = 12, name = "protocolVersion", type = "u8" },
+  { offset = 13, name = "rcdevice_uart", type = "i8" },
+]

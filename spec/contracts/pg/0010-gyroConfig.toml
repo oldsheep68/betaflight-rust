@@ -1,0 +1,37 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "gyroConfig"
+pgn = 10
+version = 10
+registry_order = 20
+c_type = "gyroConfig_t"
+length = 1
+element_size = 36
+total_size = 36
+reset = "function"
+reset_fn = "pgResetFn_gyroConfig"
+fields = [
+  { offset = 0, name = "gyroMovementCalibrationThreshold", type = "u8" },
+  { offset = 1, name = "gyro_hardware_lpf", type = "u8" },
+  { offset = 2, name = "gyro_high_fsr", type = "u8" },
+  { offset = 4, name = "gyro_lpf1_static_hz", type = "u16" },
+  { offset = 6, name = "gyro_lpf2_static_hz", type = "u16" },
+  { offset = 8, name = "gyro_soft_notch_hz_1", type = "u16" },
+  { offset = 10, name = "gyro_soft_notch_cutoff_1", type = "u16" },
+  { offset = 12, name = "gyro_soft_notch_hz_2", type = "u16" },
+  { offset = 14, name = "gyro_soft_notch_cutoff_2", type = "u16" },
+  { offset = 16, name = "gyro_offset_yaw", type = "i16" },
+  { offset = 18, name = "checkOverflow", type = "u8" },
+  { offset = 19, name = "gyro_lpf1_type", type = "u8" },
+  { offset = 20, name = "gyro_lpf2_type", type = "u8" },
+  { offset = 21, name = "yaw_spin_recovery", type = "u8" },
+  { offset = 22, name = "yaw_spin_threshold", type = "i16" },
+  { offset = 24, name = "gyroCalibrationDuration", type = "u16" },
+  { offset = 26, name = "gyro_lpf1_dyn_min_hz", type = "u16" },
+  { offset = 28, name = "gyro_lpf1_dyn_max_hz", type = "u16" },
+  { offset = 30, name = "gyro_filter_debug_axis", type = "u8" },
+  { offset = 31, name = "gyrosDetected", type = "u8" },
+  { offset = 32, name = "gyro_lpf1_dyn_expo", type = "u8" },
+  { offset = 33, name = "simplified_gyro_filter", type = "u8" },
+  { offset = 34, name = "simplified_gyro_filter_multiplier", type = "u8" },
+  { offset = 35, name = "gyro_enabled_bitmask", type = "u8" },
+]

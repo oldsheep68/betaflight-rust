@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 519
+pg = "dashboardConfig"
+values = [
+  { index = 606, name = "dashboard_i2c_bus", type = "u8", section = "hardware", mode = "direct", offset = 0, field = "device", min = 0, max = 3 },
+  { index = 607, name = "dashboard_i2c_addr", type = "u8", section = "hardware", mode = "direct", offset = 1, field = "address", min = 8, max = 119 },
+]

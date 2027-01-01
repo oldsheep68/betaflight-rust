@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 59
+pg = "altHoldConfig"
+values = [
+  { index = 250, name = "alt_hold_climb_rate", type = "u8", section = "master", mode = "direct", offset = 0, field = "climbRate", min = 0, max = 200 },
+  { index = 251, name = "alt_hold_deadband", type = "u8", section = "master", mode = "direct", offset = 1, field = "deadband", min = 0, max = 70 },
+]

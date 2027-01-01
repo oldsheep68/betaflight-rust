@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 555
+pg = "rxExpressLrsSpiConfig"
+values = [
+  { index = 638, name = "expresslrs_uid", type = "u8", section = "master", mode = "array", offset = 2, field = "UID", length = 6 },
+  { index = 639, name = "expresslrs_domain", type = "u8", section = "master", mode = "lookup", offset = 8, field = "domain", table = 66 },
+  { index = 640, name = "expresslrs_model_id", type = "u8", section = "master", mode = "direct", offset = 10, field = "modelId", min = 0, max = 255 },
+]

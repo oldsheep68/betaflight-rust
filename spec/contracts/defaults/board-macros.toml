@@ -1,0 +1,821 @@
+# Welches Makro einer config.h welche Bytes der Standardkonfiguration setzt. Gilt für die Gruppen des STM32F405.
+# at = [pgn, offset]. Reihenfolge ist verbindlich: spätere Einträge überschreiben frühere.
+# also = weitere Bytes [pgn, offset, wert], wenn das Makro vorhanden ist. copy = gleicher Wert auch an [pgn, offset].
+# kind:
+#   pin   NONE = 0, sonst "P<Port><Nr>" -> ((Port+1) << 4) | Nr mit A = 0; PB3 -> 0x23
+#   u8 i8 u16 i16 i32   Zahl, dezimal oder 0x, little-endian
+#   flag  Makro vorhanden -> value
+#   or    Makro vorhanden -> Byte |= value
+#   flagval  leer oder "true" -> 1, "false" -> 0, sonst Zahl
+#   spi "SPI3" -> 3    adc "ADC1" -> 1    i2c "I2CDEV_1" -> 1
+#   enum  Text -> values
+#   port  SERIAL_PORT_NONE -1, USB_VCP 20, SOFTSERIAL1/2 30/31, UART<n> und USART<n> 50+n; als i8 gespeichert
+#   str   Text, höchstens len-1 Zeichen, Rest 0
+# Sonderfälle ohne Tabelleneintrag stehen in Aufgabe T-510.
+
+[[macro]]
+name = "MOTOR1_PIN"
+kind = "pin"
+at = [6, 8]
+
+[[macro]]
+name = "SERVO1_PIN"
+kind = "pin"
+at = [52, 4]
+
+[[macro]]
+name = "MOTOR2_PIN"
+kind = "pin"
+at = [6, 9]
+
+[[macro]]
+name = "SERVO2_PIN"
+kind = "pin"
+at = [52, 5]
+
+[[macro]]
+name = "MOTOR3_PIN"
+kind = "pin"
+at = [6, 10]
+
+[[macro]]
+name = "SERVO3_PIN"
+kind = "pin"
+at = [52, 6]
+
+[[macro]]
+name = "MOTOR4_PIN"
+kind = "pin"
+at = [6, 11]
+
+[[macro]]
+name = "SERVO4_PIN"
+kind = "pin"
+at = [52, 7]
+
+[[macro]]
+name = "MOTOR5_PIN"
+kind = "pin"
+at = [6, 12]
+
+[[macro]]
+name = "SERVO5_PIN"
+kind = "pin"
+at = [52, 8]
+
+[[macro]]
+name = "MOTOR6_PIN"
+kind = "pin"
+at = [6, 13]
+
+[[macro]]
+name = "SERVO6_PIN"
+kind = "pin"
+at = [52, 9]
+
+[[macro]]
+name = "MOTOR7_PIN"
+kind = "pin"
+at = [6, 14]
+
+[[macro]]
+name = "SERVO7_PIN"
+kind = "pin"
+at = [52, 10]
+
+[[macro]]
+name = "MOTOR8_PIN"
+kind = "pin"
+at = [6, 15]
+
+[[macro]]
+name = "SERVO8_PIN"
+kind = "pin"
+at = [52, 11]
+
+[[macro]]
+name = "RX_PWM1_PIN"
+kind = "pin"
+at = [508, 0]
+
+[[macro]]
+name = "RX_PWM2_PIN"
+kind = "pin"
+at = [508, 1]
+
+[[macro]]
+name = "RX_PWM3_PIN"
+kind = "pin"
+at = [508, 2]
+
+[[macro]]
+name = "RX_PWM4_PIN"
+kind = "pin"
+at = [508, 3]
+
+[[macro]]
+name = "UART1_TX_PIN"
+kind = "pin"
+at = [509, 0]
+
+[[macro]]
+name = "UART1_RX_PIN"
+kind = "pin"
+at = [509, 6]
+
+[[macro]]
+name = "INVERTER_PIN_UART1"
+kind = "pin"
+at = [509, 12]
+
+[[macro]]
+name = "UART1_TX_DMA_OPT"
+kind = "i8"
+at = [543, 0]
+
+[[macro]]
+name = "UART1_RX_DMA_OPT"
+kind = "i8"
+at = [543, 1]
+
+[[macro]]
+name = "UART2_TX_PIN"
+kind = "pin"
+at = [509, 1]
+
+[[macro]]
+name = "UART2_RX_PIN"
+kind = "pin"
+at = [509, 7]
+
+[[macro]]
+name = "INVERTER_PIN_UART2"
+kind = "pin"
+at = [509, 13]
+
+[[macro]]
+name = "UART2_TX_DMA_OPT"
+kind = "i8"
+at = [543, 2]
+
+[[macro]]
+name = "UART2_RX_DMA_OPT"
+kind = "i8"
+at = [543, 3]
+
+[[macro]]
+name = "UART3_TX_PIN"
+kind = "pin"
+at = [509, 2]
+
+[[macro]]
+name = "UART3_RX_PIN"
+kind = "pin"
+at = [509, 8]
+
+[[macro]]
+name = "INVERTER_PIN_UART3"
+kind = "pin"
+at = [509, 14]
+
+[[macro]]
+name = "UART3_TX_DMA_OPT"
+kind = "i8"
+at = [543, 4]
+
+[[macro]]
+name = "UART3_RX_DMA_OPT"
+kind = "i8"
+at = [543, 5]
+
+[[macro]]
+name = "UART4_TX_PIN"
+kind = "pin"
+at = [509, 3]
+
+[[macro]]
+name = "UART4_RX_PIN"
+kind = "pin"
+at = [509, 9]
+
+[[macro]]
+name = "INVERTER_PIN_UART4"
+kind = "pin"
+at = [509, 15]
+
+[[macro]]
+name = "UART4_TX_DMA_OPT"
+kind = "i8"
+at = [543, 6]
+
+[[macro]]
+name = "UART4_RX_DMA_OPT"
+kind = "i8"
+at = [543, 7]
+
+[[macro]]
+name = "UART5_TX_PIN"
+kind = "pin"
+at = [509, 4]
+
+[[macro]]
+name = "UART5_RX_PIN"
+kind = "pin"
+at = [509, 10]
+
+[[macro]]
+name = "INVERTER_PIN_UART5"
+kind = "pin"
+at = [509, 16]
+
+[[macro]]
+name = "UART5_TX_DMA_OPT"
+kind = "i8"
+at = [543, 8]
+
+[[macro]]
+name = "UART5_RX_DMA_OPT"
+kind = "i8"
+at = [543, 9]
+
+[[macro]]
+name = "UART6_TX_PIN"
+kind = "pin"
+at = [509, 5]
+
+[[macro]]
+name = "UART6_RX_PIN"
+kind = "pin"
+at = [509, 11]
+
+[[macro]]
+name = "INVERTER_PIN_UART6"
+kind = "pin"
+at = [509, 17]
+
+[[macro]]
+name = "UART6_TX_DMA_OPT"
+kind = "i8"
+at = [543, 10]
+
+[[macro]]
+name = "UART6_RX_DMA_OPT"
+kind = "i8"
+at = [543, 11]
+
+[[macro]]
+name = "SPI1_SCK_PIN"
+kind = "pin"
+at = [520, 0]
+
+[[macro]]
+name = "SPI1_SDI_PIN"
+kind = "pin"
+at = [520, 1]
+
+[[macro]]
+name = "SPI1_SDO_PIN"
+kind = "pin"
+at = [520, 2]
+
+[[macro]]
+name = "SPI1_TX_DMA_OPT"
+kind = "i8"
+at = [520, 3]
+
+[[macro]]
+name = "SPI1_RX_DMA_OPT"
+kind = "i8"
+at = [520, 4]
+
+[[macro]]
+name = "I2C1_SCL_PIN"
+kind = "pin"
+at = [518, 0]
+
+[[macro]]
+name = "I2C1_SDA_PIN"
+kind = "pin"
+at = [518, 1]
+
+[[macro]]
+name = "I2C1_CLOCKSPEED"
+kind = "u16"
+at = [518, 4]
+
+[[macro]]
+name = "ADC1_DMA_OPT"
+kind = "i8"
+at = [510, 20]
+
+[[macro]]
+name = "SPI2_SCK_PIN"
+kind = "pin"
+at = [520, 5]
+
+[[macro]]
+name = "SPI2_SDI_PIN"
+kind = "pin"
+at = [520, 6]
+
+[[macro]]
+name = "SPI2_SDO_PIN"
+kind = "pin"
+at = [520, 7]
+
+[[macro]]
+name = "SPI2_TX_DMA_OPT"
+kind = "i8"
+at = [520, 8]
+
+[[macro]]
+name = "SPI2_RX_DMA_OPT"
+kind = "i8"
+at = [520, 9]
+
+[[macro]]
+name = "I2C2_SCL_PIN"
+kind = "pin"
+at = [518, 6]
+
+[[macro]]
+name = "I2C2_SDA_PIN"
+kind = "pin"
+at = [518, 7]
+
+[[macro]]
+name = "I2C2_CLOCKSPEED"
+kind = "u16"
+at = [518, 10]
+
+[[macro]]
+name = "ADC2_DMA_OPT"
+kind = "i8"
+at = [510, 21]
+
+[[macro]]
+name = "SPI3_SCK_PIN"
+kind = "pin"
+at = [520, 10]
+
+[[macro]]
+name = "SPI3_SDI_PIN"
+kind = "pin"
+at = [520, 11]
+
+[[macro]]
+name = "SPI3_SDO_PIN"
+kind = "pin"
+at = [520, 12]
+
+[[macro]]
+name = "SPI3_TX_DMA_OPT"
+kind = "i8"
+at = [520, 13]
+
+[[macro]]
+name = "SPI3_RX_DMA_OPT"
+kind = "i8"
+at = [520, 14]
+
+[[macro]]
+name = "I2C3_SCL_PIN"
+kind = "pin"
+at = [518, 12]
+
+[[macro]]
+name = "I2C3_SDA_PIN"
+kind = "pin"
+at = [518, 13]
+
+[[macro]]
+name = "I2C3_CLOCKSPEED"
+kind = "u16"
+at = [518, 16]
+
+[[macro]]
+name = "ADC3_DMA_OPT"
+kind = "i8"
+at = [510, 22]
+
+[[macro]]
+name = "USE_I2C_PULLUP"
+kind = "flag"
+at = [518, 2]
+value = 1
+also = [[518, 8, 1], [518, 14, 1]]
+
+[[macro]]
+name = "ADC_VBAT_PIN"
+kind = "pin"
+at = [510, 1]
+also = [[510, 0, 1]]
+
+[[macro]]
+name = "ADC_RSSI_PIN"
+kind = "pin"
+at = [510, 4]
+also = [[510, 3, 1]]
+
+[[macro]]
+name = "ADC_CURR_PIN"
+kind = "pin"
+at = [510, 7]
+also = [[510, 6, 1]]
+
+[[macro]]
+name = "ADC_EXTERNAL1_PIN"
+kind = "pin"
+at = [510, 10]
+also = [[510, 9, 1]]
+
+[[macro]]
+name = "ADC_INSTANCE"
+kind = "adc"
+at = [510, 12]
+copy = [[510, 2], [510, 5], [510, 8], [510, 11]]
+
+[[macro]]
+name = "ADC_VBAT_INSTANCE"
+kind = "adc"
+at = [510, 2]
+
+[[macro]]
+name = "ADC_RSSI_INSTANCE"
+kind = "adc"
+at = [510, 5]
+
+[[macro]]
+name = "ADC_CURR_INSTANCE"
+kind = "adc"
+at = [510, 8]
+
+[[macro]]
+name = "ADC_EXTERNAL1_INSTANCE"
+kind = "adc"
+at = [510, 11]
+
+[[macro]]
+name = "GYRO_1_SPI_INSTANCE"
+kind = "spi"
+at = [540, 2]
+also = [[540, 1, 2]]
+
+[[macro]]
+name = "GYRO_1_CS_PIN"
+kind = "pin"
+at = [540, 3]
+
+[[macro]]
+name = "GYRO_1_EXTI_PIN"
+kind = "pin"
+at = [540, 6]
+
+[[macro]]
+name = "GYRO_1_CLKIN_PIN"
+kind = "pin"
+at = [540, 14]
+
+[[macro]]
+name = "FLASH_CS_PIN"
+kind = "pin"
+at = [506, 0]
+
+[[macro]]
+name = "FLASH_SPI_INSTANCE"
+kind = "spi"
+at = [506, 1]
+
+[[macro]]
+name = "MAX7456_SPI_CS_PIN"
+kind = "pin"
+at = [524, 1]
+
+[[macro]]
+name = "MAX7456_SPI_INSTANCE"
+kind = "spi"
+at = [524, 2]
+
+[[macro]]
+name = "MAX7456_CLOCK_CONFIG_DEFAULT"
+kind = "enum"
+at = [524, 0]
+values = { MAX7456_CLOCK_CONFIG_HALF = 0, MAX7456_CLOCK_CONFIG_NOMINAL = 1, MAX7456_CLOCK_CONFIG_DOUBLE = 2 }
+
+[[macro]]
+name = "RTC6705_CS_PIN"
+kind = "pin"
+at = [57, 0]
+
+[[macro]]
+name = "RTC6705_POWER_PIN"
+kind = "pin"
+at = [57, 1]
+
+[[macro]]
+name = "RTC6705_SPI_SDO_PIN"
+kind = "pin"
+at = [57, 2]
+
+[[macro]]
+name = "RTC6705_SPICLK_PIN"
+kind = "pin"
+at = [57, 3]
+
+[[macro]]
+name = "RTC6705_SPI_INSTANCE"
+kind = "spi"
+at = [57, 4]
+
+[[macro]]
+name = "SDCARD_DETECT_PIN"
+kind = "pin"
+at = [511, 1]
+
+[[macro]]
+name = "SDCARD_DETECT_INVERTED"
+kind = "flag"
+at = [511, 3]
+value = 1
+
+[[macro]]
+name = "PINIO1_PIN"
+kind = "pin"
+at = [529, 0]
+
+[[macro]]
+name = "PINIO1_CONFIG"
+kind = "u8"
+at = [529, 4]
+
+[[macro]]
+name = "PINIO1_BOX"
+kind = "u8"
+at = [530, 0]
+
+[[macro]]
+name = "PINIO2_PIN"
+kind = "pin"
+at = [529, 1]
+
+[[macro]]
+name = "PINIO2_CONFIG"
+kind = "u8"
+at = [529, 5]
+
+[[macro]]
+name = "PINIO2_BOX"
+kind = "u8"
+at = [530, 1]
+
+[[macro]]
+name = "PINIO3_PIN"
+kind = "pin"
+at = [529, 2]
+
+[[macro]]
+name = "PINIO3_CONFIG"
+kind = "u8"
+at = [529, 6]
+
+[[macro]]
+name = "PINIO3_BOX"
+kind = "u8"
+at = [530, 2]
+
+[[macro]]
+name = "PINIO4_PIN"
+kind = "pin"
+at = [529, 3]
+
+[[macro]]
+name = "PINIO4_CONFIG"
+kind = "u8"
+at = [529, 7]
+
+[[macro]]
+name = "PINIO4_BOX"
+kind = "u8"
+at = [530, 3]
+
+[[macro]]
+name = "RX_PPM_PIN"
+kind = "pin"
+at = [507, 0]
+
+[[macro]]
+name = "TRANSPONDER_PIN"
+kind = "pin"
+at = [17, 11]
+
+[[macro]]
+name = "LED_STRIP_PIN"
+kind = "pin"
+at = [27, 1]
+
+[[macro]]
+name = "LED_STRIP_DEFAULT_BRIGHTNESS"
+kind = "u8"
+at = [27, 11]
+
+[[macro]]
+name = "BEEPER_PIN"
+kind = "pin"
+at = [503, 0]
+
+[[macro]]
+name = "BEEPER_INVERTED"
+kind = "flag"
+at = [503, 1]
+value = 1
+also = [[503, 2, 0]]
+
+[[macro]]
+name = "BEEPER_PWM_HZ"
+kind = "u16"
+at = [503, 4]
+
+[[macro]]
+name = "LED0_PIN"
+kind = "pin"
+at = [505, 0]
+
+[[macro]]
+name = "LED0_INVERTED"
+kind = "or"
+at = [505, 3]
+value = 1
+
+[[macro]]
+name = "LED1_PIN"
+kind = "pin"
+at = [505, 1]
+
+[[macro]]
+name = "LED1_INVERTED"
+kind = "or"
+at = [505, 3]
+value = 2
+
+[[macro]]
+name = "LED2_PIN"
+kind = "pin"
+at = [505, 2]
+
+[[macro]]
+name = "LED2_INVERTED"
+kind = "or"
+at = [505, 3]
+value = 4
+
+[[macro]]
+name = "ESCSERIAL_PIN"
+kind = "pin"
+at = [521, 0]
+
+[[macro]]
+name = "USB_DETECT_PIN"
+kind = "pin"
+at = [531, 3]
+
+[[macro]]
+name = "USB_MSC_BUTTON_PIN"
+kind = "pin"
+at = [531, 1]
+
+[[macro]]
+name = "SYSTEM_HSE_MHZ"
+kind = "u8"
+at = [18, 13]
+
+[[macro]]
+name = "TARGET_BOARD_IDENTIFIER"
+kind = "str"
+at = [18, 7]
+len = 6
+
+[[macro]]
+name = "MANUFACTURER_ID"
+kind = "str"
+at = [538, 32]
+len = 5
+also = [[538, 58, 1]]
+
+[[macro]]
+name = "BOARD_NAME"
+kind = "str"
+at = [538, 37]
+len = 21
+
+[[macro]]
+name = "DEFAULT_VOLTAGE_METER_SOURCE"
+kind = "enum"
+at = [11, 3]
+values = { VOLTAGE_METER_NONE = 0, VOLTAGE_METER_ADC = 1, VOLTAGE_METER_ESC = 2 }
+
+[[macro]]
+name = "DEFAULT_CURRENT_METER_SOURCE"
+kind = "enum"
+at = [11, 4]
+values = { CURRENT_METER_NONE = 0, CURRENT_METER_ADC = 1, CURRENT_METER_VIRTUAL = 2, CURRENT_METER_ESC = 3, CURRENT_METER_MSP = 4 }
+
+[[macro]]
+name = "DEFAULT_CURRENT_METER_SCALE"
+kind = "i16"
+at = [256, 0]
+
+[[macro]]
+name = "DEFAULT_CURRENT_METER_OFFSET"
+kind = "i16"
+at = [256, 2]
+
+[[macro]]
+name = "DEFAULT_VOLTAGE_METER_SCALE"
+kind = "u8"
+at = [258, 0]
+
+[[macro]]
+name = "DEFAULT_VOLTAGE_METER_DIVIDER"
+kind = "u8"
+at = [258, 1]
+
+[[macro]]
+name = "DEFAULT_VOLTAGE_METER_MULTIPLIER"
+kind = "u8"
+at = [258, 2]
+
+[[macro]]
+name = "DEFAULT_BLACKBOX_DEVICE"
+kind = "enum"
+at = [5, 5]
+values = { BLACKBOX_DEVICE_NONE = 0, BLACKBOX_DEVICE_FLASH = 1, BLACKBOX_DEVICE_SDCARD = 2, BLACKBOX_DEVICE_SERIAL = 3 }
+
+[[macro]]
+name = "DEFAULT_DSHOT_BURST"
+kind = "enum"
+at = [6, 5]
+values = { DSHOT_DMAR_OFF = 0, DSHOT_DMAR_ON = 1, DSHOT_DMAR_AUTO = 2 }
+
+[[macro]]
+name = "DEFAULT_DSHOT_BITBANG"
+kind = "enum"
+at = [6, 17]
+values = { DSHOT_BITBANG_OFF = 0, DSHOT_BITBANG_ON = 1, DSHOT_BITBANG_AUTO = 2 }
+
+[[macro]]
+name = "DEFAULT_DSHOT_TELEMETRY"
+kind = "enum"
+at = [6, 6]
+values = { DSHOT_TELEMETRY_OFF = 0, DSHOT_TELEMETRY_ON = 1 }
+
+[[macro]]
+name = "YAW_MOTORS_REVERSED"
+kind = "flagval"
+at = [20, 1]
+
+[[macro]]
+name = "SERIALRX_UART"
+kind = "port"
+at = [24, 50]
+
+[[macro]]
+name = "MSP_DISPLAYPORT_UART"
+kind = "port"
+at = [501, 118]
+
+[[macro]]
+name = "DEFAULT_ALIGN_BOARD_ROLL"
+kind = "i32"
+at = [2, 0]
+
+[[macro]]
+name = "DEFAULT_ALIGN_BOARD_PITCH"
+kind = "i32"
+at = [2, 4]
+
+[[macro]]
+name = "DEFAULT_ALIGN_BOARD_YAW"
+kind = "i32"
+at = [2, 8]
+
+[[macro]]
+name = "GPS_UART"
+kind = "port"
+at = [30, 78]
+
+[[macro]]
+name = "ESC_SENSOR_UART"
+kind = "port"
+at = [517, 4]
+
+[[macro]]
+name = "SERIALRX_PROVIDER"
+kind = "enum"
+at = [24, 8]
+values = { SERIALRX_NONE = 0, SERIALRX_SPEKTRUM2048 = 1, SERIALRX_SBUS = 2, SERIALRX_SUMD = 3, SERIALRX_SUMH = 4, SERIALRX_XBUS_MODE_B = 5, SERIALRX_XBUS_MODE_B_RJ01 = 6, SERIALRX_IBUS = 7, SERIALRX_JETIEXBUS = 8, SERIALRX_CRSF = 9, SERIALRX_SRXL = 10, SERIALRX_TARGET_CUSTOM = 11, SERIALRX_FPORT = 12, SERIALRX_SRXL2 = 13, SERIALRX_GHST = 14, SERIALRX_SPEKTRUM1024 = 15, SERIALRX_MAVLINK = 16 }
+
+[[macro]]
+name = "MAG_I2C_INSTANCE"
+kind = "i2c"
+at = [40, 3]
+also = [[40, 1, 0], [40, 2, 1]]

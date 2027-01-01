@@ -1,0 +1,18 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "spiPinConfig"
+pgn = 520
+version = 1
+registry_order = 3
+c_type = "spiPinConfig_t"
+length = 3
+element_size = 5
+total_size = 15
+reset = "function"
+reset_fn = "pgResetFn_spiPinConfig"
+fields = [
+  { offset = 0, name = "ioTagSck", type = "u8" },
+  { offset = 1, name = "ioTagMiso", type = "u8" },
+  { offset = 2, name = "ioTagMosi", type = "u8" },
+  { offset = 3, name = "txDmaopt", type = "i8" },
+  { offset = 4, name = "rxDmaopt", type = "i8" },
+]

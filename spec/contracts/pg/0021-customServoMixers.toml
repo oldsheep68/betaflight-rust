@@ -1,0 +1,19 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "customServoMixers"
+pgn = 21
+version = 0
+registry_order = 6
+c_type = "servoMixer_t"
+length = 16
+element_size = 7
+total_size = 112
+reset = "zero"
+fields = [
+  { offset = 0, name = "targetChannel", type = "u8" },
+  { offset = 1, name = "inputSource", type = "u8" },
+  { offset = 2, name = "rate", type = "i8" },
+  { offset = 3, name = "speed", type = "u8" },
+  { offset = 4, name = "min", type = "i8" },
+  { offset = 5, name = "max", type = "i8" },
+  { offset = 6, name = "box", type = "u8" },
+]

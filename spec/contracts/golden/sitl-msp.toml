@@ -1,0 +1,485 @@
+[[reply]]
+id = 1
+name = "MSP_API_VERSION"
+status = "ok"
+hex = "000131"
+
+[[reply]]
+id = 2
+name = "MSP_FC_VARIANT"
+status = "ok"
+hex = "4254464c"
+
+[[reply]]
+id = 3
+name = "MSP_FC_VERSION"
+status = "ok"
+hex = "1a0c0209323032362e31322e32"
+
+[[reply]]
+id = 4
+name = "MSP_BOARD_INFO"
+status = "ok"
+hex = "5349544c00000000045349544c00000000000000000000000000000000000000000000000000000000000000000000fe01e803000000000000"
+
+[[reply]]
+id = 5
+name = "MSP_BUILD_INFO"
+status = "ok"
+hex = "446563203237203230323631363a34353a30306632646363303226402b401c401f4029402b20"
+
+[[reply]]
+id = 10
+name = "MSP_NAME"
+status = "ok"
+hex = ""
+
+[[reply]]
+id = 32
+name = "MSP_BATTERY_CONFIG"
+status = "ok"
+hex = "212b23000000024a01ae015e01"
+
+[[reply]]
+id = 34
+name = "MSP_MODE_RANGES"
+status = "ok"
+hex = "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+
+[[reply]]
+id = 36
+name = "MSP_FEATURE_CONFIG"
+status = "ok"
+hex = "82004010"
+
+[[reply]]
+id = 38
+name = "MSP_BOARD_ALIGNMENT_CONFIG"
+status = "ok"
+hex = "000000000000"
+
+[[reply]]
+id = 40
+name = "MSP_CURRENT_METER_CONFIG"
+status = "ok"
+hex = "02060a019001000006500000000000"
+
+[[reply]]
+id = 42
+name = "MSP_MIXER_CONFIG"
+status = "ok"
+hex = "0300"
+
+[[reply]]
+id = 44
+name = "MSP_RX_CONFIG"
+status = "ok"
+hex = "006c07dc051a0400750343080000e20400000000000000000000001e00001e0100000000000000"
+
+[[reply]]
+id = 46
+name = "MSP_LED_COLORS"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 48
+name = "MSP_LED_STRIP_CONFIG"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 50
+name = "MSP_RSSI_CONFIG"
+status = "ok"
+hex = "00"
+
+[[reply]]
+id = 52
+name = "MSP_ADJUSTMENT_RANGES"
+status = "ok"
+hex = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+
+[[reply]]
+id = 54
+name = "MSP_CF_SERIAL_CONFIG"
+status = "ok"
+hex = "330000050400053400000504000535000005040005360000050400053700000504000538000005040005390000050400053a000005040005"
+
+[[reply]]
+id = 56
+name = "MSP_VOLTAGE_METER_CONFIG"
+status = "ok"
+hex = "01050a006e0a01"
+
+[[reply]]
+id = 58
+name = "MSP_SONAR_ALTITUDE"
+status = "ok"
+hex = "00000000"
+
+[[reply]]
+id = 59
+name = "MSP_PID_CONTROLLER"
+status = "ok"
+hex = "01"
+
+[[reply]]
+id = 61
+name = "MSP_ARMING_CONFIG"
+status = "ok"
+hex = "05001900"
+
+[[reply]]
+id = 64
+name = "MSP_RX_MAP"
+status = "ok"
+hex = "0001030204050607"
+
+[[reply]]
+id = 70
+name = "MSP_DATAFLASH_SUMMARY"
+status = "ok"
+hex = "00000000000000000000000000"
+
+[[reply]]
+id = 75
+name = "MSP_FAILSAFE_CONFIG"
+status = "ok"
+hex = "0f3ce80300640001"
+
+[[reply]]
+id = 77
+name = "MSP_RXFAIL_CONFIG"
+status = "ok"
+hex = ""
+
+[[reply]]
+id = 79
+name = "MSP_SDCARD_SUMMARY"
+status = "ok"
+hex = "0000000000000000000000"
+
+[[reply]]
+id = 80
+name = "MSP_BLACKBOX_CONFIG"
+status = "ok"
+hex = "0100010408000200000000"
+
+[[reply]]
+id = 82
+name = "MSP_TRANSPONDER_CONFIG"
+status = "ok"
+hex = "00"
+
+[[reply]]
+id = 84
+name = "MSP_OSD_CONFIG"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 88
+name = "MSP_VTX_CONFIG"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 90
+name = "MSP_ADVANCED_CONFIG"
+status = "ok"
+hex = "01010100e001260200000000307d000000020074"
+
+[[reply]]
+id = 92
+name = "MSP_FILTER_CONFIG"
+status = "ok"
+hex = "fa4b006400000000000000000000000000000000fa00f4010000960000fa00f4014b00960000000000000000000000050000000000000000"
+
+[[reply]]
+id = 94
+name = "MSP_PID_ADVANCED"
+status = "ok"
+hex = "00000000000000000000000000000000003c000000500000000000010100050078007d00780000282e00002300000f64000001410f5a07000001414605"
+
+[[reply]]
+id = 98
+name = "MSP_CAMERA_CONTROL"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 101
+name = "MSP_STATUS"
+status = "ok"
+hex = "9a0300002700000000000000000000001e04030000000000040300"
+
+[[reply]]
+id = 102
+name = "MSP_RAW_IMU"
+status = "ok"
+hex = "000000000000000000000000001000000000"
+
+[[reply]]
+id = 103
+name = "MSP_SERVO"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 104
+name = "MSP_MOTOR"
+status = "ok"
+hex = "e803e803e803e8030000000000000000"
+
+[[reply]]
+id = 105
+name = "MSP_RC"
+status = "ok"
+hex = ""
+
+[[reply]]
+id = 107
+name = "MSP_COMP_GPS"
+status = "ok"
+hex = "0000000000"
+
+[[reply]]
+id = 108
+name = "MSP_ATTITUDE"
+status = "ok"
+hex = "000000000000"
+
+[[reply]]
+id = 109
+name = "MSP_ALTITUDE"
+status = "ok"
+hex = "000000000000"
+
+[[reply]]
+id = 110
+name = "MSP_ANALOG"
+status = "ok"
+hex = "000000000000000000"
+
+[[reply]]
+id = 111
+name = "MSP_RC_TUNING"
+status = "ok"
+hex = "07004343430032000000000707000064ce07ce07ce070332"
+
+[[reply]]
+id = 112
+name = "MSP_PID"
+status = "ok"
+hex = "2d501e2f54222d5000324b4b280000"
+
+[[reply]]
+id = 116
+name = "MSP_BOXNAMES"
+status = "ok"
+hex = "41524d3b414e474c453b484f52495a4f4e3b4d41473b414c54484f4c443b48454144465245453b4641494c534146453b504f5320484f4c443b475053205245534355453b4155544f50494c4f543b4845414441444a3b4245455045523b4f53442044495341424c453b424c41434b424f583b46505620414e474c45204d49583b43414d45524120434f4e54524f4c20313b43414d45524120434f4e54524f4c20323b43414d45524120434f4e54524f4c20333b50524541524d3b475053204245455020534154454c4c49544520434f554e543b504152414c595a453b4c41554e434820434f4e54524f4c3b535449434b20434f4d4d414e44532044495341424c453b424545504552204d5554453b52454144593b575020434150545552453b"
+
+[[reply]]
+id = 117
+name = "MSP_PIDNAMES"
+status = "ok"
+hex = "524f4c4c3b50495443483b5941573b4c4556454c3b4d41473b"
+
+[[reply]]
+id = 119
+name = "MSP_BOXIDS"
+status = "ok"
+hex = "0001020503061b0b2e38070d131a1e20212224252d3133343539"
+
+[[reply]]
+id = 120
+name = "MSP_SERVO_CONFIGURATIONS"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 124
+name = "MSP_MOTOR_3D_CONFIG"
+status = "ok"
+hex = "7e05ea05b405"
+
+[[reply]]
+id = 125
+name = "MSP_RC_DEADBAND"
+status = "ok"
+hex = "0000053200"
+
+[[reply]]
+id = 127
+name = "MSP_LED_STRIP_MODECOLOR"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 128
+name = "MSP_VOLTAGE_METERS"
+status = "ok"
+hex = "0a00"
+
+[[reply]]
+id = 129
+name = "MSP_CURRENT_METERS"
+status = "ok"
+hex = "0a000000005000000000"
+
+[[reply]]
+id = 130
+name = "MSP_BATTERY_STATE"
+status = "ok"
+hex = "0000000000000000040000"
+
+[[reply]]
+id = 131
+name = "MSP_MOTOR_CONFIG"
+status = "ok"
+hex = "0000d007e803040e0000a807"
+
+[[reply]]
+id = 132
+name = "MSP_GPS_CONFIG"
+status = "ok"
+hex = "030501000000"
+
+[[reply]]
+id = 133
+name = "MSP_COMPASS_CONFIG"
+status = "ok"
+hex = "0000"
+
+[[reply]]
+id = 135
+name = "MSP_GPS_RESCUE"
+status = "ok"
+hex = "32001e001400ee024c046c07fb040208ee02960000000f000a00"
+
+[[reply]]
+id = 136
+name = "MSP_GPS_RESCUE_PIDS"
+status = "ok"
+hex = "1e001e001e001e001e001e000000"
+
+[[reply]]
+id = 139
+name = "MSP_MOTOR_TELEMETRY"
+status = "ok"
+hex = "0400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+
+[[reply]]
+id = 150
+name = "MSP_STATUS_EX"
+status = "ok"
+hex = "ab0300002700000000000000000400001e04030000000000040300"
+
+[[reply]]
+id = 160
+name = "MSP_UID"
+status = "ok"
+hex = "000000000100000002000000"
+
+[[reply]]
+id = 164
+name = "MSP_GPSSVINFO"
+status = "ok"
+hex = "00"
+
+[[reply]]
+id = 167
+name = "MSP_ATTITUDE_QUATERNION"
+status = "ok"
+hex = "ff7f000000000000"
+
+[[reply]]
+id = 169
+name = "MSP_WING"
+status = "ok"
+hex = "000000000000000000000000000000000000001ec80046001400e80332007201e803e803d007d809000000000014141900c80028"
+
+[[reply]]
+id = 170
+name = "MSP_PITOT"
+status = "ok"
+hex = "0000000000000000"
+
+[[reply]]
+id = 184
+name = "MSP_BEEPER_CONFIG"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 189
+name = "MSP_OSD_CANVAS"
+status = "ok"
+hex = ""
+
+[[reply]]
+id = 238
+name = "MSP_MODE_RANGES_EXTRA"
+status = "ok"
+hex = "14000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+
+[[reply]]
+id = 240
+name = "MSP_ACC_TRIM"
+status = "ok"
+hex = "00000000"
+
+[[reply]]
+id = 241
+name = "MSP_SERVO_MIX_RULES"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 247
+name = "MSP_RTC"
+status = "ok"
+hex = ""
+
+[[reply]]
+id = 254
+name = "MSP_DEBUG"
+status = "ok"
+hex = "00000000000000000000000000000000"
+
+[[reply]]
+id = 4105
+name = "MSP2_COMMON_SERIAL_CONFIG"
+status = "ok"
+hex = "083300000000050400053400000000050400053500000000050400053600000000050400053700000000050400053800000000050400053900000000050400053a0000000005040005"
+
+[[reply]]
+id = 12292
+name = "MSP2_GET_VTX_DEVICE_STATUS"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 12293
+name = "MSP2_GET_OSD_WARNINGS"
+status = "error"
+hex = ""
+
+[[reply]]
+id = 12298
+name = "MSP2_SENSOR_CONFIG_ACTIVE"
+status = "ok"
+hex = "1c1b0d00ffffff"
+
+[[reply]]
+id = 12300
+name = "MSP2_MCU_INFO"
+status = "ok"
+hex = "fe0953494d554c41544f52"
+
+[[reply]]
+id = 12302
+name = "MSP2_BATTERY_PROFILE"
+status = "ok"
+hex = "004a01ae015e019a010000000a"

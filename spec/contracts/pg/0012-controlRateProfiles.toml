@@ -1,0 +1,25 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "controlRateProfiles"
+pgn = 12
+version = 7
+registry_order = 17
+c_type = "controlRateConfig_t"
+length = 4
+element_size = 32
+total_size = 128
+reset = "function"
+reset_fn = "pgResetFn_controlRateProfiles"
+fields = [
+  { offset = 0, name = "thrMid8", type = "u8" },
+  { offset = 1, name = "thrExpo8", type = "u8" },
+  { offset = 2, name = "rates_type", type = "u8" },
+  { offset = 3, name = "rcRates", type = "u8", dim = [3] },
+  { offset = 6, name = "rcExpo", type = "u8", dim = [3] },
+  { offset = 9, name = "rates", type = "u8", dim = [3] },
+  { offset = 12, name = "throttle_limit_type", type = "u8" },
+  { offset = 13, name = "throttle_limit_percent", type = "u8" },
+  { offset = 14, name = "rate_limit", type = "u16", dim = [3] },
+  { offset = 20, name = "profileName", type = "u8", dim = [9] },
+  { offset = 29, name = "quickRatesRcExpo", type = "u8" },
+  { offset = 30, name = "thrHover8", type = "u8" },
+]

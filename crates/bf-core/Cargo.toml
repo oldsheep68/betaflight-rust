@@ -1,0 +1,25 @@
+[package]
+name = "bf-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+pilot-diag = []
+
+[dependencies]
+bf-cli.workspace = true
+bf-common.workspace = true
+bf-config.workspace = true
+bf-drivers.workspace = true
+bf-flight.workspace = true
+bf-hal-api.workspace = true
+bf-io.workspace = true
+bf-msp.workspace = true
+bf-rx.workspace = true
+bf-sensors.workspace = true
+libm.workspace = true
+
+[dev-dependencies]
+bf-oracle-fc.workspace = true

@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "featureConfig"
+pgn = 19
+version = 1
+registry_order = 44
+c_type = "featureConfig_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "template"
+reset_bytes = "08004010"
+fields = [
+  { offset = 0, name = "enabledFeatures", type = "u32" },
+]

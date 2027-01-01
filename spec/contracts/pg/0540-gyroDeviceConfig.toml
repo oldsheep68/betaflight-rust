@@ -1,0 +1,26 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "gyroDeviceConfig"
+pgn = 540
+version = 1
+registry_order = 26
+c_type = "gyroDeviceConfig_t"
+length = 1
+element_size = 16
+total_size = 16
+reset = "function"
+reset_fn = "pgResetFn_gyroDeviceConfig"
+fields = [
+  { offset = 0, name = "index", type = "i8" },
+  { offset = 1, name = "busType", type = "u8" },
+  { offset = 2, name = "spiBus", type = "u8" },
+  { offset = 3, name = "csnTag", type = "u8" },
+  { offset = 4, name = "i2cBus", type = "u8" },
+  { offset = 5, name = "i2cAddress", type = "u8" },
+  { offset = 6, name = "extiTag", type = "u8" },
+  { offset = 7, name = "alignment", type = "u8" },
+  { offset = 8, name = "customAlignment.raw", type = "i16", dim = [3] },
+  { offset = 8, name = "customAlignment.roll", type = "i16" },
+  { offset = 10, name = "customAlignment.pitch", type = "i16" },
+  { offset = 12, name = "customAlignment.yaw", type = "i16" },
+  { offset = 14, name = "clkIn", type = "u8" },
+]

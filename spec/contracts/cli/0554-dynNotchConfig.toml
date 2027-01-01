@@ -1,0 +1,9 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 554
+pg = "dynNotchConfig"
+values = [
+  { index = 15, name = "dyn_notch_count", type = "u8", section = "master", mode = "direct", offset = 6, field = "dyn_notch_count", min = 0, max = 7 },
+  { index = 16, name = "dyn_notch_q", type = "u16", section = "master", mode = "direct", offset = 4, field = "dyn_notch_q", min = 1, max = 1000 },
+  { index = 17, name = "dyn_notch_min_hz", type = "u16", section = "master", mode = "direct", offset = 0, field = "dyn_notch_min_hz", min = 20, max = 250 },
+  { index = 18, name = "dyn_notch_max_hz", type = "u16", section = "master", mode = "direct", offset = 2, field = "dyn_notch_max_hz", min = 200, max = 1000 },
+]

@@ -1,0 +1,19 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "servoParams"
+pgn = 42
+version = 0
+registry_order = 7
+c_type = "servoParam_t"
+length = 8
+element_size = 12
+total_size = 96
+reset = "function"
+reset_fn = "pgResetFn_servoParams"
+fields = [
+  { offset = 0, name = "reversedSources", type = "u32" },
+  { offset = 4, name = "min", type = "i16" },
+  { offset = 6, name = "max", type = "i16" },
+  { offset = 8, name = "middle", type = "i16" },
+  { offset = 10, name = "rate", type = "i8" },
+  { offset = 11, name = "forwardFromChannel", type = "i8" },
+]

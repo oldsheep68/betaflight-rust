@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 530
+pg = "pinioBoxConfig"
+values = [
+  { index = 615, name = "pinio_box", type = "u8", section = "hardware", mode = "array", offset = 0, field = "permanentId", length = 4 },
+]

@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "flySkyConfig"
+pgn = 525
+version = 1
+registry_order = 93
+c_type = "flySkyConfig_t"
+length = 1
+element_size = 20
+total_size = 20
+reset = "template"
+reset_bytes = "0000000000000000000000000000000000000000"
+fields = [
+  { offset = 0, name = "txId", type = "u32" },
+  { offset = 4, name = "rfChannelMap", type = "u8", dim = [16] },
+]

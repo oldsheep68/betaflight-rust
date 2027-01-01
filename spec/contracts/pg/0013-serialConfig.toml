@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "serialConfig"
+pgn = 13
+version = 2
+registry_order = 58
+c_type = "serialConfig_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "function"
+reset_fn = "pgResetFn_serialConfig"
+fields = [
+  { offset = 0, name = "serial_update_rate_hz", type = "u16" },
+  { offset = 2, name = "reboot_character", type = "u8" },
+]

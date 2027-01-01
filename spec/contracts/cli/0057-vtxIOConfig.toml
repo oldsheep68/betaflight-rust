@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 57
+pg = "vtxIOConfig"
+values = [
+  { index = 579, name = "vtx_spi_bus", type = "u8", section = "hardware", mode = "direct", offset = 4, field = "spiDevice", min = 0, max = 3 },
+]

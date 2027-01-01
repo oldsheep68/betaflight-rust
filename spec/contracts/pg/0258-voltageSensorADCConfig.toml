@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "voltageSensorADCConfig"
+pgn = 258
+version = 0
+registry_order = 73
+c_type = "voltageSensorADCConfig_t"
+length = 1
+element_size = 3
+total_size = 3
+reset = "function"
+reset_fn = "pgResetFn_voltageSensorADCConfig"
+fields = [
+  { offset = 0, name = "vbatscale", type = "u8" },
+  { offset = 1, name = "vbatresdivval", type = "u8" },
+  { offset = 2, name = "vbatresdivmultiplier", type = "u8" },
+]

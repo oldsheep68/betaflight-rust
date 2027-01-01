@@ -1,0 +1,19 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "statsConfig"
+pgn = 547
+version = 4
+registry_order = 66
+c_type = "statsConfig_t"
+length = 1
+element_size = 24
+total_size = 24
+reset = "template"
+reset_bytes = "000000000000000000000000ff0000000000000014000000"
+fields = [
+  { offset = 0, name = "stats_total_flights", type = "u32" },
+  { offset = 4, name = "stats_total_time_s", type = "u32" },
+  { offset = 8, name = "stats_total_dist_m", type = "u32" },
+  { offset = 12, name = "stats_min_armed_time_s", type = "i8" },
+  { offset = 16, name = "stats_mah_used", type = "u32" },
+  { offset = 20, name = "statsSaveMoveLimit", type = "u8" },
+]

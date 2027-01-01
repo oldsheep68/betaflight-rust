@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "customMotorMixer"
+pgn = 4
+version = 0
+registry_order = 32
+c_type = "motorMixer_t"
+length = 8
+element_size = 16
+total_size = 128
+reset = "zero"
+fields = [
+  { offset = 0, name = "throttle", type = "f32" },
+  { offset = 4, name = "roll", type = "f32" },
+  { offset = 8, name = "pitch", type = "f32" },
+  { offset = 12, name = "yaw", type = "f32" },
+]

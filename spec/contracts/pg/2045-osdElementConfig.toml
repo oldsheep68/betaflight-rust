@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "osdElementConfig"
+pgn = 2045
+version = 4
+registry_order = 43
+c_type = "osdElementConfig_t"
+length = 1
+element_size = 178
+total_size = 178
+reset = "function"
+reset_fn = "pgResetFn_osdElementConfig"
+fields = [
+  { offset = 0, name = "item_pos", type = "u16", dim = [89] },
+]

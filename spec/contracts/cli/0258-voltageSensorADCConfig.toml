@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 258
+pg = "voltageSensorADCConfig"
+values = [
+  { index = 156, name = "vbat_scale", type = "u8", section = "hardware", mode = "direct", offset = 0, field = "vbatscale", min = 0, max = 255 },
+  { index = 157, name = "vbat_divider", type = "u8", section = "master", mode = "direct", offset = 1, field = "vbatresdivval", min = 1, max = 255 },
+  { index = 158, name = "vbat_multiplier", type = "u8", section = "master", mode = "direct", offset = 2, field = "vbatresdivmultiplier", min = 1, max = 255 },
+]

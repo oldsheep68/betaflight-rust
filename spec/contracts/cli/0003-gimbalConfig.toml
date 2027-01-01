@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 3
+pg = "gimbalConfig"
+values = [
+  { index = 135, name = "gimbal_mode", type = "u8", section = "master", mode = "lookup", offset = 0, field = "mode", table = 17 },
+]

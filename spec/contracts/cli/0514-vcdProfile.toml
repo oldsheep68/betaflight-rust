@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 514
+pg = "vcdProfile"
+values = [
+  { index = 580, name = "vcd_video_system", type = "u8", section = "master", mode = "lookup", offset = 0, field = "video_system", table = 43 },
+  { index = 581, name = "vcd_h_offset", type = "i8", section = "master", mode = "direct", offset = 1, field = "h_offset", min = -32, max = 31 },
+  { index = 582, name = "vcd_v_offset", type = "i8", section = "master", mode = "direct", offset = 2, field = "v_offset", min = -15, max = 16 },
+]

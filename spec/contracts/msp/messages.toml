@@ -1,0 +1,1346 @@
+# Automatisch erzeugt aus src/main/msp/msp_protocol*.h.
+# handler = Fundstelle im C-Code; leer = im Original nicht implementiert.
+
+[[msg]]
+id = 1
+name = "MSP_API_VERSION"
+doc = "out message: Get API version"
+handler = ["src/main/msp/msp.c:715"]
+probe = true
+
+[[msg]]
+id = 2
+name = "MSP_FC_VARIANT"
+doc = "out message: Get flight controller variant"
+handler = ["src/main/msp/msp.c:721"]
+probe = true
+
+[[msg]]
+id = 3
+name = "MSP_FC_VERSION"
+doc = "out message: Get flight controller version"
+handler = ["src/main/msp/msp.c:725"]
+probe = true
+
+[[msg]]
+id = 4
+name = "MSP_BOARD_INFO"
+doc = "out message: Get board information"
+handler = ["src/main/msp/msp.c:741"]
+probe = true
+
+[[msg]]
+id = 5
+name = "MSP_BUILD_INFO"
+doc = "out message: Get build information"
+handler = ["src/main/msp/msp.c:842"]
+probe = true
+
+[[msg]]
+id = 10
+name = "MSP_NAME"
+doc = "out message: Returns user set board name - betaflight"
+handler = ["src/main/msp/msp.c:1271"]
+probe = true
+
+[[msg]]
+id = 11
+name = "MSP_SET_NAME"
+doc = "in message:  Sets board name - betaflight"
+handler = ["src/main/msp/msp.c:4479"]
+probe = false
+
+[[msg]]
+id = 32
+name = "MSP_BATTERY_CONFIG"
+doc = "out message: Get battery configuration"
+handler = ["src/main/msp/msp.c:990"]
+probe = true
+
+[[msg]]
+id = 33
+name = "MSP_SET_BATTERY_CONFIG"
+doc = "in message:  Set battery configuration"
+handler = ["src/main/msp/msp.c:4842"]
+probe = false
+
+[[msg]]
+id = 34
+name = "MSP_MODE_RANGES"
+doc = "out message: Returns all mode ranges"
+handler = ["src/main/msp/msp.c:1529"]
+probe = true
+
+[[msg]]
+id = 35
+name = "MSP_SET_MODE_RANGE"
+doc = "in message:  Sets a single mode range"
+handler = ["src/main/msp/msp.c:3155"]
+probe = false
+
+[[msg]]
+id = 36
+name = "MSP_FEATURE_CONFIG"
+doc = "out message: Get feature configuration"
+handler = ["src/main/msp/msp.c:870"]
+probe = true
+
+[[msg]]
+id = 37
+name = "MSP_SET_FEATURE_CONFIG"
+doc = "in message:  Set feature configuration"
+handler = ["src/main/msp/msp.c:4237"]
+probe = false
+
+[[msg]]
+id = 38
+name = "MSP_BOARD_ALIGNMENT_CONFIG"
+doc = "out message: Get board alignment configuration"
+handler = ["src/main/msp/msp.c:1466"]
+probe = true
+
+[[msg]]
+id = 39
+name = "MSP_SET_BOARD_ALIGNMENT_CONFIG"
+doc = "in message:  Set board alignment configuration"
+handler = ["src/main/msp/msp.c:4257"]
+probe = false
+
+[[msg]]
+id = 40
+name = "MSP_CURRENT_METER_CONFIG"
+doc = "out message: Get current meter configuration"
+handler = ["src/main/msp/msp.c:958"]
+probe = true
+
+[[msg]]
+id = 41
+name = "MSP_SET_CURRENT_METER_CONFIG"
+doc = "in message:  Set current meter configuration"
+handler = ["src/main/msp/msp.c:4820"]
+probe = false
+
+[[msg]]
+id = 42
+name = "MSP_MIXER_CONFIG"
+doc = "out message: Get mixer configuration"
+handler = ["src/main/msp/msp.c:1713"]
+probe = true
+
+[[msg]]
+id = 43
+name = "MSP_SET_MIXER_CONFIG"
+doc = "in message:  Set mixer configuration"
+handler = ["src/main/msp/msp.c:4263"]
+probe = false
+
+[[msg]]
+id = 44
+name = "MSP_RX_CONFIG"
+doc = "out message: Get RX configuration"
+handler = ["src/main/msp/msp.c:1718"]
+probe = true
+
+[[msg]]
+id = 45
+name = "MSP_SET_RX_CONFIG"
+doc = "in message:  Set RX configuration"
+handler = ["src/main/msp/msp.c:4280"]
+probe = false
+
+[[msg]]
+id = 46
+name = "MSP_LED_COLORS"
+doc = "out message: Get LED colors"
+handler = ["src/main/msp/msp.c:1846"]
+probe = true
+
+[[msg]]
+id = 47
+name = "MSP_SET_LED_COLORS"
+doc = "in message:  Set LED colors"
+handler = ["src/main/msp/msp.c:4433"]
+probe = false
+
+[[msg]]
+id = 48
+name = "MSP_LED_STRIP_CONFIG"
+doc = "out message: Get LED strip configuration"
+handler = ["src/main/msp/msp.c:1857"]
+probe = true
+
+[[msg]]
+id = 49
+name = "MSP_SET_LED_STRIP_CONFIG"
+doc = "in message:  Set LED strip configuration"
+handler = ["src/main/msp/msp.c:4444"]
+probe = false
+
+[[msg]]
+id = 50
+name = "MSP_RSSI_CONFIG"
+doc = "out message: Get RSSI configuration"
+handler = ["src/main/msp/msp.c:1802"]
+probe = true
+
+[[msg]]
+id = 51
+name = "MSP_SET_RSSI_CONFIG"
+doc = "in message:  Set RSSI configuration"
+handler = ["src/main/msp/msp.c:4416"]
+probe = false
+
+[[msg]]
+id = 52
+name = "MSP_ADJUSTMENT_RANGES"
+doc = "out message: Get adjustment ranges"
+handler = ["src/main/msp/msp.c:1553"]
+probe = true
+
+[[msg]]
+id = 53
+name = "MSP_SET_ADJUSTMENT_RANGE"
+doc = "in message:  Set adjustment range"
+handler = ["src/main/msp/msp.c:3186"]
+probe = false
+
+[[msg]]
+id = 54
+name = "MSP_CF_SERIAL_CONFIG"
+doc = "out message: Get Cleanflight serial configuration"
+handler = ["src/main/msp/msp.c:1810"]
+probe = true
+
+[[msg]]
+id = 56
+name = "MSP_VOLTAGE_METER_CONFIG"
+doc = "out message: Get voltage meter configuration"
+handler = ["src/main/msp/msp.c:937"]
+probe = true
+
+[[msg]]
+id = 57
+name = "MSP_SET_VOLTAGE_METER_CONFIG"
+doc = "in message:  Set voltage meter configuration"
+handler = ["src/main/msp/msp.c:4794"]
+probe = false
+
+[[msg]]
+id = 58
+name = "MSP_SONAR_ALTITUDE"
+doc = "out message: Get sonar altitude [cm]"
+handler = ["src/main/msp/msp.c:1458"]
+probe = true
+
+[[msg]]
+id = 59
+name = "MSP_PID_CONTROLLER"
+doc = "out message: Get PID controller"
+handler = ["src/main/msp/msp.c:1525"]
+probe = true
+
+[[msg]]
+id = 60
+name = "MSP_SET_PID_CONTROLLER"
+doc = "in message:  Set PID controller"
+handler = ["src/main/msp/msp.c:3134"]
+probe = false
+
+[[msg]]
+id = 61
+name = "MSP_ARMING_CONFIG"
+doc = "out message: Get arming configuration"
+handler = ["src/main/msp/msp.c:1472"]
+probe = true
+
+[[msg]]
+id = 62
+name = "MSP_SET_ARMING_CONFIG"
+doc = "in message:  Set arming configuration"
+handler = ["src/main/msp/msp.c:3123"]
+probe = false
+
+[[msg]]
+id = 64
+name = "MSP_RX_MAP"
+doc = "out message: Get RX map (also returns number of channels total)"
+handler = ["src/main/msp/msp.c:1806"]
+probe = true
+
+[[msg]]
+id = 65
+name = "MSP_SET_RX_MAP"
+doc = "in message:  Set RX map, numchannels to set comes from MSP_RX_MAP"
+handler = ["src/main/msp/msp.c:4420"]
+probe = false
+
+[[msg]]
+id = 68
+name = "MSP_REBOOT"
+doc = "in message:  Reboot settings"
+handler = ["src/main/msp/msp.c:2536"]
+probe = false
+
+[[msg]]
+id = 70
+name = "MSP_DATAFLASH_SUMMARY"
+doc = "out message: Get description of dataflash chip"
+handler = ["src/main/msp/msp.c:1901"]
+probe = true
+
+[[msg]]
+id = 71
+name = "MSP_DATAFLASH_READ"
+doc = "out message: Get content of dataflash chip"
+handler = []
+probe = false
+
+[[msg]]
+id = 72
+name = "MSP_DATAFLASH_ERASE"
+doc = "in message:  Erase dataflash chip"
+handler = ["src/main/msp/msp.c:4191"]
+probe = false
+
+[[msg]]
+id = 75
+name = "MSP_FAILSAFE_CONFIG"
+doc = "out message: Get failsafe settings"
+handler = ["src/main/msp/msp.c:1786"]
+probe = true
+
+[[msg]]
+id = 76
+name = "MSP_SET_FAILSAFE_CONFIG"
+doc = "in message:  Set failsafe settings"
+handler = ["src/main/msp/msp.c:4397"]
+probe = false
+
+[[msg]]
+id = 77
+name = "MSP_RXFAIL_CONFIG"
+doc = "out message: Get RX failsafe settings"
+handler = ["src/main/msp/msp.c:1795"]
+probe = true
+
+[[msg]]
+id = 78
+name = "MSP_SET_RXFAIL_CONFIG"
+doc = "in message:  Set RX failsafe settings"
+handler = ["src/main/msp/msp.c:4406"]
+probe = false
+
+[[msg]]
+id = 79
+name = "MSP_SDCARD_SUMMARY"
+doc = "out message: Get SD card state"
+handler = ["src/main/msp/msp.c:1927"]
+probe = true
+
+[[msg]]
+id = 80
+name = "MSP_BLACKBOX_CONFIG"
+doc = "out message: Get blackbox settings"
+handler = ["src/main/msp/msp.c:1905"]
+probe = true
+
+[[msg]]
+id = 81
+name = "MSP_SET_BLACKBOX_CONFIG"
+doc = "in message:  Set blackbox settings"
+handler = ["src/main/msp/msp.c:3857"]
+probe = false
+
+[[msg]]
+id = 82
+name = "MSP_TRANSPONDER_CONFIG"
+doc = "out message: Get transponder settings"
+handler = ["src/main/msp/msp.c:1002"]
+probe = true
+
+[[msg]]
+id = 83
+name = "MSP_SET_TRANSPONDER_CONFIG"
+doc = "in message:  Set transponder settings"
+handler = ["src/main/msp/msp.c:4754"]
+probe = false
+
+[[msg]]
+id = 84
+name = "MSP_OSD_CONFIG"
+doc = "out message: Get OSD settings"
+handler = ["src/main/msp/msp.c:1029"]
+probe = true
+
+[[msg]]
+id = 85
+name = "MSP_SET_OSD_CONFIG"
+doc = "in message:  Set OSD settings"
+handler = ["src/main/msp/msp.c:4871"]
+probe = false
+
+[[msg]]
+id = 86
+name = "MSP_OSD_CHAR_READ"
+doc = "out message: Get OSD characters"
+handler = []
+probe = false
+
+[[msg]]
+id = 87
+name = "MSP_OSD_CHAR_WRITE"
+doc = "in message:  Set OSD characters"
+handler = ["src/main/msp/msp.c:4995"]
+probe = false
+
+[[msg]]
+id = 88
+name = "MSP_VTX_CONFIG"
+doc = "out message: Get VTX settings"
+handler = ["src/main/msp/msp.c:2270"]
+probe = true
+
+[[msg]]
+id = 89
+name = "MSP_SET_VTX_CONFIG"
+doc = "in message:  Set VTX settings"
+handler = ["src/main/msp/msp.c:3890"]
+probe = false
+
+[[msg]]
+id = 90
+name = "MSP_ADVANCED_CONFIG"
+doc = "out message: Get advanced configuration"
+handler = ["src/main/msp/msp.c:1974"]
+probe = true
+
+[[msg]]
+id = 91
+name = "MSP_SET_ADVANCED_CONFIG"
+doc = "in message:  Set advanced configuration"
+handler = ["src/main/msp/msp.c:3482"]
+probe = false
+
+[[msg]]
+id = 92
+name = "MSP_FILTER_CONFIG"
+doc = "out message: Get filter configuration"
+handler = ["src/main/msp/msp.c:1994"]
+probe = true
+
+[[msg]]
+id = 93
+name = "MSP_SET_FILTER_CONFIG"
+doc = "in message:  Set filter configuration"
+handler = ["src/main/msp/msp.c:3517"]
+probe = false
+
+[[msg]]
+id = 94
+name = "MSP_PID_ADVANCED"
+doc = "out message: Get advanced PID settings"
+handler = ["src/main/msp/msp.c:2077"]
+probe = true
+
+[[msg]]
+id = 95
+name = "MSP_SET_PID_ADVANCED"
+doc = "in message:  Set advanced PID settings"
+handler = ["src/main/msp/msp.c:3645"]
+probe = false
+
+[[msg]]
+id = 96
+name = "MSP_SENSOR_CONFIG"
+doc = "out message: Get sensor configuration"
+handler = ["src/main/msp/msp.c:2181"]
+probe = false
+
+[[msg]]
+id = 97
+name = "MSP_SET_SENSOR_CONFIG"
+doc = "in message:  Set sensor configuration"
+handler = ["src/main/msp/msp.c:3780"]
+probe = false
+
+[[msg]]
+id = 98
+name = "MSP_CAMERA_CONTROL"
+doc = "in/out message: Camera control"
+handler = ["src/main/msp/msp.c:4145"]
+probe = true
+
+[[msg]]
+id = 99
+name = "MSP_SET_ARMING_DISABLED"
+doc = "in message:  Enable/disable arming"
+handler = ["src/main/msp/msp.c:4157"]
+probe = false
+
+[[msg]]
+id = 101
+name = "MSP_STATUS"
+doc = "out message: Cycletime & errors_count & sensor present & box activation & current setting number"
+handler = ["src/main/msp/msp.c:1196"]
+probe = true
+
+[[msg]]
+id = 102
+name = "MSP_RAW_IMU"
+doc = "out message: 9 DOF"
+handler = ["src/main/msp/msp.c:1250"]
+probe = true
+
+[[msg]]
+id = 103
+name = "MSP_SERVO"
+doc = "out message: Servos"
+handler = ["src/main/msp/msp.c:1276"]
+probe = true
+
+[[msg]]
+id = 104
+name = "MSP_MOTOR"
+doc = "out message: Motors"
+handler = ["src/main/msp/msp.c:1303"]
+probe = true
+
+[[msg]]
+id = 105
+name = "MSP_RC"
+doc = "out message: RC channels and more"
+handler = ["src/main/msp/msp.c:1422"]
+probe = true
+
+[[msg]]
+id = 106
+name = "MSP_RAW_GPS"
+doc = "out message: Fix, numsat, lat, lon, alt, speed, ground course"
+handler = ["src/main/msp/msp.c:1636"]
+probe = false
+
+[[msg]]
+id = 107
+name = "MSP_COMP_GPS"
+doc = "out message: Distance home, direction home"
+handler = ["src/main/msp/msp.c:1652"]
+probe = true
+
+[[msg]]
+id = 108
+name = "MSP_ATTITUDE"
+doc = "out message: 2 angles 1 heading"
+handler = ["src/main/msp/msp.c:1428"]
+probe = true
+
+[[msg]]
+id = 109
+name = "MSP_ALTITUDE"
+doc = "out message: Altitude, variometer"
+handler = ["src/main/msp/msp.c:1449"]
+probe = true
+
+[[msg]]
+id = 110
+name = "MSP_ANALOG"
+doc = "out message: Vbat, powermetersum, rssi if available on RX"
+handler = ["src/main/msp/msp.c:850", "src/main/msp/msp.c:5118"]
+probe = true
+
+[[msg]]
+id = 111
+name = "MSP_RC_TUNING"
+doc = "out message: RC rate, rc expo, rollpitch rate, yaw rate, dyn throttle PID"
+handler = ["src/main/msp/msp.c:1479"]
+probe = true
+
+[[msg]]
+id = 112
+name = "MSP_PID"
+doc = "out message: P I D coeff (9 are used currently)"
+handler = ["src/main/msp/msp.c:1511"]
+probe = true
+
+[[msg]]
+id = 116
+name = "MSP_BOXNAMES"
+doc = "out message: The aux switch names"
+handler = ["src/main/msp/msp.c:2524"]
+probe = true
+
+[[msg]]
+id = 117
+name = "MSP_PIDNAMES"
+doc = "out message: The PID names"
+handler = ["src/main/msp/msp.c:1519"]
+probe = true
+
+[[msg]]
+id = 118
+name = "MSP_WP"
+doc = "out message: Get a WP, WP# is in the payload, returns (WP#, lat, lon, alt, flags) WP#0-home, WP#16-poshold"
+handler = []
+probe = false
+
+[[msg]]
+id = 119
+name = "MSP_BOXIDS"
+doc = "out message: Get the permanent IDs associated to BOXes"
+handler = ["src/main/msp/msp.c:2530"]
+probe = true
+
+[[msg]]
+id = 120
+name = "MSP_SERVO_CONFIGURATIONS"
+doc = "out message: All servo configurations"
+handler = ["src/main/msp/msp.c:1279"]
+probe = true
+
+[[msg]]
+id = 121
+name = "MSP_NAV_STATUS"
+doc = "out message: Returns navigation status"
+handler = []
+probe = false
+
+[[msg]]
+id = 122
+name = "MSP_NAV_CONFIG"
+doc = "out message: Returns navigation parameters"
+handler = []
+probe = false
+
+[[msg]]
+id = 124
+name = "MSP_MOTOR_3D_CONFIG"
+doc = "out message: Settings needed for reversible ESCs"
+handler = ["src/main/msp/msp.c:1931"]
+probe = true
+
+[[msg]]
+id = 125
+name = "MSP_RC_DEADBAND"
+doc = "out message: Deadbands for yaw alt pitch roll"
+handler = ["src/main/msp/msp.c:1937"]
+probe = true
+
+[[msg]]
+id = 126
+name = "MSP_SENSOR_ALIGNMENT"
+doc = "out message: Orientation of acc,gyro,mag"
+handler = ["src/main/msp/msp.c:1948"]
+probe = false
+
+[[msg]]
+id = 127
+name = "MSP_LED_STRIP_MODECOLOR"
+doc = "out message: Get LED strip mode_color settings"
+handler = ["src/main/msp/msp.c:1880"]
+probe = true
+
+[[msg]]
+id = 128
+name = "MSP_VOLTAGE_METERS"
+doc = "out message: Voltage (per meter)"
+handler = ["src/main/msp/msp.c:899"]
+probe = true
+
+[[msg]]
+id = 129
+name = "MSP_CURRENT_METERS"
+doc = "out message: Amperage (per meter)"
+handler = ["src/main/msp/msp.c:918"]
+probe = true
+
+[[msg]]
+id = 130
+name = "MSP_BATTERY_STATE"
+doc = "out message: Connected/Disconnected, Voltage, Current Used"
+handler = ["src/main/msp/msp.c:882"]
+probe = true
+
+[[msg]]
+id = 131
+name = "MSP_MOTOR_CONFIG"
+doc = "out message: Motor configuration (min/max throttle, etc)"
+handler = ["src/main/msp/msp.c:1567"]
+probe = true
+
+[[msg]]
+id = 132
+name = "MSP_GPS_CONFIG"
+doc = "out message: GPS configuration"
+handler = ["src/main/msp/msp.c:1626"]
+probe = true
+
+[[msg]]
+id = 133
+name = "MSP_COMPASS_CONFIG"
+doc = "out message: Compass configuration"
+handler = ["src/main/msp/msp.c:1592"]
+probe = true
+
+[[msg]]
+id = 134
+name = "MSP_ESC_SENSOR_DATA"
+doc = "out message: Extra ESC data from 32-Bit ESCs (Temperature, RPM)"
+handler = ["src/main/msp/msp.c:1598"]
+probe = false
+
+[[msg]]
+id = 135
+name = "MSP_GPS_RESCUE"
+doc = "out message: GPS Rescue angle, returnAltitude, descentDistance, groundSpeed, sanityChecks and minSats"
+handler = ["src/main/msp/msp.c:1670"]
+probe = true
+
+[[msg]]
+id = 136
+name = "MSP_GPS_RESCUE_PIDS"
+doc = "out message: GPS Rescue throttleP and velocity PIDS + yaw P"
+handler = ["src/main/msp/msp.c:1692"]
+probe = true
+
+[[msg]]
+id = 137
+name = "MSP_VTXTABLE_BAND"
+doc = "out message: VTX table band/channel data"
+handler = ["src/main/msp/msp.c:2619"]
+probe = false
+
+[[msg]]
+id = 138
+name = "MSP_VTXTABLE_POWERLEVEL"
+doc = "out message: VTX table powerLevel data"
+handler = ["src/main/msp/msp.c:2643"]
+probe = false
+
+[[msg]]
+id = 139
+name = "MSP_MOTOR_TELEMETRY"
+doc = "out message: Per-motor telemetry data (RPM, packet stats, ESC temp, etc.)"
+handler = ["src/main/msp/msp.c:1319"]
+probe = true
+
+[[msg]]
+id = 140
+name = "MSP_SIMPLIFIED_TUNING"
+doc = "out message: Get simplified tuning values and enabled state"
+handler = ["src/main/msp/msp.c:2665"]
+probe = false
+
+[[msg]]
+id = 141
+name = "MSP_SET_SIMPLIFIED_TUNING"
+doc = "in message:  Set simplified tuning positions and apply calculated tuning"
+handler = ["src/main/msp/msp.c:4134"]
+probe = false
+
+[[msg]]
+id = 142
+name = "MSP_CALCULATE_SIMPLIFIED_PID"
+doc = "out message: Calculate PID values based on sliders without saving"
+handler = ["src/main/msp/msp.c:2673"]
+probe = false
+
+[[msg]]
+id = 143
+name = "MSP_CALCULATE_SIMPLIFIED_GYRO"
+doc = "out message: Calculate gyro filter values based on sliders without saving"
+handler = ["src/main/msp/msp.c:2691"]
+probe = false
+
+[[msg]]
+id = 144
+name = "MSP_CALCULATE_SIMPLIFIED_DTERM"
+doc = "out message: Calculate D term filter values based on sliders without saving"
+handler = ["src/main/msp/msp.c:2682"]
+probe = false
+
+[[msg]]
+id = 145
+name = "MSP_VALIDATE_SIMPLIFIED_TUNING"
+doc = "out message: Returns array of true/false showing which simplified tuning groups match values"
+handler = ["src/main/msp/msp.c:2700"]
+probe = false
+
+[[msg]]
+id = 150
+name = "MSP_STATUS_EX"
+doc = "out message: Cycletime, errors_count, CPU load, sensor present etc"
+handler = ["src/main/msp/msp.c:1195"]
+probe = true
+
+[[msg]]
+id = 160
+name = "MSP_UID"
+doc = "out message: Unique device ID"
+handler = ["src/main/msp/msp.c:864"]
+probe = true
+
+[[msg]]
+id = 164
+name = "MSP_GPSSVINFO"
+doc = "out message: Get Signal Strength (only U-Blox)"
+handler = ["src/main/msp/msp.c:1658"]
+probe = true
+
+[[msg]]
+id = 166
+name = "MSP_GPSSTATISTICS"
+doc = "out message: Get GPS debugging data"
+handler = []
+probe = false
+
+[[msg]]
+id = 167
+name = "MSP_ATTITUDE_QUATERNION"
+doc = "out message: Orientation quaternion components (w, x, y, z)"
+handler = ["src/main/msp/msp.c:1434"]
+probe = true
+
+[[msg]]
+id = 169
+name = "MSP_WING"
+doc = "out message: WING settings"
+handler = ["src/main/msp/msp.c:2339"]
+probe = true
+
+[[msg]]
+id = 170
+name = "MSP_PITOT"
+doc = "out message: Pitot data"
+handler = ["src/main/msp/msp.c:2376"]
+probe = true
+
+[[msg]]
+id = 180
+name = "MSP_OSD_VIDEO_CONFIG"
+doc = "out message: Get OSD video settings"
+handler = []
+probe = false
+
+[[msg]]
+id = 181
+name = "MSP_SET_OSD_VIDEO_CONFIG"
+doc = "in message:  Set OSD video settings"
+handler = []
+probe = false
+
+[[msg]]
+id = 182
+name = "MSP_DISPLAYPORT"
+doc = "out message: External OSD displayport mode"
+handler = []
+probe = false
+
+[[msg]]
+id = 183
+name = "MSP_COPY_PROFILE"
+doc = "in message:  Copy settings between profiles"
+handler = ["src/main/msp/msp.c:3088"]
+probe = false
+
+[[msg]]
+id = 184
+name = "MSP_BEEPER_CONFIG"
+doc = "out message: Get beeper configuration"
+handler = ["src/main/msp/msp.c:875"]
+probe = true
+
+[[msg]]
+id = 185
+name = "MSP_SET_BEEPER_CONFIG"
+doc = "in message:  Set beeper configuration"
+handler = ["src/main/msp/msp.c:4242"]
+probe = false
+
+[[msg]]
+id = 186
+name = "MSP_SET_TX_INFO"
+doc = "in message:  Set runtime information from TX lua scripts"
+handler = ["src/main/msp/msp.c:4502"]
+probe = false
+
+[[msg]]
+id = 187
+name = "MSP_TX_INFO"
+doc = "out message: Get runtime information for TX lua scripts"
+handler = ["src/main/msp/msp.c:2309"]
+probe = false
+
+[[msg]]
+id = 188
+name = "MSP_SET_OSD_CANVAS"
+doc = "in message:  Set OSD canvas size COLSxROWS"
+handler = ["src/main/msp/msp.c:5036"]
+probe = false
+
+[[msg]]
+id = 189
+name = "MSP_OSD_CANVAS"
+doc = "out message: Get OSD canvas size COLSxROWS"
+handler = ["src/main/msp/msp.c:1172"]
+probe = true
+
+[[msg]]
+id = 200
+name = "MSP_SET_RAW_RC"
+doc = "in message:  8 rc chan"
+handler = ["src/main/msp/msp.c:3100"]
+probe = false
+
+[[msg]]
+id = 201
+name = "MSP_SET_RAW_GPS"
+doc = "in message:  Fix, numsat, lat, lon, alt, speed"
+handler = ["src/main/msp/msp.c:4227"]
+probe = false
+
+[[msg]]
+id = 202
+name = "MSP_SET_PID"
+doc = "in message:  P I D coeff (9 are used currently)"
+handler = ["src/main/msp/msp.c:3137"]
+probe = false
+
+[[msg]]
+id = 203
+name = "MSP_SET_WING"
+doc = "in message:  Set WING settings"
+handler = ["src/main/msp/msp.c:4677"]
+probe = false
+
+[[msg]]
+id = 204
+name = "MSP_SET_RC_TUNING"
+doc = "in message:  RC rate, rc expo, rollpitch rate, yaw rate, dyn throttle PID, yaw expo"
+handler = ["src/main/msp/msp.c:3215"]
+probe = false
+
+[[msg]]
+id = 205
+name = "MSP_ACC_CALIBRATION"
+doc = "in message:  No param - calibrate accelerometer"
+handler = ["src/main/msp/msp.c:3822"]
+probe = false
+
+[[msg]]
+id = 206
+name = "MSP_MAG_CALIBRATION"
+doc = "in message:  No param - calibrate magnetometer"
+handler = ["src/main/msp/msp.c:3829"]
+probe = false
+
+[[msg]]
+id = 208
+name = "MSP_RESET_CONF"
+doc = "in message:  No param - reset settings"
+handler = ["src/main/msp/msp.c:2747"]
+probe = false
+
+[[msg]]
+id = 209
+name = "MSP_SET_WP"
+doc = "in message:  Sets a given WP (WP#,lat, lon, alt, flags)"
+handler = []
+probe = false
+
+[[msg]]
+id = 210
+name = "MSP_SELECT_SETTING"
+doc = "in message:  Select setting number (0-2)"
+handler = ["src/main/msp/msp.c:3063"]
+probe = false
+
+[[msg]]
+id = 211
+name = "MSP_SET_HEADING"
+doc = "in message:  Define a new heading hold direction"
+handler = []
+probe = false
+
+[[msg]]
+id = 212
+name = "MSP_SET_SERVO_CONFIGURATION"
+doc = "in message:  Servo settings"
+handler = ["src/main/msp/msp.c:3377"]
+probe = false
+
+[[msg]]
+id = 214
+name = "MSP_SET_MOTOR"
+doc = "in message:  PropBalance function"
+handler = ["src/main/msp/msp.c:3368"]
+probe = false
+
+[[msg]]
+id = 215
+name = "MSP_SET_NAV_CONFIG"
+doc = "in message:  Sets nav config parameters"
+handler = []
+probe = false
+
+[[msg]]
+id = 217
+name = "MSP_SET_MOTOR_3D_CONFIG"
+doc = "in message:  Settings needed for reversible ESCs"
+handler = ["src/main/msp/msp.c:3435"]
+probe = false
+
+[[msg]]
+id = 218
+name = "MSP_SET_RC_DEADBAND"
+doc = "in message:  Deadbands for yaw alt pitch roll"
+handler = ["src/main/msp/msp.c:3441"]
+probe = false
+
+[[msg]]
+id = 219
+name = "MSP_SET_RESET_CURR_PID"
+doc = "in message:  Reset current PID profile to defaults"
+handler = ["src/main/msp/msp.c:3452"]
+probe = false
+
+[[msg]]
+id = 220
+name = "MSP_SET_SENSOR_ALIGNMENT"
+doc = "in message:  Set the orientation of acc,gyro,mag"
+handler = ["src/main/msp/msp.c:3456"]
+probe = false
+
+[[msg]]
+id = 221
+name = "MSP_SET_LED_STRIP_MODECOLOR"
+doc = "in message:  Set LED strip mode_color settings"
+handler = ["src/main/msp/msp.c:4466"]
+probe = false
+
+[[msg]]
+id = 222
+name = "MSP_SET_MOTOR_CONFIG"
+doc = "in message:  Motor configuration (min/max throttle, etc)"
+handler = ["src/main/msp/msp.c:3283"]
+probe = false
+
+[[msg]]
+id = 223
+name = "MSP_SET_GPS_CONFIG"
+doc = "in message:  GPS configuration"
+handler = ["src/main/msp/msp.c:3305"]
+probe = false
+
+[[msg]]
+id = 224
+name = "MSP_SET_COMPASS_CONFIG"
+doc = "in message:  Compass configuration"
+handler = ["src/main/msp/msp.c:3319"]
+probe = false
+
+[[msg]]
+id = 225
+name = "MSP_SET_GPS_RESCUE"
+doc = "in message:  Set GPS Rescue parameters"
+handler = ["src/main/msp/msp.c:3327"]
+probe = false
+
+[[msg]]
+id = 226
+name = "MSP_SET_GPS_RESCUE_PIDS"
+doc = "in message:  Set GPS Rescue PID values"
+handler = ["src/main/msp/msp.c:3354"]
+probe = false
+
+[[msg]]
+id = 227
+name = "MSP_SET_VTXTABLE_BAND"
+doc = "in message:  Set vtxTable band/channel data"
+handler = ["src/main/msp/msp.c:3988"]
+probe = false
+
+[[msg]]
+id = 228
+name = "MSP_SET_VTXTABLE_POWERLEVEL"
+doc = "in message:  Set vtxTable powerLevel data"
+handler = ["src/main/msp/msp.c:4046"]
+probe = false
+
+[[msg]]
+id = 230
+name = "MSP_MULTIPLE_MSP"
+doc = "out message: Request multiple MSPs in one request"
+handler = ["src/main/msp/msp.c:2583"]
+probe = false
+
+[[msg]]
+id = 238
+name = "MSP_MODE_RANGES_EXTRA"
+doc = "out message: Extra mode range data"
+handler = ["src/main/msp/msp.c:1540"]
+probe = true
+
+[[msg]]
+id = 239
+name = "MSP_SET_ACC_TRIM"
+doc = "in message:  Set acc angle trim values"
+handler = ["src/main/msp/msp.c:3117"]
+probe = false
+
+[[msg]]
+id = 240
+name = "MSP_ACC_TRIM"
+doc = "out message: Get acc angle trim values"
+handler = ["src/main/msp/msp.c:1707"]
+probe = true
+
+[[msg]]
+id = 241
+name = "MSP_SERVO_MIX_RULES"
+doc = "out message: Get servo mixer configuration"
+handler = ["src/main/msp/msp.c:1290"]
+probe = true
+
+[[msg]]
+id = 242
+name = "MSP_SET_SERVO_MIX_RULE"
+doc = "in message:  Set servo mixer configuration"
+handler = ["src/main/msp/msp.c:3404"]
+probe = false
+
+[[msg]]
+id = 245
+name = "MSP_SET_PASSTHROUGH"
+doc = "in message:  Set passthrough to peripherals"
+handler = []
+probe = false
+
+[[msg]]
+id = 246
+name = "MSP_SET_RTC"
+doc = "in message:  Set the RTC clock"
+handler = ["src/main/msp/msp.c:4488"]
+probe = false
+
+[[msg]]
+id = 247
+name = "MSP_RTC"
+doc = "out message: Get the RTC clock"
+handler = ["src/main/msp/msp.c:2324"]
+probe = true
+
+[[msg]]
+id = 248
+name = "MSP_SET_BOARD_INFO"
+doc = "in message:  Set the board information"
+handler = ["src/main/msp/msp.c:4508"]
+probe = false
+
+[[msg]]
+id = 249
+name = "MSP_SET_SIGNATURE"
+doc = "in message:  Set the signature of the board and serial number"
+handler = ["src/main/msp/msp.c:4548"]
+probe = false
+
+[[msg]]
+id = 250
+name = "MSP_EEPROM_WRITE"
+doc = "in message:  Write settings to EEPROM"
+handler = ["src/main/msp/msp.c:3836"]
+probe = false
+
+[[msg]]
+id = 251
+name = "MSP_RESERVE_1"
+doc = "reserved for system usage"
+handler = []
+probe = false
+
+[[msg]]
+id = 252
+name = "MSP_RESERVE_2"
+doc = "reserved for system usage"
+handler = []
+probe = false
+
+[[msg]]
+id = 253
+name = "MSP_DEBUGMSG"
+doc = "out message: debug string buffer"
+handler = []
+probe = false
+
+[[msg]]
+id = 254
+name = "MSP_DEBUG"
+doc = "out message: debug1,debug2,debug3,debug4"
+handler = ["src/main/msp/msp.c:858"]
+probe = true
+
+[[msg]]
+id = 255
+name = "MSP_V2_FRAME"
+doc = "MSPv2 payload indicator"
+handler = []
+probe = false
+
+[[msg]]
+id = 4105
+name = "MSP2_COMMON_SERIAL_CONFIG"
+doc = ""
+handler = ["src/main/msp/msp.c:1825"]
+probe = true
+
+[[msg]]
+id = 7937
+name = "MSP2_SENSOR_RANGEFINDER_LIDARMT"
+doc = ""
+handler = []
+probe = false
+
+[[msg]]
+id = 7938
+name = "MSP2_SENSOR_OPTICALFLOW_MT"
+doc = ""
+handler = []
+probe = false
+
+[[msg]]
+id = 7939
+name = "MSP2_SENSOR_GPS"
+doc = ""
+handler = ["src/main/msp/msp.c:4199"]
+probe = false
+
+[[msg]]
+id = 12288
+name = "MSP2_BETAFLIGHT_BIND"
+doc = ""
+handler = ["src/main/msp/msp.c:4562"]
+probe = false
+
+[[msg]]
+id = 12289
+name = "MSP2_MOTOR_OUTPUT_REORDERING"
+doc = ""
+handler = ["src/main/msp/msp.c:1386"]
+probe = false
+
+[[msg]]
+id = 12290
+name = "MSP2_SET_MOTOR_OUTPUT_REORDERING"
+doc = ""
+handler = ["src/main/msp/msp.c:4077"]
+probe = false
+
+[[msg]]
+id = 12291
+name = "MSP2_SEND_DSHOT_COMMAND"
+doc = ""
+handler = ["src/main/msp/msp.c:4100"]
+probe = false
+
+[[msg]]
+id = 12292
+name = "MSP2_GET_VTX_DEVICE_STATUS"
+doc = ""
+handler = ["src/main/msp/msp.c:1397"]
+probe = true
+
+[[msg]]
+id = 12293
+name = "MSP2_GET_OSD_WARNINGS"
+doc = "returns active OSD warning message text"
+handler = ["src/main/msp/msp.c:1405"]
+probe = true
+
+[[msg]]
+id = 12294
+name = "MSP2_GET_TEXT"
+doc = ""
+handler = ["src/main/msp/msp.c:2770"]
+probe = false
+
+[[msg]]
+id = 12295
+name = "MSP2_SET_TEXT"
+doc = ""
+handler = ["src/main/msp/msp.c:4570"]
+probe = false
+
+[[msg]]
+id = 12296
+name = "MSP2_GET_LED_STRIP_CONFIG_VALUES"
+doc = ""
+handler = ["src/main/msp/msp.c:2818"]
+probe = false
+
+[[msg]]
+id = 12297
+name = "MSP2_SET_LED_STRIP_CONFIG_VALUES"
+doc = ""
+handler = ["src/main/msp/msp.c:4633"]
+probe = false
+
+[[msg]]
+id = 12298
+name = "MSP2_SENSOR_CONFIG_ACTIVE"
+doc = ""
+handler = ["src/main/msp/msp.c:2219"]
+probe = true
+
+[[msg]]
+id = 12299
+name = "MSP2_SENSOR_OPTICALFLOW"
+doc = ""
+handler = []
+probe = false
+
+[[msg]]
+id = 12300
+name = "MSP2_MCU_INFO"
+doc = ""
+handler = ["src/main/msp/msp.c:735"]
+probe = true
+
+[[msg]]
+id = 12301
+name = "MSP2_GYRO_SENSOR_ACTIVE"
+doc = ""
+handler = ["src/main/msp/msp.c:2260"]
+probe = false
+
+[[msg]]
+id = 12302
+name = "MSP2_BATTERY_PROFILE"
+doc = ""
+handler = ["src/main/msp/msp.c:2825"]
+probe = true
+
+[[msg]]
+id = 12303
+name = "MSP2_SET_BATTERY_PROFILE"
+doc = ""
+handler = ["src/main/msp/msp.c:4640"]
+probe = false
+
+[[msg]]
+id = 12304
+name = "MSP2_CLI_SETTING"
+doc = ""
+handler = ["src/main/msp/msp.c:2843"]
+probe = false
+
+[[msg]]
+id = 12305
+name = "MSP2_CLI_SETTING_INFO"
+doc = ""
+handler = ["src/main/msp/msp.c:2895"]
+probe = false
+
+[[msg]]
+id = 12306
+name = "MSP2_CLI_COMMAND"
+doc = ""
+handler = ["src/main/msp/msp.c:2947"]
+probe = false

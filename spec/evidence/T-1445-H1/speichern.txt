@@ -1,0 +1,14 @@
+get failsafe_delay
+failsafe_delay = 15
+Allowed range: 1 - 200
+
+# 
+set failsafe_delay = 17
+failsafe_delay set to 17
+# 
+get failsafe_delay
+failsafe_delay = 17
+Allowed range: 1 - 200
+Default value: 15
+
+# 

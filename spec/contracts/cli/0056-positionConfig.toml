@@ -1,0 +1,10 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 56
+pg = "positionConfig"
+values = [
+  { index = 669, name = "altitude_source", type = "i8", section = "master", mode = "lookup", offset = 0, field = "altitude_source", table = 55 },
+  { index = 670, name = "altitude_prefer_baro", type = "i8", section = "master", mode = "direct", offset = 1, field = "altitude_prefer_baro", min = 0, max = 100 },
+  { index = 671, name = "altitude_lpf", type = "u16", section = "master", mode = "direct", offset = 2, field = "altitude_lpf", min = 10, max = 5000 },
+  { index = 672, name = "rangefinder_max_range_cm", type = "u16", section = "master", mode = "direct", offset = 6, field = "rangefinder_max_range_cm", min = 50, max = 1000 },
+  { index = 673, name = "altitude_d_lpf", type = "u16", section = "master", mode = "direct", offset = 4, field = "altitude_d_lpf", min = 10, max = 5000 },
+]

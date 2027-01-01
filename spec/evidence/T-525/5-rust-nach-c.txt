@@ -1,0 +1,54 @@
+
+Entering CLI Mode, type 'exit' to reboot, or 'help'
+
+# version
+# Betaflight / STM32F405 (F405) 2026.12.2 Dec 27 2026 / 16:45:00 (f2dcc02) MSP API: 1.49
+
+# get failsafe_delay
+failsafe_delay = 25
+Allowed range: 1 - 200
+Default value: 15
+
+# diff all
+
+# version
+# Betaflight / STM32F405 (F405) 2026.12.2 Dec 27 2026 / 16:45:00 (f2dcc02) MSP API: 1.49
+# rust port: 98 of 98 groups available
+
+# master
+set failsafe_delay = 25
+
+profile 0
+
+profile 1
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+battery_profile 0
+
+battery_profile 1
+
+battery_profile 2
+
+# restore original rateprofile selection
+rateprofile 0
+
+# restore original battery_profile selection
+battery_profile 0
+
+# exit noreboot
+
+# leaving CLI mode, no reboot

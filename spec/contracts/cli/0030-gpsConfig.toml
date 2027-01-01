@@ -1,0 +1,21 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 30
+pg = "gpsConfig"
+values = [
+  { index = 220, name = "gps_provider", type = "u8", section = "master", mode = "lookup", offset = 0, field = "provider", table = 3 },
+  { index = 221, name = "gps_sbas_mode", type = "u8", section = "master", mode = "lookup", offset = 1, field = "sbasMode", table = 4 },
+  { index = 222, name = "gps_auto_config", type = "u8", section = "master", mode = "lookup", offset = 2, field = "autoConfig", table = 0 },
+  { index = 223, name = "gps_auto_baud", type = "u8", section = "master", mode = "lookup", offset = 3, field = "autoBaud", table = 0 },
+  { index = 224, name = "gps_ublox_acquire_model", type = "u8", section = "master", mode = "lookup", offset = 4, field = "gps_ublox_acquire_model", table = 5 },
+  { index = 225, name = "gps_ublox_flight_model", type = "u8", section = "master", mode = "lookup", offset = 5, field = "gps_ublox_flight_model", table = 5 },
+  { index = 226, name = "gps_update_rate_hz", type = "u8", section = "master", mode = "direct", offset = 6, field = "gps_update_rate_hz", min = 1, max = 20 },
+  { index = 227, name = "gps_ublox_utc_standard", type = "u8", section = "master", mode = "lookup", offset = 11, field = "gps_ublox_utc_standard", table = 6 },
+  { index = 228, name = "gps_ublox_use_galileo", type = "u8", section = "master", mode = "lookup", offset = 7, field = "gps_ublox_use_galileo", table = 0 },
+  { index = 229, name = "gps_ublox_enable_ana", type = "u8", section = "master", mode = "lookup", offset = 12, field = "gps_ublox_enable_ana", table = 0 },
+  { index = 230, name = "gps_set_home_point_once", type = "u8", section = "master", mode = "lookup", offset = 8, field = "gps_set_home_point_once", table = 0 },
+  { index = 231, name = "gps_use_3d_speed", type = "u8", section = "master", mode = "lookup", offset = 9, field = "gps_use_3d_speed", table = 0 },
+  { index = 232, name = "gps_sbas_integrity", type = "u8", section = "master", mode = "lookup", offset = 10, field = "sbas_integrity", table = 0 },
+  { index = 233, name = "gps_nmea_custom_commands", type = "u8", section = "master", mode = "string", offset = 13, field = "nmeaCustomCommands", min_len = 1, max_len = 64, flags = 0 },
+  { index = 234, name = "gps_uart", type = "i8", section = "master", mode = "identifier", offset = 78, field = "gps_uart", identifier_kind = 0 },
+  { index = 235, name = "gps_baud", type = "u8", section = "master", mode = "lookup", offset = 79, field = "gps_baud", table = 68 },
+]

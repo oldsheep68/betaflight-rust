@@ -1,0 +1,197 @@
+status
+MCU: STM32F411xE CLK=96MHz (PLLP-HSE), Vref=3.31V, Core temp=53degC
+STACK: 74036b (0x20020000)
+CONFIG: UNCONFIGURED (0b / 16384b), last reset: NONE
+
+DEVICES DETECTED: SPI=1 (0 errors), I2C=0 (0 errors)
+GYRO: (1) BMI270 enabled locked dma
+ACC: BMI270
+GPS: NOT ENABLED
+OSD: NONE 
+
+System Uptime: 7 seconds
+CPU:38%, cycle time: 310, GYRO rate: 3229, RX rate: 0, System rate: 10
+Voltage: 0.01V (0S battery - NOT PRESENT)
+Arming disable flags: RXLOSS ANGLE BOOTGRACE CLI
+
+# 
+tasks
+Task list             rate/hz  max/us  avg/us maxload avgload  total/ms   late    run reqd/us
+00 - (         SYSTEM)     10       2       1    0.0%    0.0%         0      3     78       1
+02 - (           GYRO)   3205      37      14   11.8%    4.5%       335      0  24747       0
+03 - (         FILTER)   3205      78      45   25.0%   14.7%      1138      0  24747       0
+04 - (            PID)   3205      71      54   22.7%   17.4%      1322      0  24747       0
+05 - (            ACC)    941      14       7    1.3%    0.6%        46      4   7256      12
+06 - (       ATTITUDE)    100      22      17    0.2%    0.1%        12      2    769      21
+07 - (             RX)     20     212      79    0.8%    0.4%        65    156    525      87
+08 - (         SERIAL)     99   14865      34  147.1%    0.3%        37      0    767      93
+10 - (BATTERY_VOLTAGE)     50      20      14    0.0%    0.0%         5      2    386      19
+11 - (BATTERY_CURRENT)     50      18      12    0.0%    0.0%         4      2    386      17
+12 - ( BATTERY_ALERTS)      5       9       4    0.0%    0.0%         0      1     39       8
+13 - (         BEEPER)     99      42      16    0.4%    0.1%        13      3    767      39
+Check Functions (RX, ...)          10       5            0.0%         2
+Total                                                   38.1%
+
+# 
+tasks
+Task list             rate/hz  max/us  avg/us maxload avgload  total/ms   late    run reqd/us
+00 - (         SYSTEM)     10       2       1    0.0%    0.0%         0      0      8       1
+02 - (           GYRO)   3216      19      13    6.1%    4.4%       368      0   2376       0
+03 - (         FILTER)   3216      61      44   19.6%   14.2%      1247      0   2376       0
+04 - (            PID)   3216      68      51   21.8%   16.5%      1446      0   2376       0
+05 - (            ACC)    928      14       7    1.2%    0.6%        51      0    687      12
+06 - (       ATTITUDE)     99      22      16    0.2%    0.1%        13      0     73      21
+07 - (             RX)     20     122      81    0.5%    0.4%        68      1     45      92
+08 - (         SERIAL)     99      41      34    0.4%    0.3%        82      0     73      68
+10 - (BATTERY_VOLTAGE)     50      20      15    0.0%    0.0%         6      0     37      19
+11 - (BATTERY_CURRENT)     50      17      12    0.0%    0.0%         5      0     37      16
+12 - ( BATTERY_ALERTS)      5       4       4    0.0%    0.0%         0      0      4       8
+13 - (         BEEPER)     99      21      16    0.2%    0.1%        14      0     73      39
+Check Functions (RX, ...)          10       4            0.0%         2
+Total                                                   36.6%
+
+# 
+rc_smoothing_info
+# Detected Rx frequency: NO SIGNAL
+# RC Smoothing: ON
+# Active setpoint and FF cutoff: 37Hz (auto)
+# Active throttle cutoff: 37Hz (auto)
+
+# 
+sensor_hardware baro
+AUTO,NONE,BMP085,MS5611,BMP280,LPS,QMP6988,BMP388,DPS310,2SMPB_02B,LPS22DF,BMP580,BMP581,VIRTUAL,SPA06_003
+
+# 
+serial
+set msp_1_uart = VCP
+set rx_uart = UART2
+
+# 
+profile
+profile 0
+
+# 
+profile 2
+profile 2
+
+# 
+set p_pitch = 77
+p_pitch set to 77
+# 
+profile 0
+profile 0
+
+# 
+get p_pitch
+p_pitch = 47
+profile 0
+Allowed range: 0 - 250
+
+# 
+profile 2
+profile 2
+
+# 
+get p_pitch
+p_pitch = 77
+profile 2
+Allowed range: 0 - 250
+Default value: 47
+
+# 
+profile 0
+profile 0
+
+# 
+rateprofile 1
+rateprofile 1
+
+# 
+rateprofile
+rateprofile 1
+
+# 
+battery_profile
+battery_profile 0
+
+# 
+simplified_tuning foo
+###ERROR IN simplified_tuning: PARSING FAILED###
+
+# 
+fc_stats
+load = 39
+SYSTEM = 128,1,6
+SERIAL = 1238,45,17687
+BATTERY_ALERTS = 64,4,5
+GYRO = 41074,14,20
+FILTER = 41074,53,82
+PID = 41074,51,82
+ACC = 11859,5,13
+ATTITUDE = 1263,16,22
+RX = 768,78,136
+BEEPER = 1238,16,39
+PINIOBOX = 0,0,0
+BATTERY_VOLTAGE = 635,14,20
+BATTERY_CURRENT = 635,12,17
+armed = 0
+arming_disable = 0x00002304
+stack_free = 22724
+beeper = 27
+beeper_errors = 0
+motor = 0.000,0.000,0.000,0.000
+
+# 
+diff all
+
+# version
+# Betaflight / STM32F411 (F411) 2026.12.2 Dec 27 2026 / 16:45:00 (f2dcc02) MSP API: 1.49
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+board_name CRAZYBEEF4DX
+manufacturer_id HAMO
+mcu_id 000000000000000000000000
+signature 
+
+profile 0
+
+profile 1
+
+profile 2
+
+# profile 2
+set p_pitch = 77
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+battery_profile 0
+
+battery_profile 1
+
+battery_profile 2
+
+# restore original rateprofile selection
+rateprofile 1
+
+# restore original battery_profile selection
+battery_profile 0
+
+# save configuration
+save
+# 

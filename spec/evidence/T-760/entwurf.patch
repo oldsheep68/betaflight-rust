@@ -1,0 +1,824 @@
+diff --git a/crates/bf-cli/src/dump.rs b/crates/bf-cli/src/dump.rs
+index 139e04e..0cc7b49 100644
+--- a/crates/bf-cli/src/dump.rs
++++ b/crates/bf-cli/src/dump.rs
+@@ -1,13 +1,26 @@
+ // SPDX-License-Identifier: GPL-3.0-or-later
+ // Portiert aus Betaflight 2026.12.2, src/main/cli/cli.c
+ 
++use crate::beeper::{print_aux, print_beacon, print_beeper};
++use crate::dma::print_dma;
++use crate::led::{print_color, print_led, print_mode_color};
++use crate::mixers::{print_mmix, print_servo, print_smix};
+ use crate::print::{print, print_error_line, print_line, print_linefeed, Out};
++use crate::ranges::{print_adjrange, print_rxfail, print_rxrange};
++use crate::resource::print_resource;
++use crate::section::{hash_line, Dump};
++use crate::sections::{
++    cmd_mcu_id, cmd_signature, print_board_name, print_craft_name, print_feature,
++    print_manufacturer, print_map, print_mixer, Board,
++};
+ use crate::shell::check_command;
++use crate::timer::print_timer;
+ use crate::value::{
+     default_group_buffer, equals_default, put_decimal, value_offset, write_value, Profiles,
+ };
++use crate::vtx::{print_vtx, print_vtxtable};
+ use bf_config::gen_cli::{CliValue, Section, CLI_VALUES};
+-use bf_config::gen_pg::PG_META;
++use bf_config::gen_pg::{CustomMotorMixer, CustomServoMixers, PG_META};
+ use bf_config::pg::{Config, PgState};
+ use bf_config::version::{
+     API_VERSION_MAJOR, API_VERSION_MINOR, FC_FIRMWARE_NAME, FC_VERSION_STRING,
+@@ -36,13 +49,6 @@ pub enum Request {
+     BootloaderRom,
+ }
+ 
+-/// C: src/main/cli/cli.c:400 (`cliPrintHashLine`): `\r\n# ` plus
+-/// Zeile.
+-fn hash_line(out: &mut dyn Out, text: &str) {
+-    print(out, "\r\n# ");
+-    print_line(out, text);
+-}
+-
+ /// C: src/main/cli/cli.c:6811 (`printVersion`) mit
+ /// `printBoardInfo == false`: nur die Versionszeile, ohne
+ /// Board-Information, Config-Reset und Config-Revision.
+@@ -69,33 +75,28 @@ pub fn cmd_version(version: &VersionInfo, out: &mut dyn Out) {
+ }
+ 
+ /// C: src/main/cli/cli.c:8475 (`printConfig`) mit `doDiff == false`.
+-/// Umfang M1: Versionszeile und `set`-Zeilen. `Unported`-Gruppen werden
+-/// ausgelassen; vor den `set`-Zeilen steht die Kommentarzeile
+-/// `# rust port: <n> of 98 groups available`, damit ein
+-/// unvollstaendiger Dump nicht fuer vollstaendig gehalten wird.
+ pub fn cmd_dump(
+     cfg: &Config,
+     prof: &Profiles,
+     version: &VersionInfo,
++    board: &Board,
+     out: &mut dyn Out,
+     args: &str,
+ ) {
+-    print_config(cfg, prof, version, out, args, false, "dump");
++    print_config(cfg, prof, version, board, out, args, false, "dump");
+ }
+ 
+ /// C: src/main/cli/cli.c:8475 (`printConfig`) mit `doDiff == true`,
+-/// also `cliDiff`. Gleiche Abschnitte wie `cmd_dump`, aber nur
+-/// Werte, die vom Standard abweichen. Bei geladenen Gruppen mit
+-/// `ResetKind::Function` ist der Standardwert unbekannt; ihre
+-/// Werte werden immer ausgegeben.
++/// also `cliDiff`.
+ pub fn cmd_diff(
+     cfg: &Config,
+     prof: &Profiles,
+     version: &VersionInfo,
++    board: &Board,
+     out: &mut dyn Out,
+     args: &str,
+ ) {
+-    print_config(cfg, prof, version, out, args, true, "diff");
++    print_config(cfg, prof, version, board, out, args, true, "diff");
+ }
+ 
+ /// C: `dumpFlags_t` (src/main/cli/cli.c:321), soweit hier gebraucht.
+@@ -123,14 +124,11 @@ fn option<'a>(args: &'a str, word: &str) -> Option<&'a str> {
+ }
+ 
+ /// C: src/main/cli/cli.c:8475 (`printConfig`).
+-/// Nicht enthalten, bis die zugehörigen Befehle portiert sind: Abschnitte
+-/// ausser den `set`-Zeilen sowie `batch start`, `defaults nosave` und `save`.
+-/// Ein unvollständiger Text darf die Einstellungen beim Einspielen nicht
+-/// vorher löschen.
+ fn print_config(
+     cfg: &Config,
+     prof: &Profiles,
+     version: &VersionInfo,
++    board: &Board,
+     out: &mut dyn Out,
+     args: &str,
+     diff: bool,
+@@ -154,49 +152,263 @@ fn print_config(
+         bare: !show_defaults && option(options, "bare").is_some(),
+     };
+ 
+-    if !matches!(scope, Scope::Profile | Scope::Rates) {
++    let is_all = scope == Scope::All;
++    let is_hardware_only = scope == Scope::Hardware;
++    // C: `hardware` setzt `DUMP_MASTER | HARDWARE_ONLY`, betritt also
++    // den Master-Block.
++    let enters_master_block = matches!(scope, Scope::Master | Scope::Hardware | Scope::All);
++
++    let mut batch_mode = false;
++
++    if enters_master_block {
+         hash_line(out, "version");
+         cmd_version(version, out);
+-    }
+-    let available = (0..PG_META.len())
+-        .filter(|idx| cfg.state(*idx) != PgState::Unported)
+-        .count();
+-    print(out, "# rust port: ");
+-    put_decimal(out, available as i64);
+-    print(out, " of ");
+-    put_decimal(out, PG_META.len() as i64);
+-    print_line(out, " groups available");
+-
+-    match scope {
+-        Scope::Profile => dump_profile(cfg, prof, out, &flags, Section::Profile, prof.pid),
+-        Scope::Rates => dump_profile(cfg, prof, out, &flags, Section::RateProfile, prof.rate),
+-        Scope::Hardware => dump_values(cfg, prof, out, &flags, None, |s| s == Section::Hardware),
+-        Scope::Master | Scope::All => {
++
++        if !flags.bare {
++            hash_line(out, "start the command batch");
++            print_line(out, "batch start");
++            batch_mode = true;
++
++            if is_all && diff {
++                hash_line(out, "reset configuration to default settings");
++                print_line(out, "defaults nosave");
++            }
++        }
++
++        print_linefeed(out);
++        {
++            let mut d = Dump {
++                out: &mut *out,
++                diff,
++                show_defaults,
++                hide_unused: false,
++                with_defaults: true,
++            };
++            print_board_name(&mut d, board);
++            print_manufacturer(&mut d, board);
++        }
++
++        if is_all && !flags.bare {
++            cmd_mcu_id(board, out);
++            let mut board_copy = Board {
++                name: board.name,
++                manufacturer: board.manufacturer,
++                signature: board.signature,
++                uid: board.uid,
++            };
++            cmd_signature(&mut board_copy, out, "signature", "");
++        }
++
++        if !is_hardware_only {
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_craft_name(&mut d, cfg);
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_resource(&mut d, cfg, Some("resources"));
++                print_timer(&mut d, cfg, Some("timer"));
++                print_dma(&mut d, cfg, Some("dma"));
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_feature(&mut d, cfg, Some("feature"));
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_mixer(&mut d, cfg, Some("mixer"));
++                let throttle_zero = cfg.get_at::<CustomMotorMixer>(0).throttle == 0.0;
++                d.line(throttle_zero, format_args!("\r\nmmix reset\r\n"));
++                print_mmix(&mut d, cfg, None);
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_servo(&mut d, cfg, Some("servo"));
++            }
++            let rate_nonzero = cfg.get_at::<CustomServoMixers>(0).rate != 0;
++            if !diff || rate_nonzero {
++                hash_line(out, "servo mixer");
++                print_line(out, "smix reset\r\n");
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_smix(&mut d, cfg, None);
++            } else {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_smix(&mut d, cfg, Some("servo mixer"));
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_beeper(&mut d, cfg, Some("beeper"));
++                print_beacon(&mut d, cfg, Some("beacon"));
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_map(&mut d, cfg, Some("map"));
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_led(&mut d, cfg, Some("led"));
++                print_color(&mut d, cfg, Some("color"));
++                print_mode_color(&mut d, cfg, Some("mode_color"));
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_aux(&mut d, cfg, Some("aux"));
++                print_adjrange(&mut d, cfg, Some("adjrange"));
++                print_rxrange(&mut d, cfg, Some("rxrange"));
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_vtxtable(&mut d, cfg, Some("vtxtable"));
++                print_vtx(&mut d, cfg, Some("vtx"));
++            }
++
++            {
++                let mut d = Dump {
++                    out: &mut *out,
++                    diff,
++                    show_defaults,
++                    hide_unused: false,
++                    with_defaults: true,
++                };
++                print_rxfail(&mut d, cfg, Some("rxfail"));
++            }
++        }
++
++        if is_hardware_only {
++            dump_values(cfg, prof, out, &flags, None, |s| s == Section::Hardware);
++        } else {
+             // C: `dumpAllValues(MASTER_VALUE)` nimmt `HARDWARE_VALUE` mit.
+             dump_values(cfg, prof, out, &flags, None, |s| {
+                 matches!(s, Section::Master | Section::Hardware)
+             });
+-            for (section, active) in [
+-                (Section::Profile, prof.pid),
+-                (Section::RateProfile, prof.rate),
+-                (Section::BatteryProfile, prof.battery),
+-            ] {
+-                if scope == Scope::Master {
+-                    dump_profile(cfg, prof, out, &flags, section, active);
+-                    continue;
++
++            if is_all {
++                for index in 0..profile_count(Section::Profile) {
++                    dump_profile(cfg, prof, out, &flags, Section::Profile, index);
+                 }
+-                for index in 0..profile_count(section) {
+-                    dump_profile(cfg, prof, out, &flags, section, index);
++                if !flags.bare {
++                    restore_selection(out, Section::Profile, prof.pid);
+                 }
+-                if section == Section::Profile && !flags.bare {
+-                    restore_selection(out, section, active);
++
++                for index in 0..profile_count(Section::RateProfile) {
++                    dump_profile(cfg, prof, out, &flags, Section::RateProfile, index);
+                 }
+-            }
+-            if scope == Scope::All && !flags.bare {
+-                restore_selection(out, Section::RateProfile, prof.rate);
+-                restore_selection(out, Section::BatteryProfile, prof.battery);
++
++                for index in 0..profile_count(Section::BatteryProfile) {
++                    dump_profile(cfg, prof, out, &flags, Section::BatteryProfile, index);
++                }
++
++                if !flags.bare {
++                    restore_selection(out, Section::RateProfile, prof.rate);
++                    restore_selection(out, Section::BatteryProfile, prof.battery);
++
++                    hash_line(out, "save configuration");
++                    print(out, "save");
++                    batch_mode = false;
++                }
++            } else {
++                dump_profile(cfg, prof, out, &flags, Section::Profile, prof.pid);
++                dump_profile(cfg, prof, out, &flags, Section::RateProfile, prof.rate);
++                dump_profile(
++                    cfg,
++                    prof,
++                    out,
++                    &flags,
++                    Section::BatteryProfile,
++                    prof.battery,
++                );
+             }
+         }
++    } else if scope == Scope::Profile {
++        dump_profile(cfg, prof, out, &flags, Section::Profile, prof.pid);
++    } else if scope == Scope::Rates {
++        dump_profile(cfg, prof, out, &flags, Section::RateProfile, prof.rate);
++    }
++
++    if batch_mode {
++        hash_line(out, "end the command batch");
++        print_line(out, "batch end");
+     }
+ }
+ 
+diff --git a/crates/bf-cli/tests/dump.rs b/crates/bf-cli/tests/dump.rs
+index 9843664..7684c06 100644
+--- a/crates/bf-cli/tests/dump.rs
++++ b/crates/bf-cli/tests/dump.rs
+@@ -5,6 +5,7 @@ use bf_cli::dump::{
+     cmd_bl, cmd_diff, cmd_dump, cmd_exit, cmd_save, cmd_version, Request, VersionInfo,
+ };
+ use bf_cli::print::Out;
++use bf_cli::sections::Board;
+ use bf_cli::value::Profiles;
+ use bf_config::gen_cli::{CliValue, Section, VarType, CLI_VALUES};
+ use bf_config::gen_pg::{ResetKind, PG_META};
+@@ -47,6 +48,15 @@ fn version_info() -> VersionInfo<'static> {
+     }
+ }
+ 
++fn board() -> Board<'static> {
++    Board {
++        name: "TESTBOARD",
++        manufacturer: "TEST",
++        signature: None,
++        uid: [0x11111111, 0x22222222, 0x33333333],
++    }
++}
++
+ fn set_lines(text: &str) -> Vec<&str> {
+     text.split("\r\n")
+         .filter(|line| line.starts_with("set "))
+@@ -106,13 +116,13 @@ fn in_dump_order(filter: impl Fn(&CliValue) -> bool) -> Vec<String> {
+ fn text_of(cfg: &Config, prof: &Profiles, args: &str, diff: bool) -> String {
+     let mut out = capture();
+     let cmd = if diff { cmd_diff } else { cmd_dump };
+-    cmd(cfg, prof, &version_info(), &mut out, args);
++    cmd(cfg, prof, &version_info(), &board(), &mut out, args);
+     as_str(&out).to_owned()
+ }
+ 
+ fn dump_set_names(cfg: &Config, args: &str) -> Vec<String> {
+     let mut out = capture();
+-    cmd_dump(cfg, &profiles(), &version_info(), &mut out, args);
++    cmd_dump(cfg, &profiles(), &version_info(), &board(), &mut out, args);
+     set_names(as_str(&out))
+         .into_iter()
+         .map(|s| s.to_string())
+@@ -121,19 +131,13 @@ fn dump_set_names(cfg: &Config, args: &str) -> Vec<String> {
+ 
+ fn diff_set_names(cfg: &Config, args: &str) -> Vec<String> {
+     let mut out = capture();
+-    cmd_diff(cfg, &profiles(), &version_info(), &mut out, args);
++    cmd_diff(cfg, &profiles(), &version_info(), &board(), &mut out, args);
+     set_names(as_str(&out))
+         .into_iter()
+         .map(|s| s.to_string())
+         .collect()
+ }
+ 
+-fn rust_port_header(text: &str) -> &str {
+-    text.split("\r\n")
+-        .find(|line| line.starts_with("# rust port:"))
+-        .unwrap_or("")
+-}
+-
+ #[test]
+ fn version_line() {
+     let mut out = capture();
+@@ -145,30 +149,82 @@ fn version_line() {
+ }
+ 
+ #[test]
+-fn dump_after_reset_all_contains_each_template_zero_parameter_once() {
++fn dump_contains_version_batch_and_board_info() {
+     let mut cfg = Config::new();
+     cfg.reset_all();
+     let mut out = capture();
+-    cmd_dump(&cfg, &profiles(), &version_info(), &mut out, "");
++    cmd_dump(&cfg, &profiles(), &version_info(), &board(), &mut out, "");
+     let text = as_str(&out);
+-    assert!(text.contains("# rust port: 49 of 98 groups available\r\n"));
++    assert!(text.contains("# version\r\n"));
+     assert!(text.contains(
+         "# Betaflight / F405 (test) 2026.12.2 2026-12-02 / 12:34:56 (abc1234) MSP API: 1.49\r\n"
+     ));
+-    // Erwartung: alle Parameter der 49 Gruppen ohne Reset-Funktion
+-    // (Template/Zero), samt Hardware, in Tabellenreihenfolge.
+-    let expected: Vec<&str> = CLI_VALUES
+-        .iter()
+-        .filter(|v| {
+-            matches!(
+-                PG_META[v.pg as usize].reset,
+-                ResetKind::Template(_) | ResetKind::Zero
+-            )
+-        })
+-        .map(|v| v.name)
+-        .collect();
+-    assert_eq!(expected.len(), 204);
+-    assert_eq!(set_names(text), expected);
++    assert!(text.contains("# start the command batch\r\nbatch start\r\n"));
++    assert!(text.contains("board_name TESTBOARD\r\n"));
++    assert!(text.contains("manufacturer_id TEST\r\n"));
++    assert!(text.contains("# end the command batch\r\nbatch end\r\n"));
++    // Die Zeile `# rust port:` entfällt.
++    assert!(!text.contains("# rust port:"));
++}
++
++#[test]
++fn dump_all_contains_mcu_id_signature_and_save() {
++    let mut cfg = Config::new();
++    cfg.reset_all();
++    let mut out = capture();
++    cmd_dump(
++        &cfg,
++        &profiles(),
++        &version_info(),
++        &board(),
++        &mut out,
++        "all",
++    );
++    let text = as_str(&out);
++    assert!(text.contains("mcu_id 111111112222222233333333\r\n"));
++    assert!(text.contains("signature \r\n"));
++    assert!(text.contains("# save configuration\r\nsave"));
++    // `save` ohne Zeilenende, danach kein `batch end`.
++    assert!(!text.contains("batch end"));
++}
++
++#[test]
++fn dump_all_bare_has_no_batch_and_no_save() {
++    let mut cfg = Config::new();
++    cfg.reset_all();
++    let mut out = capture();
++    cmd_dump(
++        &cfg,
++        &profiles(),
++        &version_info(),
++        &board(),
++        &mut out,
++        "all bare",
++    );
++    let text = as_str(&out);
++    assert!(!text.contains("batch start"));
++    assert!(!text.contains("batch end"));
++    assert!(!text.contains("save configuration"));
++    assert!(!text.contains("mcu_id"));
++    assert!(!text.contains("signature"));
++    assert!(!text.contains("restore original"));
++}
++
++#[test]
++fn diff_all_contains_defaults_nosave() {
++    let mut cfg = Config::new();
++    cfg.reset_all();
++    let mut out = capture();
++    cmd_diff(
++        &cfg,
++        &profiles(),
++        &version_info(),
++        &board(),
++        &mut out,
++        "all",
++    );
++    let text = as_str(&out);
++    assert!(text.contains("# reset configuration to default settings\r\ndefaults nosave\r\n"));
+ }
+ 
+ #[test]
+@@ -176,7 +232,14 @@ fn dump_master_only_and_profile_after_reset_all() {
+     let mut cfg = Config::new();
+     cfg.reset_all();
+     let mut out = capture();
+-    cmd_dump(&cfg, &profiles(), &version_info(), &mut out, "master");
++    cmd_dump(
++        &cfg,
++        &profiles(),
++        &version_info(),
++        &board(),
++        &mut out,
++        "master",
++    );
+     let master_names: Vec<&str> = CLI_VALUES
+         .iter()
+         .filter(|v| matches!(v.section, Section::Master | Section::Hardware))
+@@ -191,7 +254,14 @@ fn dump_master_only_and_profile_after_reset_all() {
+     assert_eq!(set_names(as_str(&out)), master_names);
+ 
+     let mut out = capture();
+-    cmd_dump(&cfg, &profiles(), &version_info(), &mut out, "profile");
++    cmd_dump(
++        &cfg,
++        &profiles(),
++        &version_info(),
++        &board(),
++        &mut out,
++        "profile",
++    );
+     // Profile-Gruppen haben Reset-Funktion und sind nach
+     // reset_all Unported: keine set-Zeilen.
+     assert!(set_lines(as_str(&out)).is_empty());
+@@ -203,7 +273,7 @@ fn diff_after_one_change_contains_only_the_change() {
+     cfg.reset_all();
+     cfg.set_u16(75, 0, 42); // dyn_notch_min_hz, Standard 100
+     let mut out = capture();
+-    cmd_diff(&cfg, &profiles(), &version_info(), &mut out, "");
++    cmd_diff(&cfg, &profiles(), &version_info(), &board(), &mut out, "");
+     assert_eq!(set_lines(as_str(&out)), vec!["set dyn_notch_min_hz = 42"]);
+ }
+ 
+@@ -222,7 +292,7 @@ fn diff_loaded_function_group_always_prints() {
+     let data = vec![1u8; meta.count as usize * meta.elem_size as usize];
+     assert!(cfg.load(v.pg as usize, &data, meta.version));
+     let mut out = capture();
+-    cmd_diff(&cfg, &profiles(), &version_info(), &mut out, "");
++    cmd_diff(&cfg, &profiles(), &version_info(), &board(), &mut out, "");
+     assert!(set_names(as_str(&out)).contains(&v.name));
+ }
+ 
+@@ -312,16 +382,14 @@ fn dump_all_has_the_structure_of_the_original() {
+     let mut cfg = Config::new();
+     load_all_groups(&mut cfg);
+     let text = text_of(&cfg, &profiles(), "all", false);
+-    let mut ours: Vec<&str> = text
++    let ours: Vec<&str> = text
+         .split("\r\n")
+         .skip_while(|l| *l != "# master")
++        .take_while(|l| *l != "# save configuration")
+         // `load_all_groups` füllt mit Einsen, das meldet manche Werte als ungültig.
+         .filter(|l| !l.starts_with("set ") && !l.starts_with("###ERROR"))
+         .collect();
+-    // Vor `# save configuration` steht im Original die Leerzeile, die bei
+-    // uns der Rest nach dem letzten Zeilenende ist.
+-    assert_eq!(ours.pop(), Some(""));
+-    assert_eq!(ours, golden[..golden.len() - 1]);
++    assert_eq!(ours, golden);
+ }
+ 
+ /// Jedes Profil erscheint mit seinen eigenen Werten.
+@@ -390,81 +458,38 @@ fn profile_out_of_range_is_skipped() {
+     }
+ }
+ 
+-/// Vollständiger Text von `diff`, auch mit Standardwerten als Kommentar.
+ #[test]
+-fn diff_text_and_defaults_option() {
++fn diff_contains_batch_start_and_end() {
+     let mut cfg = Config::new();
+-    cfg.set_u16(75, 0, 42);
+-    let head = "\r\n# version\r\n# Betaflight / F405 (test) 2026.12.2 2026-12-02 / 12:34:56 (abc1234) MSP API: 1.49\r\n# rust port: 49 of 98 groups available\r\n\r\n# master\r\n";
+-    let tail = "set dyn_notch_min_hz = 42\r\n\r\nprofile 0\r\n\r\nrateprofile 0\r\n\r\nbattery_profile 0\r\n";
+-    let expected = format!("{head}{tail}");
+-    assert_eq!(text_of(&cfg, &profiles(), "", true), expected);
+-    let expected = format!("{head}#set dyn_notch_min_hz = 100\r\n{tail}");
+-    assert_eq!(text_of(&cfg, &profiles(), "defaults", true), expected);
+-    assert_eq!(
+-        text_of(&cfg, &profiles(), "master defaults", true),
+-        expected
+-    );
+-    // `dump` zeigt den Standard ebenfalls nur bei Abweichung.
+-    let dump = text_of(&cfg, &profiles(), "defaults", false);
+-    assert_eq!(dump.matches("#set ").count(), 1);
+-    // Die Einzelauswahl eines Profils hat keine Versionszeile.
+-    for args in ["profile", "rates"] {
+-        assert!(!text_of(&cfg, &profiles(), args, false).contains("# version"));
+-    }
++    cfg.reset_all();
++    cfg.set_u16(75, 0, 42); // dyn_notch_min_hz, Standard 100
++    let text = text_of(&cfg, &profiles(), "", true);
++    assert!(text.contains("# start the command batch\r\nbatch start\r\n"));
++    assert!(text.contains("# end the command batch\r\nbatch end\r\n"));
++    assert!(text.contains("set dyn_notch_min_hz = 42\r\n"));
+ }
+ 
+ #[test]
+-fn available_count_after_loading_function_group() {
+-    // Frisch: 49 Template/Zero-Gruppen und 49 Function-Gruppen;
+-    // die Zaehlung ist hier symmetrisch. Eine geladene
+-    // Function-Gruppe muss die Zaehlung auf 50 bringen, eine
+-    // geladene Template/Zero-Gruppe nicht.
+-    let template_idx = PG_META
+-        .iter()
+-        .position(|meta| matches!(meta.reset, ResetKind::Template(_) | ResetKind::Zero))
+-        .unwrap();
+-    let function_idx = PG_META
+-        .iter()
+-        .position(|meta| matches!(meta.reset, ResetKind::Function))
+-        .unwrap();
++fn diff_defaults_option_shows_default_as_comment() {
+     let mut cfg = Config::new();
+-    let mut out = capture();
+-    cmd_dump(&cfg, &profiles(), &version_info(), &mut out, "");
+-    assert_eq!(
+-        rust_port_header(as_str(&out)),
+-        "# rust port: 49 of 98 groups available"
+-    );
+-
+-    load_group(&mut cfg, template_idx);
+-    let mut out = capture();
+-    cmd_dump(&cfg, &profiles(), &version_info(), &mut out, "");
+-    assert_eq!(
+-        rust_port_header(as_str(&out)),
+-        "# rust port: 49 of 98 groups available"
+-    );
+-
+-    load_group(&mut cfg, function_idx);
+-    let mut out = capture();
+-    cmd_dump(&cfg, &profiles(), &version_info(), &mut out, "");
+-    assert_eq!(
+-        rust_port_header(as_str(&out)),
+-        "# rust port: 50 of 98 groups available"
+-    );
++    cfg.set_u16(75, 0, 42);
++    let text = text_of(&cfg, &profiles(), "defaults", true);
++    assert!(text.contains("#set dyn_notch_min_hz = 100\r\n"));
++    assert!(text.contains("set dyn_notch_min_hz = 42\r\n"));
++    // `dump` zeigt den Standard ebenfalls nur bei Abweichung.
++    let dump = text_of(&cfg, &profiles(), "defaults", false);
++    assert_eq!(dump.matches("#set ").count(), 1);
+ }
+ 
+ #[test]
+-fn dump_after_loading_all_function_groups() {
++fn profile_selection_has_no_version_line() {
+     let mut cfg = Config::new();
+     cfg.reset_all();
+-    load_function_groups(&mut cfg);
+-    let mut out = capture();
+-    cmd_dump(&cfg, &profiles(), &version_info(), &mut out, "");
+-    assert_eq!(
+-        rust_port_header(as_str(&out)),
+-        "# rust port: 98 of 98 groups available"
+-    );
+-    assert_eq!(set_names(as_str(&out)), in_dump_order(|_| true));
++    for args in ["profile", "rates"] {
++        let text = text_of(&cfg, &profiles(), args, false);
++        assert!(!text.contains("# version"));
++        assert!(!text.contains("batch start"));
++    }
+ }
+ 
+ #[test]
+diff --git a/crates/bf-cli/tests/full_dump.rs b/crates/bf-cli/tests/full_dump.rs
+new file mode 100644
+index 0000000..e06d669
+--- /dev/null
++++ b/crates/bf-cli/tests/full_dump.rs
+@@ -0,0 +1,83 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Portiert aus Betaflight 2026.12.2, src/main/cli/cli.c
++
++use bf_cli::dump::{cmd_diff, cmd_dump, VersionInfo};
++use bf_cli::print::Out;
++use bf_cli::sections::Board;
++use bf_cli::value::Profiles;
++use bf_config::boards::jhef405pro::JHEF405PRO;
++use bf_config::gen_pg::{SystemConfig, PG_META};
++use bf_config::pg::{Config, PgState};
++use bf_oracle_fc::{flight::test_config, Fc};
++
++struct Capture {
++    bytes: Vec<u8>,
++}
++
++impl Out for Capture {
++    fn put(&mut self, b: u8) {
++        self.bytes.push(b);
++    }
++    fn flush(&mut self) {}
++}
++
++fn board() -> Board<'static> {
++    Board {
++        name: "JHEF405PRO",
++        manufacturer: "JHEF",
++        signature: None,
++        uid: [0, 1, 2],
++    }
++}
++
++fn version_info() -> VersionInfo<'static> {
++    VersionInfo {
++        target: "SITL",
++        board_id: "SITL",
++        date: "Dec 27 2026",
++        time: "16:45:00",
++        revision: "f2dcc029b",
++    }
++}
++
++fn profiles_of(cfg: &Config) -> Profiles {
++    let sys = cfg.get::<SystemConfig>();
++    Profiles {
++        pid: sys.pidProfileIndex,
++        rate: sys.activeRateProfile,
++        battery: sys.activeBatteryProfile,
++    }
++}
++
++#[test]
++fn probe() {
++    let cfg = test_config();
++    let prof = profiles_of(&cfg);
++    let unported: Vec<usize> = (0..PG_META.len())
++        .filter(|&i| cfg.state(i) == PgState::Unported)
++        .collect();
++    eprintln!("PG_META len = {}, unported = {:?}", PG_META.len(), unported);
++    eprintln!("profiles = {}/{}/{}", prof.pid, prof.rate, prof.battery);
++
++    let fc = Fc::new();
++    fc.set_defaults(&Config::with_board(&JHEF405PRO));
++    fc.boot(&cfg);
++    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/probe");
++    std::fs::create_dir_all(&dir).unwrap();
++    let c_dump = fc.cli("dump all");
++    std::fs::write(dir.join("probe-c-dump-all.txt"), &c_dump).unwrap();
++    let c_diff = fc.cli("diff all");
++    std::fs::write(dir.join("probe-c-diff-all.txt"), &c_diff).unwrap();
++    let c_dumpm = fc.cli("dump master");
++    std::fs::write(dir.join("probe-c-dump-master.txt"), &c_dumpm).unwrap();
++
++    let mut out = Capture { bytes: Vec::new() };
++    cmd_dump(&cfg, &prof, &version_info(), &board(), &mut out, "all");
++    std::fs::write(dir.join("probe-rust-dump-all.txt"), &out.bytes).unwrap();
++    let mut out = Capture { bytes: Vec::new() };
++    cmd_diff(&cfg, &prof, &version_info(), &board(), &mut out, "all");
++    std::fs::write(dir.join("probe-rust-diff-all.txt"), &out.bytes).unwrap();
++    let mut out = Capture { bytes: Vec::new() };
++    cmd_dump(&cfg, &prof, &version_info(), &board(), &mut out, "master");
++    std::fs::write(dir.join("probe-rust-dump-master.txt"), &out.bytes).unwrap();
++}

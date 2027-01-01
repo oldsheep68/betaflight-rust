@@ -1,0 +1,49 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "rxConfig"
+pgn = 24
+version = 4
+registry_order = 37
+c_type = "rxConfig_t"
+length = 1
+element_size = 52
+total_size = 52
+reset = "function"
+reset_fn = "pgResetFn_rxConfig"
+fields = [
+  { offset = 0, name = "rcmap", type = "u8", dim = [8] },
+  { offset = 8, name = "serialrx_provider", type = "u8" },
+  { offset = 9, name = "serialrx_inverted", type = "u8" },
+  { offset = 10, name = "halfDuplex", type = "u8" },
+  { offset = 11, name = "spektrum_bind_pin_override_ioTag", type = "u8" },
+  { offset = 12, name = "spektrum_bind_plug_ioTag", type = "u8" },
+  { offset = 13, name = "spektrum_sat_bind", type = "u8" },
+  { offset = 14, name = "spektrum_sat_bind_autoreset", type = "u8" },
+  { offset = 15, name = "rssi_channel", type = "u8" },
+  { offset = 16, name = "rssi_scale", type = "u8" },
+  { offset = 17, name = "rssi_invert", type = "u8" },
+  { offset = 18, name = "midrc", type = "u16" },
+  { offset = 20, name = "mincheck", type = "u16" },
+  { offset = 22, name = "maxcheck", type = "u16" },
+  { offset = 24, name = "fpvCamAngleDegrees", type = "u8" },
+  { offset = 25, name = "airModeActivateThreshold", type = "u8" },
+  { offset = 26, name = "rx_min_usec", type = "u16" },
+  { offset = 28, name = "rx_max_usec", type = "u16" },
+  { offset = 30, name = "max_aux_channel", type = "u8" },
+  { offset = 31, name = "rssi_src_frame_errors", type = "u8" },
+  { offset = 32, name = "rssi_offset", type = "i8" },
+  { offset = 33, name = "rc_smoothing", type = "u8" },
+  { offset = 34, name = "rc_smoothing_setpoint_cutoff", type = "u8" },
+  { offset = 35, name = "rc_smoothing_throttle_cutoff", type = "u8" },
+  { offset = 36, name = "rc_smoothing_debug_axis", type = "u8" },
+  { offset = 37, name = "rc_smoothing_auto_factor_rpy", type = "u8" },
+  { offset = 38, name = "rc_smoothing_auto_factor_throttle", type = "u8" },
+  { offset = 39, name = "rssi_src_frame_lpf_period", type = "u8" },
+  { offset = 40, name = "rssi_smoothing", type = "u8" },
+  { offset = 41, name = "srxl2_unit_id", type = "u8" },
+  { offset = 42, name = "srxl2_baud_fast", type = "u8" },
+  { offset = 43, name = "sbus_baud_fast", type = "u8" },
+  { offset = 44, name = "msp_override_channels_mask", type = "u32" },
+  { offset = 48, name = "msp_override_failsafe", type = "u8" },
+  { offset = 49, name = "crsf_use_negotiated_baud", type = "u8" },
+  { offset = 50, name = "rx_uart", type = "i8" },
+]

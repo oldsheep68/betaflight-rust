@@ -1,0 +1,17 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "dynNotchConfig"
+pgn = 554
+version = 1
+registry_order = 75
+c_type = "dynNotchConfig_t"
+length = 1
+element_size = 8
+total_size = 8
+reset = "template"
+reset_bytes = "640058022c010300"
+fields = [
+  { offset = 0, name = "dyn_notch_min_hz", type = "u16" },
+  { offset = 2, name = "dyn_notch_max_hz", type = "u16" },
+  { offset = 4, name = "dyn_notch_q", type = "u16" },
+  { offset = 6, name = "dyn_notch_count", type = "u8" },
+]

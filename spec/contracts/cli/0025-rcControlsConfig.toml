@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 25
+pg = "rcControlsConfig"
+values = [
+  { index = 247, name = "deadband", type = "u8", section = "master", mode = "direct", offset = 0, field = "deadband", min = 0, max = 32 },
+  { index = 248, name = "yaw_deadband", type = "u8", section = "master", mode = "direct", offset = 1, field = "yaw_deadband", min = 0, max = 100 },
+  { index = 249, name = "yaw_control_reversed", type = "i8", section = "master", mode = "lookup", offset = 2, field = "yaw_control_reversed", table = 0 },
+]

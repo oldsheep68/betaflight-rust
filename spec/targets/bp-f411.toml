@@ -1,0 +1,86 @@
+# Testboard: Black Pill (WeAct MiniSTM32F4x1) mit STM32F411CEU6. Kein Flugcontroller, nichts angeschlossen ausser USB.
+# Chip und Quarz (25 MHz) vom Nutzer am 2026-12-28 bestätigt, der LED-Pin in T-450.
+# Der Nutzer hat auch eine Black Pill mit F401: nicht benutzen.
+id = "bp-f411"
+kind = "eval"
+chip = "STM32F411CEU6"
+silicon_rev = "DBGMCU_IDCODE 0x10006431"
+rust_target = "thumbv7em-none-eabihf"
+hal = "stm32-metapac, Feature stm32f411ce"
+clock_hz = 96_000_000
+clock_source = "HSE 25 MHz über PLL"
+docs = ["RM0383", "Datenblatt STM32F411xC/xE", "Errata STM32F411", "ref/betaflight"]
+
+[budget]
+flash_kib = 200
+ram_kib = 64
+cpu_percent = 50
+
+[[pin]]
+pin = "PA11"
+signal = "USB_DM"
+function = "OTG_FS_DM, AF10"
+reset_state = "Eingang"
+owner = "usb"
+source = "src/platform/STM32/vcpf4/usb_bsp.c:76"
+
+[[pin]]
+pin = "PA12"
+signal = "USB_DP"
+function = "OTG_FS_DP, AF10"
+reset_state = "Eingang"
+owner = "usb"
+source = "src/platform/STM32/vcpf4/usb_bsp.c:76"
+
+[[pin]]
+pin = "PC13"
+signal = "LED"
+function = "GPIO, leuchtet vermutlich bei Low (Polarität nicht gemessen); nur mit niedriger Flankensteilheit treiben"
+reset_state = "Eingang"
+owner = "led"
+source = "übliche Belegung der Black Pill, Schaltplan nicht eingesehen; T-450: 1 Hz an PC13 mit Logic Analyzer gemessen, blaue LED blinkt"
+verified = true
+
+[[peripheral]]
+name = "OTG_FS"
+config = "Device, Full Speed, 48 MHz aus PLL Q = 8"
+owner = "usb"
+source = "src/platform/STM32/startup/system_stm32f4xx.c:444"
+
+[[peripheral]]
+name = "SysTick"
+config = "1 kHz aus SYSCLK"
+owner = "time"
+source = "src/platform/STM32/system_stm32f4xx.c, systemInit"
+
+[[peripheral]]
+name = "DWT"
+config = "CYCCNT aktiv"
+owner = "time"
+source = "src/platform/common/stm32/system.c:95"
+
+[[peripheral]]
+name = "RTC_BKP"
+config = "Backup-Register 0 bis 7, ohne RTC-Takt"
+owner = "persistent"
+source = "src/platform/STM32/persistent.c"
+
+[[peripheral]]
+name = "FLASH"
+config = "Sektor 1, 0x08004000, 16 KiB, wortweise; 3 Wartezyklen bei 96 MHz (F-013)"
+owner = "config"
+source = "src/platform/common/stm32/config_flash.c:679; stm32f4xx_flash.c, Tabelle STM32F410xx/STM32F411xE"
+
+[[irq]]
+vector = "SysTick"
+priority = 15
+max_us = 2
+owner = "time"
+source = "CMSIS SysTick_Config setzt niedrigste Priorität"
+
+[[irq]]
+vector = "OTG_FS"
+priority = 8
+max_us = 100
+owner = "usb"
+source = "src/main/drivers/nvic.h:97, NVIC_BUILD_PRIORITY(2, 0) bei 2 Bit Haupt- und 2 Bit Unterpriorität"

@@ -1,0 +1,76 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "name": "Kennung",
+   "ok": true,
+   "soll": "EF4017",
+   "ist": "EF4017"
+  },
+  {
+   "name": "Gr\u00f6sse",
+   "ok": true,
+   "soll": "8192 KiB",
+   "ist": "8192"
+  },
+  {
+   "name": "Ablauf",
+   "ok": true,
+   "soll": "DONE",
+   "ist": "DONE"
+  },
+  {
+   "name": "Seiten",
+   "ok": true,
+   "soll": "256",
+   "ist": "256"
+  },
+  {
+   "name": "Falsche Bytes",
+   "ok": true,
+   "soll": "0",
+   "ist": "0"
+  },
+  {
+   "name": "Busfehler",
+   "ok": true,
+   "soll": "0",
+   "ist": "0"
+  },
+  {
+   "name": "Schreibzeit",
+   "ok": true,
+   "soll": "1..2000 ms",
+   "ist": "177"
+  },
+  {
+   "name": "L\u00f6schzeit",
+   "ok": true,
+   "soll": "5..5000 ms",
+   "ist": "253"
+  },
+  {
+   "name": "Gyro verloren",
+   "ok": true,
+   "soll": "0",
+   "ist": "0"
+  },
+  {
+   "name": "OSD (OSDM)",
+   "ok": true,
+   "soll": "27",
+   "ist": "27"
+  }
+ ],
+ "result": {
+  "state": "DONE",
+  "jedec": 15679511,
+  "size_kib": 8192,
+  "osd": 27,
+  "pages": 256,
+  "errors": 0,
+  "bus_errors": 0,
+  "program_ms": 177,
+  "erase_ms": 253
+ }
+}

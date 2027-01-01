@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 256
+pg = "currentSensorADCConfig"
+values = [
+  { index = 159, name = "ibata_scale", type = "i16", section = "hardware", mode = "direct", offset = 0, field = "scale", min = -16000, max = 16000 },
+  { index = 160, name = "ibata_offset", type = "i16", section = "master", mode = "direct", offset = 2, field = "offset", min = -32000, max = 32000 },
+]

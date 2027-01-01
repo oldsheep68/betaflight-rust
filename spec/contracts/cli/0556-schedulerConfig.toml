@@ -1,0 +1,9 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 556
+pg = "schedulerConfig"
+values = [
+  { index = 641, name = "scheduler_relax_rx", type = "u16", section = "hardware", mode = "direct", offset = 0, field = "rxRelaxDeterminism", min = 0, max = 500 },
+  { index = 642, name = "scheduler_relax_osd", type = "u16", section = "hardware", mode = "direct", offset = 2, field = "osdRelaxDeterminism", min = 0, max = 500 },
+  { index = 643, name = "scheduler_debug_task", type = "u16", section = "hardware", mode = "direct", offset = 6, field = "debugTask", min = 0, max = 38 },
+  { index = 644, name = "cpu_late_limit_permille", type = "u8", section = "master", mode = "direct", offset = 4, field = "cpuLatePercentageLimit", min = 0, max = 100 },
+]

@@ -1,0 +1,75 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "modeActivationConditions"
+pgn = 41
+version = 5
+registry_order = 22
+c_type = "modeActivationCondition_t"
+length = 20
+element_size = 6
+total_size = 120
+reset = "zero"
+fields = [
+  { offset = 0, name = "modeId", type = "u8", enum = "boxId_e" },
+  { offset = 1, name = "auxChannelIndex", type = "u8" },
+  { offset = 2, name = "range.startStep", type = "u8" },
+  { offset = 3, name = "range.endStep", type = "u8" },
+  { offset = 4, name = "modeLogic", type = "u8", enum = "modeLogic_e" },
+  { offset = 5, name = "linkedTo", type = "u8", enum = "boxId_e" },
+]
+[enums.boxId_e]
+BOXARM = 0
+BOXANGLE = 1
+BOXHORIZON = 2
+BOXMAG = 3
+BOXALTHOLD = 4
+BOXHEADFREE = 5
+BOXCHIRP = 6
+BOXPASSTHRU = 7
+BOXFAILSAFE = 8
+BOXPOSHOLD = 9
+BOXGPSRESCUE = 10
+BOXAUTOPILOT = 11
+BOXID_FLIGHTMODE_LAST = 11
+BOXANTIGRAVITY = 12
+BOXHEADADJ = 13
+BOXCAMSTAB = 14
+BOXBEEPERON = 15
+BOXLEDLOW = 16
+BOXCALIB = 17
+BOXOSD = 18
+BOXTELEMETRY = 19
+BOXSERVO1 = 20
+BOXSERVO2 = 21
+BOXSERVO3 = 22
+BOXBLACKBOX = 23
+BOXAIRMODE = 24
+BOX3D = 25
+BOXFPVANGLEMIX = 26
+BOXBLACKBOXERASE = 27
+BOXCAMERA1 = 28
+BOXCAMERA2 = 29
+BOXCAMERA3 = 30
+BOXCRASHFLIP = 31
+BOXPREARM = 32
+BOXBEEPGPSCOUNT = 33
+BOXVTXPITMODE = 34
+BOXPARALYZE = 35
+BOXUSER1 = 36
+BOXUSER2 = 37
+BOXUSER3 = 38
+BOXUSER4 = 39
+BOXPIDAUDIO = 40
+BOXACROTRAINER = 41
+BOXVTXCONTROLDISABLE = 42
+BOXLAUNCHCONTROL = 43
+BOXMSPOVERRIDE = 44
+BOXSTICKCOMMANDDISABLE = 45
+BOXBEEPERMUTE = 46
+BOXREADY = 47
+BOXLAPTIMERRESET = 48
+BOXWPCAPTURE = 49
+BOXLAUNCH = 50
+CHECKBOX_ITEM_COUNT = 51
+[enums.modeLogic_e]
+MODELOGIC_OR = 0
+MODELOGIC_AND = 1

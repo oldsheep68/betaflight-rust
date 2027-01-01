@@ -1,0 +1,22 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "sdcardConfig"
+pgn = 511
+version = 2
+registry_order = 50
+c_type = "sdcardConfig_t"
+length = 1
+element_size = 5
+total_size = 5
+reset = "function"
+reset_fn = "pgResetFn_sdcardConfig"
+fields = [
+  { offset = 0, name = "device", type = "i8" },
+  { offset = 1, name = "cardDetectTag", type = "u8" },
+  { offset = 2, name = "chipSelectTag", type = "u8" },
+  { offset = 3, name = "cardDetectInverted", type = "u8" },
+  { offset = 4, name = "mode", type = "u8", enum = "sdcardMode_e" },
+]
+[enums.sdcardMode_e]
+SDCARD_MODE_NONE = 0
+SDCARD_MODE_SPI = 1
+SDCARD_MODE_SDIO = 2

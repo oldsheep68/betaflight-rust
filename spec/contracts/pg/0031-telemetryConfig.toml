@@ -1,0 +1,43 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "telemetryConfig"
+pgn = 31
+version = 7
+registry_order = 15
+c_type = "telemetryConfig_t"
+length = 1
+element_size = 56
+total_size = 56
+reset = "function"
+reset_fn = "pgResetFn_telemetryConfig"
+fields = [
+  { offset = 0, name = "gpsNoFixLatitude", type = "i16" },
+  { offset = 2, name = "gpsNoFixLongitude", type = "i16" },
+  { offset = 4, name = "telemetry_inverted", type = "u8" },
+  { offset = 5, name = "halfDuplex", type = "u8" },
+  { offset = 6, name = "frsky_coordinate_format", type = "u8" },
+  { offset = 7, name = "frsky_unit", type = "u8" },
+  { offset = 8, name = "frsky_vfas_precision", type = "u8" },
+  { offset = 9, name = "hottAlarmSoundInterval", type = "u8" },
+  { offset = 10, name = "pidValuesAsTelemetry", type = "u8" },
+  { offset = 11, name = "report_cell_voltage", type = "u8" },
+  { offset = 12, name = "flysky_sensors", type = "u8", dim = [15] },
+  { offset = 28, name = "mavlink_mah_as_heading_divisor", type = "u16" },
+  { offset = 32, name = "disabledSensors", type = "u32" },
+  { offset = 36, name = "mavlink_min_txbuff", type = "u8" },
+  { offset = 37, name = "mavlink_extended_status_rate", type = "u8" },
+  { offset = 38, name = "mavlink_rc_channels_rate", type = "u8" },
+  { offset = 39, name = "mavlink_position_rate", type = "u8" },
+  { offset = 40, name = "mavlink_extra1_rate", type = "u8" },
+  { offset = 41, name = "mavlink_extra2_rate", type = "u8" },
+  { offset = 42, name = "mavlink_extra3_rate", type = "u8" },
+  { offset = 43, name = "crsf_tlm_accgyro", type = "u8" },
+  { offset = 44, name = "providers[0].protocol", type = "u8" },
+  { offset = 45, name = "providers[0].uart", type = "i8" },
+  { offset = 46, name = "providers[0].baud", type = "u8" },
+  { offset = 47, name = "providers[1].protocol", type = "u8" },
+  { offset = 48, name = "providers[1].uart", type = "i8" },
+  { offset = 49, name = "providers[1].baud", type = "u8" },
+  { offset = 50, name = "providers[2].protocol", type = "u8" },
+  { offset = 51, name = "providers[2].uart", type = "i8" },
+  { offset = 52, name = "providers[2].baud", type = "u8" },
+]

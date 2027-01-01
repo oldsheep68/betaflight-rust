@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "timeConfig"
+pgn = 526
+version = 0
+registry_order = 57
+c_type = "timeConfig_t"
+length = 1
+element_size = 2
+total_size = 2
+reset = "template"
+reset_bytes = "0000"
+fields = [
+  { offset = 0, name = "tz_offsetMinutes", type = "i16" },
+]

@@ -1,0 +1,15 @@
+#
+
+# set failsafe_delay = 25
+failsafe_delay set to 25
+# get failsafe_delay
+failsafe_delay = 25
+Allowed range: 1 - 200
+Default value: 15
+
+# save
+
+# saving
+
+# 
+Rebooting

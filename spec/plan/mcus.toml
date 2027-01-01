@@ -1,0 +1,562 @@
+# Automatisch erzeugt von tools/gen_mcus.py aus den Makefiles und Linkerskripten des Originals.
+# regions: Speicherbereiche wörtlich aus dem Linkerskript. Diese Aufteilung ist einzuhalten.
+
+[[mcu]]
+id = "APM32F405"
+family = "APM32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "APM32F405xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/APM32/link/apm32_flash_f405.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 992K", "SYSTEM_MEMORY (rx): ORIGIN = 0x1FFF0000, LENGTH = 29K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "CCM (rwx) : ORIGIN = 0x10000000, LENGTH = 64K", "BACKUP_SRAM (rwx) : ORIGIN = 0x40024000, LENGTH = 4K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "APM32F407"
+family = "APM32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "APM32F407xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/APM32/link/apm32_flash_f407.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 992K", "SYSTEM_MEMORY (rx): ORIGIN = 0x1FFF0000, LENGTH = 29K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "CCM (rwx) : ORIGIN = 0x10000000, LENGTH = 64K", "BACKUP_SRAM (rwx) : ORIGIN = 0x40024000, LENGTH = 4K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "APM32F425"
+family = "APM32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "APM32F425xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/APM32/link/apm32_flash_f425.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 992K", "SYSTEM_MEMORY (rx): ORIGIN = 0x1FFF0000, LENGTH = 29K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "CCM (rwx) : ORIGIN = 0x10000000, LENGTH = 64K", "BACKUP_SRAM (rwx) : ORIGIN = 0x40024000, LENGTH = 4K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "APM32F427"
+family = "APM32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "APM32F427xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/APM32/link/apm32_flash_f427.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 992K", "SYSTEM_MEMORY (rx): ORIGIN = 0x1FFF0000, LENGTH = 29K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 384K", "CCM (rwx) : ORIGIN = 0x10000000, LENGTH = 64K", "BACKUP_SRAM (rwx) : ORIGIN = 0x40024000, LENGTH = 4K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "AT32F435G"
+family = "AT32"
+milestone = "M5"
+sdk = "rust"
+released = true
+boards = 25
+target_mcu = "AT32F435"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/AT32/link/at32_flash_f43xg.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 992K", "SYSTEM_MEMORY (rx) : ORIGIN = 0x1FFF0000, LENGTH = 16K", "RAM (xrw) : ORIGIN = 0x20000000, LENGTH = _SRAM_SIZE * 1024", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "AT32F435M"
+family = "AT32"
+milestone = "M5"
+sdk = "rust"
+released = true
+boards = 12
+target_mcu = "AT32F435"
+flash_kib = "4096"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/AT32/link/at32_flash_f43xm.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 4000K", "SYSTEM_MEMORY (rx) : ORIGIN = 0x1FFF0000, LENGTH = 16K", "RAM (xrw) : ORIGIN = 0x20000000, LENGTH = _SRAM_SIZE * 1024", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "CH32H415"
+family = "CH32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "CH32H415"
+flash_kib = "960"
+rust_target = "riscv32imafc-unknown-none-elf"
+output = "hex"
+linker_script = "src/platform/CH32/link/ch32h41x_v5f.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08016000, LENGTH = 8K", "FLASH_CONFIG (r) : ORIGIN = 0x08018000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x0801C000, LENGTH = 848K", "SYSTEM_MEMORY (rx) : ORIGIN = 0x1FFF0000, LENGTH = 56K", "SRAM (xrw) : ORIGIN = 0x20126000, LENGTH = 359K", "DTCM (xrw) : ORIGIN = (0x200E0000+512), LENGTH = (128K-512)", "ITCM (xrw) : ORIGIN = 0x200A0000, LENGTH = 256K"]
+
+[[mcu]]
+id = "ESP32C5"
+family = "ESP32"
+milestone = "M7"
+sdk = "ffi"
+released = false
+boards = 0
+target_mcu = "ESP32C5"
+flash_kib = "4096"
+rust_target = "riscv32imac-unknown-none-elf"
+output = "bin"
+linker_script = "src/platform/ESP32/link/esp32c5.ld"
+regions = []
+
+[[mcu]]
+id = "ESP32P4"
+family = "ESP32"
+milestone = "M7"
+sdk = "ffi"
+released = false
+boards = 0
+target_mcu = "ESP32P4"
+flash_kib = "16384"
+rust_target = "riscv32imafc-unknown-none-elf"
+output = "bin"
+linker_script = "src/platform/ESP32/link/esp32p4.ld"
+regions = []
+
+[[mcu]]
+id = "ESP32S3"
+family = "ESP32"
+milestone = "M7"
+sdk = "ffi"
+released = false
+boards = 0
+target_mcu = "ESP32S3"
+flash_kib = "8192"
+rust_target = "xtensa-esp32s3-none-elf"
+output = "bin"
+linker_script = "src/platform/ESP32/link/esp32s3.ld"
+regions = []
+
+[[mcu]]
+id = "ESP32WROOM"
+family = "ESP32"
+milestone = "M7"
+sdk = "ffi"
+released = false
+boards = 0
+target_mcu = "ESP32"
+flash_kib = "4096"
+rust_target = "xtensa-esp32-none-elf"
+output = "bin"
+linker_script = "src/platform/ESP32/link/esp32.ld"
+regions = []
+
+[[mcu]]
+id = "GD32F460RG"
+family = "GD32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "GD32F460xg"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/GD32/link/gd32f460xg_flash.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 992K", "SYSTEM_MEMORY (rx) : ORIGIN = 0x1FFF0000, LENGTH = 29K", "RAM (xrw) : ORIGIN = 0x20000000, LENGTH = 448K", "TCMRAM (rw) : ORIGIN = 0x10000000, LENGTH = 64K", "BACKUP_SRAM (rwx) : ORIGIN = 0x40024000, LENGTH = 4K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "GD32H757VI"
+family = "GD32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "GD32H757VI"
+flash_kib = "2048"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/GD32/link/gd32_h757xi_lrun.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 1792K", "SYSTEM_MEMORY (rx) : ORIGIN = 0x1FF00000, LENGTH = 64K", "ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 832K", "BACKUP_SRAM (rwx) : ORIGIN = 0x38800000, LENGTH = 4K", "SRAM0_1 (rwx) : ORIGIN = 0x30000000, LENGTH = 32K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "RP2350A"
+family = "PICO"
+milestone = "M5"
+sdk = "rust"
+released = true
+boards = 1
+target_mcu = "RP2350A"
+flash_kib = "8192"
+rust_target = "thumbv8m.main-none-eabihf"
+output = "uf2"
+linker_script = "src/platform/PICO/link/pico_flash_mem_defaults.ld"
+regions = []
+
+[[mcu]]
+id = "RP2350B"
+family = "PICO"
+milestone = "M5"
+sdk = "rust"
+released = true
+boards = 4
+target_mcu = "RP2350B"
+flash_kib = "8192"
+rust_target = "thumbv8m.main-none-eabihf"
+output = "uf2"
+linker_script = "src/platform/PICO/link/pico_flash_mem_defaults.ld"
+regions = []
+
+[[mcu]]
+id = "STM32C562"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 2
+target_mcu = "STM32C562xx"
+flash_kib = "512"
+rust_target = "thumbv8m.main-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_c562_512k.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 480K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32C591"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = false
+boards = 1
+target_mcu = "STM32C591xx"
+flash_kib = "1024"
+rust_target = "thumbv8m.main-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_c5xx_1m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 1008K", "FLASH_CONFIG (r) : ORIGIN = 0x080FC000, LENGTH = 16K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 256K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32C5A3"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 0
+target_mcu = "STM32C5A3xx"
+flash_kib = "1024"
+rust_target = "thumbv8m.main-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_c5xx_1m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 1008K", "FLASH_CONFIG (r) : ORIGIN = 0x080FC000, LENGTH = 16K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 256K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32F405"
+family = "STM32"
+milestone = "M1"
+sdk = "rust"
+released = true
+boards = 180
+target_mcu = "STM32F405xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_f405.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 992K", "SYSTEM_MEMORY (rx): ORIGIN = 0x1FFF0000, LENGTH = 29K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "CCM (rwx) : ORIGIN = 0x10000000, LENGTH = 64K", "BACKUP_SRAM (rwx) : ORIGIN = 0x40024000, LENGTH = 4K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32F411"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 77
+target_mcu = "STM32F411xE"
+flash_kib = "512"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_f411.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 480K", "SYSTEM_MEMORY (rx): ORIGIN = 0x1FFF0000, LENGTH = 29K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32F446"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 1
+target_mcu = "STM32F446xx"
+flash_kib = "512"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_f446.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 480K", "SYSTEM_MEMORY (rx): ORIGIN = 0x1FFF0000, LENGTH = 29K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32F722"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 183
+target_mcu = "STM32F722xx"
+flash_kib = "512"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_f722.ld"
+regions = ["ITCM_RAM (rx) : ORIGIN = 0x00000000, LENGTH = 16K", "ITCM_FLASH (rx) : ORIGIN = 0x00200000, LENGTH = 16K", "ITCM_FLASH_CONFIG (r) : ORIGIN = 0x00204000, LENGTH = 16K", "ITCM_FLASH1 (rx) : ORIGIN = 0x00208000, LENGTH = 480K", "AXIM_FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 16K", "AXIM_FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 16K", "AXIM_FLASH1 (rx) : ORIGIN = 0x08008000, LENGTH = 480K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 64K", "SRAM1 (rwx) : ORIGIN = 0x20010000, LENGTH = 176K", "SRAM2 (rwx) : ORIGIN = 0x2003C000, LENGTH = 16K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32F745"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 33
+target_mcu = "STM32F745xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_f74x.ld"
+regions = ["ITCM_RAM (rx) : ORIGIN = 0x00000000, LENGTH = 16K", "ITCM_FLASH (rx) : ORIGIN = 0x00200000, LENGTH = 32K", "ITCM_FLASH_CONFIG (r) : ORIGIN = 0x00208000, LENGTH = 32K", "ITCM_FLASH1 (rx) : ORIGIN = 0x00210000, LENGTH = 960K", "AXIM_FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 32K", "AXIM_FLASH_CONFIG (r) : ORIGIN = 0x08008000, LENGTH = 32K", "AXIM_FLASH1 (rx) : ORIGIN = 0x08010000, LENGTH = 960K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 64K", "SRAM1 (rwx) : ORIGIN = 0x20010000, LENGTH = 240K", "SRAM2 (rwx) : ORIGIN = 0x2004C000, LENGTH = 16K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32F765"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 0
+target_mcu = "STM32F765xx"
+flash_kib = "2048"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_f765.ld"
+regions = ["ITCM_RAM (rx) : ORIGIN = 0x00000000, LENGTH = 16K", "ITCM_FLASH (rx) : ORIGIN = 0x00200000, LENGTH = 32K", "ITCM_FLASH_CONFIG (r) : ORIGIN = 0x00208000, LENGTH = 32K", "ITCM_FLASH1 (rx) : ORIGIN = 0x00210000, LENGTH = 1984K", "AXIM_FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 32K", "AXIM_FLASH_CONFIG (r) : ORIGIN = 0x08008000, LENGTH = 32K", "AXIM_FLASH1 (rx) : ORIGIN = 0x08010000, LENGTH = 1984K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "SRAM1 (rwx) : ORIGIN = 0x20020000, LENGTH = 368K", "SRAM2 (rwx) : ORIGIN = 0x2007C000, LENGTH = 16K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32G474"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 22
+target_mcu = "STM32G474xx"
+flash_kib = "512"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_g474.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 10K", "FLASH_CONFIG (r) : ORIGIN = 0x08004000, LENGTH = 8K", "FLASH1 (rx) : ORIGIN = 0x08006000, LENGTH = 496K", "SYSTEM_MEMORY (r) : ORIGIN = 0x1FFF0000, LENGTH = 64K", "RAM (xrw) : ORIGIN = 0x20000000, LENGTH = 124K", "CCM (xrw) : ORIGIN = 0x2001F000, LENGTH = 4K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H562"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 1
+target_mcu = "STM32H562xx"
+flash_kib = "2048"
+rust_target = "thumbv8m.main-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h5xx_2m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 1792K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 640K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H563"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 2
+target_mcu = "STM32H563xx"
+flash_kib = "2048"
+rust_target = "thumbv8m.main-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h5xx_2m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 1792K", "RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 640K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H723"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 0
+target_mcu = "STM32H723xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h723_1m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 768K", "ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 320K", "D2_RAM (rwx) : ORIGIN = 0x30000000, LENGTH = 32K", "D3_RAM (rwx) : ORIGIN = 0x38000000, LENGTH = 16K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H725"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 1
+target_mcu = "STM32H725xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h723_1m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 768K", "ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 320K", "D2_RAM (rwx) : ORIGIN = 0x30000000, LENGTH = 32K", "D3_RAM (rwx) : ORIGIN = 0x38000000, LENGTH = 16K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H730"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 3
+target_mcu = "STM32H730xx"
+flash_kib = "FIRMWARE_SIZE"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_ram_h730_exst.ld"
+regions = ["ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 128K + 192K", "D2_RAM (rwx) : ORIGIN = 0x30000000, LENGTH = 32K", "D3_RAM (rwx) : ORIGIN = 0x38000000, LENGTH = 16K", "BACKUP_SRAM (rwx) : ORIGIN = 0x38800000, LENGTH = 4K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K", "OCTOSPI2 (rx) : ORIGIN = 0x70000000, LENGTH = 256M", "OCTOSPI1 (rx) : ORIGIN = 0x90000000, LENGTH = 256M", "OCTOSPI1_CODE (rx): ORIGIN = ORIGIN(OCTOSPI1) + 1M, LENGTH = 1M - _exst_hash_size", "EXST_HASH (rx) : ORIGIN = ORIGIN(OCTOSPI1_CODE) + LENGTH(OCTOSPI1_CODE), LENGTH = _exst_hash_size"]
+
+[[mcu]]
+id = "STM32H735"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 1
+target_mcu = "STM32H735xx"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h735_1m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 768K", "ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 320K", "D2_RAM (rwx) : ORIGIN = 0x30000000, LENGTH = 32K", "D3_RAM (rwx) : ORIGIN = 0x38000000, LENGTH = 16K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H743"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 82
+target_mcu = "STM32H743xx"
+flash_kib = "2048"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h743_2m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 1792K", "ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 512K", "D2_RAM (rwx) : ORIGIN = 0x30000000, LENGTH = 256K", "D3_RAM (rwx) : ORIGIN = 0x38000000, LENGTH = 64K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H750"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 3
+target_mcu = "STM32H750xx"
+flash_kib = "128"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h750_1m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 1024K", "ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 512K", "D2_RAM (rwx) : ORIGIN = 0x30000000, LENGTH = 256K", "D3_RAM (rwx) : ORIGIN = 0x38000000, LENGTH = 64K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K", "QUADSPI (rx) : ORIGIN = 0x90000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H753"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 0
+target_mcu = "STM32H753xx"
+flash_kib = "2048"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h743_2m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 1792K", "ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 512K", "D2_RAM (rwx) : ORIGIN = 0x30000000, LENGTH = 256K", "D3_RAM (rwx) : ORIGIN = 0x38000000, LENGTH = 64K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32H757"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 0
+target_mcu = "STM32H757xx"
+flash_kib = "1536"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/stm32_flash_h757_m7.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 128K", "FLASH_CONFIG (r) : ORIGIN = 0x08020000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x08040000, LENGTH = 1280K", "ITCM_RAM (rwx) : ORIGIN = 0x00000000, LENGTH = 64K", "DTCM_RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 512K", "D2_RAM (rwx) : ORIGIN = 0x30020000, LENGTH = 160K", "D3_RAM (rwx) : ORIGIN = 0x38000000, LENGTH = 64K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "STM32N657"
+family = "STM32"
+milestone = "M4"
+sdk = "rust"
+released = true
+boards = 3
+target_mcu = "STM32N657xx"
+flash_kib = "2048"
+rust_target = "thumbv8m.main-none-eabihf"
+output = "hex"
+linker_script = "src/platform/STM32/link/STM32N657XX_LRUN.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x70100000, LENGTH = 1024K", "FLASH_CONFIG (r) : ORIGIN = 0x70200000, LENGTH = 128K", "FLASH1 (rx) : ORIGIN = 0x70220000, LENGTH = 1408K", "RAM (rwx) : ORIGIN = 0x24000000, LENGTH = 1024K", "D2_RAM (rwx) : ORIGIN = 0x24100000, LENGTH = 1024K", "AXISRAM3 (rwx) : ORIGIN = 0x24200000, LENGTH = 448K", "MEMORY_B1 (rx) : ORIGIN = 0x60000000, LENGTH = 0K"]
+
+[[mcu]]
+id = "UM3241F"
+family = "UM32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 1
+target_mcu = "UM3241F"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "um32_flash_4xf_qspi.ld (wird beim C-Build erzeugt)"
+regions = []
+
+[[mcu]]
+id = "UM3247F"
+family = "UM32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "UM3247F"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "um32_flash_4xf_qspi.ld (wird beim C-Build erzeugt)"
+regions = []
+
+[[mcu]]
+id = "UM324xF"
+family = "UM32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "UM324xF"
+flash_kib = "1024"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "um32_flash_4xf_qspi.ld (wird beim C-Build erzeugt)"
+regions = []
+
+[[mcu]]
+id = "X32M7B"
+family = "X32"
+milestone = "M6"
+sdk = "ffi"
+released = true
+boards = 0
+target_mcu = "X32M7B"
+flash_kib = "2048"
+rust_target = "thumbv7em-none-eabihf"
+output = "hex"
+linker_script = "src/platform/X32/link/x32_flash_m7b_2m.ld"
+regions = ["FLASH (rx) : ORIGIN = 0x15020000, LENGTH = 0x00190000", "FLASH_CONFIG (r) : ORIGIN = 0x151C0000, LENGTH = 0x00020000", "ITCM (xrw) : ORIGIN = 0x00000000, LENGTH = 0x000DFC00", "DTCM (xrw) : ORIGIN = 0x20000000, LENGTH = 0x00020000", "AXI_SRAM (xrw) : ORIGIN = 0x24000000, LENGTH = 0x00020000", "AHB_SRAM (xrw) : ORIGIN = 0x30000000, LENGTH = 0x00050000"]

@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "armingConfig"
+pgn = 16
+version = 2
+registry_order = 79
+c_type = "armingConfig_t"
+length = 1
+element_size = 3
+total_size = 3
+reset = "template"
+reset_bytes = "000500"
+fields = [
+  { offset = 0, name = "gyro_cal_on_first_arm", type = "u8" },
+  { offset = 1, name = "auto_disarm_delay", type = "u8" },
+  { offset = 2, name = "prearm_allow_rearm", type = "u8" },
+]

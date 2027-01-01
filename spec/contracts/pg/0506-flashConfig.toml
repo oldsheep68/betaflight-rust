@@ -1,0 +1,17 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "flashConfig"
+pgn = 506
+version = 0
+registry_order = 34
+c_type = "flashConfig_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "function"
+reset_fn = "pgResetFn_flashConfig"
+fields = [
+  { offset = 0, name = "csTag", type = "u8" },
+  { offset = 1, name = "spiDevice", type = "u8" },
+  { offset = 2, name = "quadSpiDevice", type = "u8" },
+  { offset = 3, name = "octoSpiDevice", type = "u8" },
+]

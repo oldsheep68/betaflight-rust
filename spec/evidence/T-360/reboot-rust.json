@@ -1,0 +1,10 @@
+{
+  "board": "STM32F405",
+  "command": "reboot",
+  "count": 100,
+  "date": "2026-12-29T08:26:34.311999+00:00",
+  "errors": 0,
+  "firmware": "rust",
+  "passed": true,
+  "target": "fcport.find"
+}

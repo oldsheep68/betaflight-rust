@@ -1,0 +1,38 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "batteryConfig"
+pgn = 11
+version = 4
+registry_order = 28
+c_type = "batteryConfig_t"
+length = 1
+element_size = 14
+total_size = 14
+reset = "template"
+reset_bytes = "2c016400020100011e0a00000200"
+fields = [
+  { offset = 0, name = "vbatnotpresentcellvoltage", type = "u16" },
+  { offset = 2, name = "lvcPercentage", type = "u8" },
+  { offset = 3, name = "voltageMeterSource", type = "u8", enum = "voltageMeterSource_e" },
+  { offset = 4, name = "currentMeterSource", type = "u8", enum = "currentMeterSource_e" },
+  { offset = 5, name = "useVBatAlerts", type = "bool" },
+  { offset = 6, name = "useConsumptionAlerts", type = "bool" },
+  { offset = 7, name = "vbathysteresis", type = "u8" },
+  { offset = 8, name = "vbatDisplayLpfPeriod", type = "u8" },
+  { offset = 9, name = "ibatLpfPeriod", type = "u8" },
+  { offset = 10, name = "vbatDurationForWarning", type = "u8" },
+  { offset = 11, name = "vbatDurationForCritical", type = "u8" },
+  { offset = 12, name = "vbatSagLpfPeriod", type = "u8" },
+  { offset = 13, name = "isBatteryContinueEnabled", type = "bool" },
+]
+[enums.currentMeterSource_e]
+CURRENT_METER_NONE = 0
+CURRENT_METER_ADC = 1
+CURRENT_METER_VIRTUAL = 2
+CURRENT_METER_ESC = 3
+CURRENT_METER_MSP = 4
+CURRENT_METER_COUNT = 5
+[enums.voltageMeterSource_e]
+VOLTAGE_METER_NONE = 0
+VOLTAGE_METER_ADC = 1
+VOLTAGE_METER_ESC = 2
+VOLTAGE_METER_COUNT = 3

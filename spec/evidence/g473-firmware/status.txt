@@ -1,0 +1,36 @@
+tasks
+Task list             rate/hz  max/us  avg/us maxload avgload  total/ms   late    run reqd/us
+00 - (         SYSTEM)     10       6       1    0.0%    0.0%         1      4   1776       5
+02 - (           GYRO)   8039      39       8   31.3%    7.1%     12473      0 1424341       0
+03 - (         FILTER)   8039      57      19   45.8%   15.5%     27437      0 1424341       0
+04 - (            PID)   8039      65      31   52.2%   25.0%     44651      0 1424341       0
+05 - (            ACC)    959      38       7    3.6%    0.6%      1079    396 164639      10
+06 - (       ATTITUDE)     99      40      18    0.3%    0.1%       266     87  17200      20
+07 - (             RX)     20      49      29    0.2%    0.1%       326   1703  10776      37
+08 - (         SERIAL)     98    5175      35   50.9%    0.3%      1171      0  13719      35
+10 - (BATTERY_VOLTAGE)     50       8       3    0.0%    0.0%        21      2   8771       7
+11 - (BATTERY_CURRENT)     50       7       2    0.0%    0.0%        14      1   8777       6
+12 - ( BATTERY_ALERTS)      5       8       3    0.0%    0.0%         2      1    900       7
+13 - (         BEEPER)     99      46      20    0.4%    0.2%       263    198  13611      29
+Check Functions (RX, ...)           7       2            0.0%        24
+Total                                                   48.9%
+
+# 
+status
+MCU: STM32G474 CLK=168MHz (PLLP-HSI), Vref=3.31V, Core temp=44degC
+STACK: 81148b (0x20020000)
+CONFIG: CONFIGURED (4200b / 8192b), last reset: EMPTY
+
+DEVICES DETECTED: SPI=1 (0 errors), I2C=0 (0 errors)
+GYRO: (1) ICM42688P enabled locked dma
+ACC: ICM42688P
+GPS: NOT ENABLED
+OSD: NONE 
+FLASH: JEDEC ID=0x00852018 16M
+
+System Uptime: 198 seconds
+CPU:49%, cycle time: 125, GYRO rate: 8032, RX rate: 0, System rate: 10
+Voltage: 0.00V (0S battery - NOT PRESENT)
+Arming disable flags: RXLOSS ANGLE BOOTGRACE CLI
+
+# 

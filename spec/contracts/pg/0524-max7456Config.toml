@@ -1,0 +1,17 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "max7456Config"
+pgn = 524
+version = 0
+registry_order = 36
+c_type = "max7456Config_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "function"
+reset_fn = "pgResetFn_max7456Config"
+fields = [
+  { offset = 0, name = "clockConfig", type = "u8" },
+  { offset = 1, name = "csTag", type = "u8" },
+  { offset = 2, name = "spiDevice", type = "u8" },
+  { offset = 3, name = "preInitOPU", type = "bool" },
+]

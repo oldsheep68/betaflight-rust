@@ -1,0 +1,13 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 1
+pg = "failsafeConfig"
+values = [
+  { index = 124, name = "failsafe_delay", type = "u8", section = "master", mode = "direct", offset = 4, field = "failsafe_delay", min = 1, max = 200 },
+  { index = 125, name = "failsafe_landing_time", type = "u8", section = "master", mode = "direct", offset = 5, field = "failsafe_landing_time", min = 0, max = 250 },
+  { index = 126, name = "failsafe_throttle", type = "u16", section = "master", mode = "direct", offset = 0, field = "failsafe_throttle", min = 750, max = 2250 },
+  { index = 127, name = "failsafe_switch_mode", type = "u8", section = "master", mode = "lookup", offset = 6, field = "failsafe_switch_mode", table = 30 },
+  { index = 128, name = "failsafe_throttle_low_delay", type = "u16", section = "master", mode = "direct", offset = 2, field = "failsafe_throttle_low_delay", min = 0, max = 300 },
+  { index = 129, name = "failsafe_procedure", type = "u8", section = "master", mode = "lookup", offset = 7, field = "failsafe_procedure", table = 29 },
+  { index = 130, name = "failsafe_recovery_delay", type = "u16", section = "master", mode = "direct", offset = 8, field = "failsafe_recovery_delay", min = 1, max = 200 },
+  { index = 131, name = "failsafe_stick_threshold", type = "u8", section = "master", mode = "direct", offset = 10, field = "failsafe_stick_threshold", min = 0, max = 50 },
+]

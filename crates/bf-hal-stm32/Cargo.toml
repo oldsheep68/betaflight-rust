@@ -1,0 +1,25 @@
+[package]
+name = "bf-hal-stm32"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+stm32f4 = ["dep:stm32-metapac", "stm32-metapac/pac", "stm32-metapac/rt"]
+stm32f405 = ["stm32f4", "stm32-metapac/stm32f405rg"]
+stm32f411 = ["stm32f4", "stm32-metapac/stm32f411ce"]
+
+[dependencies]
+bf-drivers.workspace = true
+bf-hal-api.workspace = true
+cortex-m.workspace = true
+libm.workspace = true
+stm32-metapac = { workspace = true, optional = true }
+synopsys-usb-otg.workspace = true
+usb-device.workspace = true
+usbd-serial.workspace = true
+
+[dev-dependencies]
+bf-oracle-hw.workspace = true
+bf-config.workspace = true

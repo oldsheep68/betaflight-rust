@@ -1,0 +1,23 @@
+[package]
+name = "bf-hal-g4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+stm32g474 = ["dep:stm32-metapac", "stm32-metapac/stm32g473ce", "stm32-metapac/pac", "stm32-metapac/rt"]
+
+[dependencies]
+bf-hal-api.workspace = true
+# Nur Teile ohne Chip-Feature: gleiche Register oder reine Logik, siehe spec/architecture.md.
+bf-drivers.workspace = true
+bf-hal-stm32.workspace = true
+cortex-m.workspace = true
+stm32-metapac = { workspace = true, optional = true }
+stm32-usbd.workspace = true
+usb-device.workspace = true
+usbd-serial.workspace = true
+
+[dev-dependencies]
+bf-config.workspace = true

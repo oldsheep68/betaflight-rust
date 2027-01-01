@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "timerIOConfig"
+pgn = 534
+version = 0
+registry_order = 5
+c_type = "timerIOConfig_t"
+length = 21
+element_size = 3
+total_size = 63
+reset = "function"
+reset_fn = "pgResetFn_timerIOConfig"
+fields = [
+  { offset = 0, name = "ioTag", type = "u8" },
+  { offset = 1, name = "index", type = "u8" },
+  { offset = 2, name = "dmaopt", type = "i8" },
+]

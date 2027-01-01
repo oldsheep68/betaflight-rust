@@ -1,0 +1,9 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 553
+pg = "modeActivationConfig"
+values = [
+  { index = 695, name = "box_user_1_name", type = "u8", section = "hardware", mode = "string", offset = 0, field = "box_user_names", min_len = 1, max_len = 16, flags = 0 },
+  { index = 696, name = "box_user_2_name", type = "u8", section = "hardware", mode = "string", offset = 16, field = "", min_len = 1, max_len = 16, flags = 0 },
+  { index = 697, name = "box_user_3_name", type = "u8", section = "hardware", mode = "string", offset = 32, field = "", min_len = 1, max_len = 16, flags = 0 },
+  { index = 698, name = "box_user_4_name", type = "u8", section = "hardware", mode = "string", offset = 48, field = "", min_len = 1, max_len = 16, flags = 0 },
+]

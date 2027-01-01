@@ -1,0 +1,23 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "vtxTableConfig"
+pgn = 546
+version = 0
+registry_order = 19
+c_type = ""
+length = 1
+element_size = 284
+total_size = 284
+reset = "function"
+reset_fn = "pgResetFn_vtxTableConfig"
+fields = [
+  { offset = 0, name = "bands", type = "u8" },
+  { offset = 1, name = "channels", type = "u8" },
+  { offset = 2, name = "frequency", type = "u16", dim = [8, 8] },
+  { offset = 130, name = "bandNames", type = "u8", dim = [8, 9] },
+  { offset = 202, name = "bandLetters", type = "u8", dim = [8] },
+  { offset = 210, name = "channelNames", type = "u8", dim = [8, 2] },
+  { offset = 226, name = "isFactoryBand", type = "bool", dim = [8] },
+  { offset = 234, name = "powerLevels", type = "u8" },
+  { offset = 236, name = "powerValues", type = "u16", dim = [8] },
+  { offset = 252, name = "powerLabels", type = "u8", dim = [8, 4] },
+]

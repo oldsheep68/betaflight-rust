@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 257
+pg = "currentSensorVirtualConfig"
+values = [
+  { index = 161, name = "ibatv_scale", type = "i16", section = "master", mode = "direct", offset = 0, field = "scale", min = -16000, max = 16000 },
+  { index = 162, name = "ibatv_offset", type = "u16", section = "master", mode = "direct", offset = 2, field = "offset", min = 0, max = 16000 },
+]

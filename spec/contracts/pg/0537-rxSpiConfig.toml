@@ -1,0 +1,22 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "rxSpiConfig"
+pgn = 537
+version = 0
+registry_order = 35
+c_type = "rxSpiConfig_t"
+length = 1
+element_size = 16
+total_size = 16
+reset = "function"
+reset_fn = "pgResetFn_rxSpiConfig"
+fields = [
+  { offset = 0, name = "rx_spi_protocol", type = "u8" },
+  { offset = 4, name = "rx_spi_id", type = "u32" },
+  { offset = 8, name = "rx_spi_rf_channel_count", type = "u8" },
+  { offset = 9, name = "csnTag", type = "u8" },
+  { offset = 10, name = "spibus", type = "u8" },
+  { offset = 11, name = "bindIoTag", type = "u8" },
+  { offset = 12, name = "ledIoTag", type = "u8" },
+  { offset = 13, name = "ledInversion", type = "u8" },
+  { offset = 14, name = "extiIoTag", type = "u8" },
+]

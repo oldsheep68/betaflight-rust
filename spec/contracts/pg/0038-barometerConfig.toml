@@ -1,0 +1,22 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "barometerConfig"
+pgn = 38
+version = 4
+registry_order = 64
+c_type = "barometerConfig_t"
+length = 1
+element_size = 10
+total_size = 10
+reset = "function"
+reset_fn = "pgResetFn_barometerConfig"
+fields = [
+  { offset = 0, name = "baro_busType", type = "u8" },
+  { offset = 1, name = "baro_spi_device", type = "u8" },
+  { offset = 2, name = "baro_spi_csn", type = "u8" },
+  { offset = 3, name = "baro_i2c_device", type = "u8" },
+  { offset = 4, name = "baro_i2c_address", type = "u8" },
+  { offset = 5, name = "baro_hardware", type = "u8" },
+  { offset = 6, name = "baro_eoc_tag", type = "u8" },
+  { offset = 7, name = "baro_xclr_tag", type = "u8" },
+  { offset = 8, name = "baroTempDriftCmPer10C", type = "i16" },
+]

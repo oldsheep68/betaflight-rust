@@ -1,0 +1,26 @@
+[package]
+name = "fw-f405"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+pilot-diag = ["bf-fw-stm32/pilot-diag"]
+# BETAFPVF405 statt JHEF405PRO
+betafpvf405 = []
+
+[dependencies]
+bf-fw-stm32 = { workspace = true, features = ["stm32f405", "osd"] }
+bf-config.workspace = true
+bf-core.workspace = true
+bf-hal-api.workspace = true
+bf-hal-stm32 = { workspace = true, features = ["stm32f405"] }
+cortex-m = { workspace = true, features = ["critical-section-single-core"] }
+cortex-m-rt = { workspace = true, features = ["set-sp", "set-vtor"] }
+stm32-metapac.workspace = true
+
+[[bin]]
+name = "fw-f405"
+test = false
+bench = false

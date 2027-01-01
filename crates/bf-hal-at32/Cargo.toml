@@ -1,0 +1,23 @@
+[package]
+name = "bf-hal-at32"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+at32f435 = ["dep:at32f4xx-pac", "at32f4xx-pac/at32f435", "at32f4xx-pac/rt"]
+
+[dependencies]
+at32f4xx-pac = { workspace = true, optional = true }
+bf-hal-api.workspace = true
+# Nur Teile ohne Chip-Feature: gleiche Register oder reine Logik, siehe spec/architecture.md.
+bf-drivers.workspace = true
+bf-hal-stm32.workspace = true
+cortex-m.workspace = true
+synopsys-usb-otg.workspace = true
+usb-device.workspace = true
+usbd-serial.workspace = true
+
+[dev-dependencies]
+bf-config.workspace = true

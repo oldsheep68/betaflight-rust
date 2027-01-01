@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "beeperConfig"
+pgn = 502
+version = 3
+registry_order = 52
+c_type = "beeperConfig_t"
+length = 1
+element_size = 12
+total_size = 12
+reset = "template"
+reset_bytes = "000000000100000002020000"
+fields = [
+  { offset = 0, name = "beeper_off_flags", type = "u32" },
+  { offset = 4, name = "dshotBeaconTone", type = "u8" },
+  { offset = 8, name = "dshotBeaconOffFlags", type = "u32" },
+]

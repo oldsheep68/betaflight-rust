@@ -1,0 +1,22 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "transponderConfig"
+pgn = 17
+version = 0
+registry_order = 40
+c_type = "transponderConfig_t"
+length = 1
+element_size = 12
+total_size = 12
+reset = "function"
+reset_fn = "pgResetFn_transponderConfig"
+fields = [
+  { offset = 0, name = "provider", type = "u8", enum = "transponderProvider_e" },
+  { offset = 1, name = "reserved", type = "u8" },
+  { offset = 2, name = "data", type = "u8", dim = [9] },
+  { offset = 11, name = "ioTag", type = "u8" },
+]
+[enums.transponderProvider_e]
+TRANSPONDER_NONE = 0
+TRANSPONDER_ILAP = 1
+TRANSPONDER_ARCITIMER = 2
+TRANSPONDER_ERLT = 3

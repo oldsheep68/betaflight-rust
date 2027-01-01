@@ -1,0 +1,14 @@
+{
+  "bytes": 1000000,
+  "date": "2026-12-30T09:26:19.166758+00:00",
+  "device": "/dev/ttyACM0",
+  "errors": 0,
+  "manufacturer": "Betaflight",
+  "pid": 22336,
+  "product": "Betaflight (DAKEFPVF435)",
+  "received": 1000000,
+  "seconds": 13.077305715996772,
+  "seed": 3,
+  "sent": 1000000,
+  "vid": 11836
+}

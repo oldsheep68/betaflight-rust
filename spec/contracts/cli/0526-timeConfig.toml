@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 526
+pg = "timeConfig"
+values = [
+  { index = 652, name = "timezone_offset_minutes", type = "i16", section = "master", mode = "direct", offset = 0, field = "tz_offsetMinutes", min = -780, max = 780 },
+]

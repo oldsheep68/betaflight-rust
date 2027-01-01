@@ -1,0 +1,33 @@
+[package]
+name = "fw-g474"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Wählt BETAFPVG473_V3 (8-MHz-Quarz, LED PC6); ohne Feature gilt
+# BETAFPVG473 (kein Quarz, LED PC15).
+v3 = []
+pilot-diag = ["bf-fw-stm32/pilot-diag"]
+
+[dependencies]
+bf-config.workspace = true
+bf-fw-stm32 = { workspace = true, features = ["stm32g474", "osd"] }
+bf-hal-api.workspace = true
+bf-hal-g4 = { workspace = true, features = ["stm32g474"] }
+# `pac` bringt `stm32_metapac::interrupt` und die Vektortabelle.
+stm32-metapac = { workspace = true, features = ["stm32g473ce", "rt", "pac"] }
+cortex-m = { workspace = true, features = ["critical-section-single-core"] }
+cortex-m-rt = { workspace = true, features = ["set-sp", "set-vtor"] }
+
+[[bin]]
+name = "fw-g474"
+test = false
+bench = false
+
+# Nur für die Testprogramme unter examples/
+[dev-dependencies]
+bf-drivers.workspace = true
+bf-sensors.workspace = true
+bf-hal-stm32.workspace = true

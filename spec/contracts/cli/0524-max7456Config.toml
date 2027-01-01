@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 524
+pg = "max7456Config"
+values = [
+  { index = 583, name = "max7456_clock", type = "u8", section = "hardware", mode = "lookup", offset = 0, field = "clockConfig", table = 33 },
+  { index = 584, name = "max7456_spi_bus", type = "u8", section = "hardware", mode = "direct", offset = 2, field = "spiDevice", min = 0, max = 3 },
+  { index = 585, name = "max7456_preinit_opu", type = "u8", section = "hardware", mode = "lookup", offset = 3, field = "preInitOPU", table = 0 },
+]

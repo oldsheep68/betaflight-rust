@@ -1,0 +1,13 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 561
+pg = "batteryProfiles"
+values = [
+  { index = 136, name = "battery_profile_name", type = "u8", section = "battery_profile", mode = "string", offset = 12, field = "profileName", min_len = 1, max_len = 8, flags = 0 },
+  { index = 137, name = "bat_capacity", type = "u16", section = "battery_profile", mode = "direct", offset = 8, field = "batteryCapacity", min = 0, max = 20000 },
+  { index = 138, name = "vbat_max_cell_voltage", type = "u16", section = "battery_profile", mode = "direct", offset = 0, field = "vbatmaxcellvoltage", min = 100, max = 500 },
+  { index = 139, name = "vbat_full_cell_voltage", type = "u16", section = "battery_profile", mode = "direct", offset = 6, field = "vbatfullcellvoltage", min = 100, max = 500 },
+  { index = 140, name = "vbat_min_cell_voltage", type = "u16", section = "battery_profile", mode = "direct", offset = 2, field = "vbatmincellvoltage", min = 100, max = 500 },
+  { index = 141, name = "vbat_warning_cell_voltage", type = "u16", section = "battery_profile", mode = "direct", offset = 4, field = "vbatwarningcellvoltage", min = 100, max = 500 },
+  { index = 142, name = "cbat_alert_percent", type = "u8", section = "battery_profile", mode = "direct", offset = 11, field = "consumptionWarningPercentage", min = 0, max = 100 },
+  { index = 143, name = "force_battery_cell_count", type = "u8", section = "battery_profile", mode = "direct", offset = 10, field = "forceBatteryCellCount", min = 0, max = 24 },
+]

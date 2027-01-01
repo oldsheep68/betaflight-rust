@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 537
+pg = "rxSpiConfig"
+values = [
+  { index = 77, name = "rx_spi_protocol", type = "u8", section = "hardware", mode = "lookup", offset = 0, field = "rx_spi_protocol", table = 19 },
+  { index = 78, name = "rx_spi_bus", type = "u8", section = "hardware", mode = "direct", offset = 10, field = "spibus", min = 0, max = 3 },
+  { index = 79, name = "rx_spi_led_inversion", type = "u8", section = "hardware", mode = "lookup", offset = 13, field = "ledInversion", table = 0 },
+]

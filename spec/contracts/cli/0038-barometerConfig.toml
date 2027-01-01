@@ -1,0 +1,11 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 38
+pg = "barometerConfig"
+values = [
+  { index = 38, name = "baro_bustype", type = "u8", section = "hardware", mode = "lookup", offset = 0, field = "baro_busType", table = 32 },
+  { index = 39, name = "baro_spi_device", type = "u8", section = "hardware", mode = "direct", offset = 1, field = "baro_spi_device", min = 0, max = 5 },
+  { index = 40, name = "baro_i2c_device", type = "u8", section = "hardware", mode = "direct", offset = 3, field = "baro_i2c_device", min = 0, max = 5 },
+  { index = 41, name = "baro_i2c_address", type = "u8", section = "hardware", mode = "direct", offset = 4, field = "baro_i2c_address", min = 0, max = 119 },
+  { index = 42, name = "baro_hardware", type = "u8", section = "master", mode = "lookup", offset = 5, field = "baro_hardware", table = 22 },
+  { index = 43, name = "baro_drift", type = "i16", section = "master", mode = "direct", offset = 8, field = "baroTempDriftCmPer10C", min = -500, max = 500 },
+]

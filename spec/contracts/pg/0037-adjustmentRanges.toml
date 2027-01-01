@@ -1,0 +1,19 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "adjustmentRanges"
+pgn = 37
+version = 2
+registry_order = 10
+c_type = "adjustmentRange_t"
+length = 30
+element_size = 10
+total_size = 300
+reset = "zero"
+fields = [
+  { offset = 0, name = "auxChannelIndex", type = "u8" },
+  { offset = 1, name = "range.startStep", type = "u8" },
+  { offset = 2, name = "range.endStep", type = "u8" },
+  { offset = 3, name = "adjustmentConfig", type = "u8" },
+  { offset = 4, name = "auxSwitchChannelIndex", type = "u8" },
+  { offset = 6, name = "adjustmentCenter", type = "u16" },
+  { offset = 8, name = "adjustmentScale", type = "u16" },
+]

@@ -1,0 +1,22 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "vtxSettingsConfig"
+pgn = 259
+version = 1
+registry_order = 42
+c_type = "vtxSettingsConfig_t"
+length = 1
+element_size = 12
+total_size = 12
+reset = "function"
+reset_fn = "pgResetFn_vtxSettingsConfig"
+fields = [
+  { offset = 0, name = "band", type = "u8" },
+  { offset = 1, name = "channel", type = "u8" },
+  { offset = 2, name = "power", type = "u8" },
+  { offset = 4, name = "freq", type = "u16" },
+  { offset = 6, name = "pitModeFreq", type = "u16" },
+  { offset = 8, name = "lowPowerDisarm", type = "u8" },
+  { offset = 9, name = "softserialAlt", type = "u8" },
+  { offset = 10, name = "vtx_type", type = "u8" },
+  { offset = 11, name = "vtx_uart", type = "i8" },
+]

@@ -1,0 +1,3415 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "name": "Baustein",
+   "ok": true,
+   "soll": "DPS310",
+   "ist": "DPS310"
+  },
+  {
+   "name": "Messwerte je s",
+   "ok": true,
+   "soll": ">= 20",
+   "ist": "20.4"
+  },
+  {
+   "name": "Busfehler",
+   "ok": true,
+   "soll": "0",
+   "ist": "0"
+  },
+  {
+   "name": "Druck",
+   "ok": true,
+   "soll": "85000..107000 Pa",
+   "ist": "95735..95738"
+  },
+  {
+   "name": "Temperatur",
+   "ok": true,
+   "soll": "5..70 \u00b0C",
+   "ist": "14.29..14.6"
+  },
+  {
+   "name": "Streuung",
+   "ok": true,
+   "soll": "> 0 und < 30 Pa",
+   "ist": "0.60 Pa"
+  },
+  {
+   "name": "Gyro verloren",
+   "ok": true,
+   "soll": "0",
+   "ist": "0"
+  }
+ ],
+ "readings": [
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1460,
+   "samples": 62,
+   "bus_errors": 0,
+   "time": 302765.084194618
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1459,
+   "samples": 65,
+   "bus_errors": 0,
+   "time": 302765.23454038
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 68,
+   "bus_errors": 0,
+   "time": 302765.38483643
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1458,
+   "samples": 71,
+   "bus_errors": 0,
+   "time": 302765.535162405
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1460,
+   "samples": 74,
+   "bus_errors": 0,
+   "time": 302765.685482629
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 77,
+   "bus_errors": 0,
+   "time": 302765.835829534
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1459,
+   "samples": 80,
+   "bus_errors": 0,
+   "time": 302765.986143356
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1459,
+   "samples": 83,
+   "bus_errors": 0,
+   "time": 302766.138006804
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 86,
+   "bus_errors": 0,
+   "time": 302766.288331457
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 89,
+   "bus_errors": 0,
+   "time": 302766.438673833
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 92,
+   "bus_errors": 0,
+   "time": 302766.588987225
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1460,
+   "samples": 96,
+   "bus_errors": 0,
+   "time": 302766.739280719
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 99,
+   "bus_errors": 0,
+   "time": 302766.889690422
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 102,
+   "bus_errors": 0,
+   "time": 302767.0408421
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1460,
+   "samples": 105,
+   "bus_errors": 0,
+   "time": 302767.191230894
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 108,
+   "bus_errors": 0,
+   "time": 302767.34156809
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1459,
+   "samples": 111,
+   "bus_errors": 0,
+   "time": 302767.491941144
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1460,
+   "samples": 114,
+   "bus_errors": 0,
+   "time": 302767.64224093
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1459,
+   "samples": 117,
+   "bus_errors": 0,
+   "time": 302767.792543752
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1458,
+   "samples": 120,
+   "bus_errors": 0,
+   "time": 302767.942861562
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1457,
+   "samples": 123,
+   "bus_errors": 0,
+   "time": 302768.093219116
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1458,
+   "samples": 126,
+   "bus_errors": 0,
+   "time": 302768.244212537
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1458,
+   "samples": 129,
+   "bus_errors": 0,
+   "time": 302768.394566736
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1457,
+   "samples": 132,
+   "bus_errors": 0,
+   "time": 302768.544940651
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1457,
+   "samples": 135,
+   "bus_errors": 0,
+   "time": 302768.695264603
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1457,
+   "samples": 138,
+   "bus_errors": 0,
+   "time": 302768.845644489
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1458,
+   "samples": 141,
+   "bus_errors": 0,
+   "time": 302768.995960846
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1457,
+   "samples": 145,
+   "bus_errors": 0,
+   "time": 302769.14630696
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1457,
+   "samples": 148,
+   "bus_errors": 0,
+   "time": 302769.296642022
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1456,
+   "samples": 151,
+   "bus_errors": 0,
+   "time": 302769.446999156
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1456,
+   "samples": 154,
+   "bus_errors": 0,
+   "time": 302769.599199738
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1456,
+   "samples": 157,
+   "bus_errors": 0,
+   "time": 302769.749528869
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1456,
+   "samples": 160,
+   "bus_errors": 0,
+   "time": 302769.899844114
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1456,
+   "samples": 163,
+   "bus_errors": 0,
+   "time": 302770.050182783
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1456,
+   "samples": 166,
+   "bus_errors": 0,
+   "time": 302770.200494141
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1456,
+   "samples": 169,
+   "bus_errors": 0,
+   "time": 302770.35080588
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1455,
+   "samples": 172,
+   "bus_errors": 0,
+   "time": 302770.501085858
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 175,
+   "bus_errors": 0,
+   "time": 302770.651407145
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 178,
+   "bus_errors": 0,
+   "time": 302770.801716919
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1455,
+   "samples": 181,
+   "bus_errors": 0,
+   "time": 302770.952062291
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1455,
+   "samples": 184,
+   "bus_errors": 0,
+   "time": 302771.102394758
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1455,
+   "samples": 187,
+   "bus_errors": 0,
+   "time": 302771.252735512
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 190,
+   "bus_errors": 0,
+   "time": 302771.403069943
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 194,
+   "bus_errors": 0,
+   "time": 302771.553393794
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 197,
+   "bus_errors": 0,
+   "time": 302771.70372531
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 200,
+   "bus_errors": 0,
+   "time": 302771.854063729
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 203,
+   "bus_errors": 0,
+   "time": 302772.004373473
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 206,
+   "bus_errors": 0,
+   "time": 302772.15468451
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1456,
+   "samples": 209,
+   "bus_errors": 0,
+   "time": 302772.304990638
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 212,
+   "bus_errors": 0,
+   "time": 302772.455722868
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 215,
+   "bus_errors": 0,
+   "time": 302772.606023585
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 218,
+   "bus_errors": 0,
+   "time": 302772.757062732
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 221,
+   "bus_errors": 0,
+   "time": 302772.907402874
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 224,
+   "bus_errors": 0,
+   "time": 302773.057823317
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 227,
+   "bus_errors": 0,
+   "time": 302773.208071426
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 230,
+   "bus_errors": 0,
+   "time": 302773.358411387
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 233,
+   "bus_errors": 0,
+   "time": 302773.508771697
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 236,
+   "bus_errors": 0,
+   "time": 302773.65908587
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 239,
+   "bus_errors": 0,
+   "time": 302773.80940343
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 243,
+   "bus_errors": 0,
+   "time": 302773.959770342
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 246,
+   "bus_errors": 0,
+   "time": 302774.111450775
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 249,
+   "bus_errors": 0,
+   "time": 302774.261753115
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 252,
+   "bus_errors": 0,
+   "time": 302774.415222514
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 255,
+   "bus_errors": 0,
+   "time": 302774.565574798
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 258,
+   "bus_errors": 0,
+   "time": 302774.715982357
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 261,
+   "bus_errors": 0,
+   "time": 302774.866270601
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 264,
+   "bus_errors": 0,
+   "time": 302775.016599783
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 267,
+   "bus_errors": 0,
+   "time": 302775.166906722
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 270,
+   "bus_errors": 0,
+   "time": 302775.317263004
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 273,
+   "bus_errors": 0,
+   "time": 302775.467614718
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 276,
+   "bus_errors": 0,
+   "time": 302775.61792851
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 279,
+   "bus_errors": 0,
+   "time": 302775.768237614
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 282,
+   "bus_errors": 0,
+   "time": 302775.918563278
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 285,
+   "bus_errors": 0,
+   "time": 302776.068881599
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 289,
+   "bus_errors": 0,
+   "time": 302776.219186094
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 292,
+   "bus_errors": 0,
+   "time": 302776.369694251
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 295,
+   "bus_errors": 0,
+   "time": 302776.520038651
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 298,
+   "bus_errors": 0,
+   "time": 302776.670381428
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 301,
+   "bus_errors": 0,
+   "time": 302776.820693137
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 304,
+   "bus_errors": 0,
+   "time": 302776.971021396
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 307,
+   "bus_errors": 0,
+   "time": 302777.121339526
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 310,
+   "bus_errors": 0,
+   "time": 302777.271642889
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 313,
+   "bus_errors": 0,
+   "time": 302777.421944068
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 316,
+   "bus_errors": 0,
+   "time": 302777.572237021
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 319,
+   "bus_errors": 0,
+   "time": 302777.722557055
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 322,
+   "bus_errors": 0,
+   "time": 302777.872897307
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 325,
+   "bus_errors": 0,
+   "time": 302778.023215828
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 328,
+   "bus_errors": 0,
+   "time": 302778.173549748
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 331,
+   "bus_errors": 0,
+   "time": 302778.323898857
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 334,
+   "bus_errors": 0,
+   "time": 302778.474204603
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 337,
+   "bus_errors": 0,
+   "time": 302778.624519298
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 341,
+   "bus_errors": 0,
+   "time": 302778.774883324
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 344,
+   "bus_errors": 0,
+   "time": 302778.925226942
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 347,
+   "bus_errors": 0,
+   "time": 302779.075545864
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95738,
+   "temp_centi": 1454,
+   "samples": 350,
+   "bus_errors": 0,
+   "time": 302779.225900033
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 353,
+   "bus_errors": 0,
+   "time": 302779.376201802
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 356,
+   "bus_errors": 0,
+   "time": 302779.526527447
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 359,
+   "bus_errors": 0,
+   "time": 302779.676830359
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 362,
+   "bus_errors": 0,
+   "time": 302779.827180178
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 365,
+   "bus_errors": 0,
+   "time": 302779.977486266
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 368,
+   "bus_errors": 0,
+   "time": 302780.127824885
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 371,
+   "bus_errors": 0,
+   "time": 302780.278154828
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1455,
+   "samples": 374,
+   "bus_errors": 0,
+   "time": 302780.428484991
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 377,
+   "bus_errors": 0,
+   "time": 302780.578820714
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 380,
+   "bus_errors": 0,
+   "time": 302780.729204508
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 383,
+   "bus_errors": 0,
+   "time": 302780.879544079
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 386,
+   "bus_errors": 0,
+   "time": 302781.029861608
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 390,
+   "bus_errors": 0,
+   "time": 302781.180192252
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 393,
+   "bus_errors": 0,
+   "time": 302781.330565325
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 396,
+   "bus_errors": 0,
+   "time": 302781.480879288
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 399,
+   "bus_errors": 0,
+   "time": 302781.63142134
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 402,
+   "bus_errors": 0,
+   "time": 302781.781727047
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 405,
+   "bus_errors": 0,
+   "time": 302781.932050687
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 408,
+   "bus_errors": 0,
+   "time": 302782.082388996
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 411,
+   "bus_errors": 0,
+   "time": 302782.232725841
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 414,
+   "bus_errors": 0,
+   "time": 302782.383028913
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1454,
+   "samples": 417,
+   "bus_errors": 0,
+   "time": 302782.533353916
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 420,
+   "bus_errors": 0,
+   "time": 302782.683695851
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 423,
+   "bus_errors": 0,
+   "time": 302782.834037276
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1453,
+   "samples": 426,
+   "bus_errors": 0,
+   "time": 302782.984368009
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1452,
+   "samples": 429,
+   "bus_errors": 0,
+   "time": 302783.13469675
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 432,
+   "bus_errors": 0,
+   "time": 302783.285050517
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 435,
+   "bus_errors": 0,
+   "time": 302783.435360883
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1451,
+   "samples": 438,
+   "bus_errors": 0,
+   "time": 302783.585679424
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 442,
+   "bus_errors": 0,
+   "time": 302783.73597949
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 445,
+   "bus_errors": 0,
+   "time": 302783.886263506
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 448,
+   "bus_errors": 0,
+   "time": 302784.036579102
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 451,
+   "bus_errors": 0,
+   "time": 302784.18688
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 454,
+   "bus_errors": 0,
+   "time": 302784.33719788
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 457,
+   "bus_errors": 0,
+   "time": 302784.48758543
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 460,
+   "bus_errors": 0,
+   "time": 302784.637916135
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 463,
+   "bus_errors": 0,
+   "time": 302784.788243041
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 466,
+   "bus_errors": 0,
+   "time": 302784.938584856
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 469,
+   "bus_errors": 0,
+   "time": 302785.088933684
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 472,
+   "bus_errors": 0,
+   "time": 302785.239267945
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 475,
+   "bus_errors": 0,
+   "time": 302785.38957288
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 478,
+   "bus_errors": 0,
+   "time": 302785.539908734
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 481,
+   "bus_errors": 0,
+   "time": 302785.690270166
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 484,
+   "bus_errors": 0,
+   "time": 302785.84061689
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1446,
+   "samples": 487,
+   "bus_errors": 0,
+   "time": 302785.990927225
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 491,
+   "bus_errors": 0,
+   "time": 302786.14132749
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1446,
+   "samples": 494,
+   "bus_errors": 0,
+   "time": 302786.291671569
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1446,
+   "samples": 497,
+   "bus_errors": 0,
+   "time": 302786.441993246
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1446,
+   "samples": 500,
+   "bus_errors": 0,
+   "time": 302786.592311927
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 503,
+   "bus_errors": 0,
+   "time": 302786.742973213
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1446,
+   "samples": 506,
+   "bus_errors": 0,
+   "time": 302786.893286094
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1446,
+   "samples": 509,
+   "bus_errors": 0,
+   "time": 302787.043669166
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 512,
+   "bus_errors": 0,
+   "time": 302787.193984962
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 515,
+   "bus_errors": 0,
+   "time": 302787.344340603
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 518,
+   "bus_errors": 0,
+   "time": 302787.495242682
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 521,
+   "bus_errors": 0,
+   "time": 302787.645567073
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 524,
+   "bus_errors": 0,
+   "time": 302787.795908828
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 527,
+   "bus_errors": 0,
+   "time": 302787.946219434
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 530,
+   "bus_errors": 0,
+   "time": 302788.096589432
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1447,
+   "samples": 533,
+   "bus_errors": 0,
+   "time": 302788.24695924
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 536,
+   "bus_errors": 0,
+   "time": 302788.397265487
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 540,
+   "bus_errors": 0,
+   "time": 302788.547573068
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 543,
+   "bus_errors": 0,
+   "time": 302788.69791362
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1449,
+   "samples": 546,
+   "bus_errors": 0,
+   "time": 302788.848231169
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 549,
+   "bus_errors": 0,
+   "time": 302788.998552926
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 552,
+   "bus_errors": 0,
+   "time": 302789.148895843
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 555,
+   "bus_errors": 0,
+   "time": 302789.299250642
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1449,
+   "samples": 558,
+   "bus_errors": 0,
+   "time": 302789.449569223
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 561,
+   "bus_errors": 0,
+   "time": 302789.599880892
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 564,
+   "bus_errors": 0,
+   "time": 302789.750195505
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 567,
+   "bus_errors": 0,
+   "time": 302789.900502134
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 570,
+   "bus_errors": 0,
+   "time": 302790.051033555
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 573,
+   "bus_errors": 0,
+   "time": 302790.201335755
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 576,
+   "bus_errors": 0,
+   "time": 302790.351646812
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 579,
+   "bus_errors": 0,
+   "time": 302790.501950525
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 582,
+   "bus_errors": 0,
+   "time": 302790.652304122
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1450,
+   "samples": 585,
+   "bus_errors": 0,
+   "time": 302790.802646939
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 588,
+   "bus_errors": 0,
+   "time": 302790.952980839
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1449,
+   "samples": 592,
+   "bus_errors": 0,
+   "time": 302791.103286505
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1448,
+   "samples": 595,
+   "bus_errors": 0,
+   "time": 302791.254269827
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 598,
+   "bus_errors": 0,
+   "time": 302791.404628604
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 601,
+   "bus_errors": 0,
+   "time": 302791.555242881
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1447,
+   "samples": 604,
+   "bus_errors": 0,
+   "time": 302791.705567694
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1448,
+   "samples": 607,
+   "bus_errors": 0,
+   "time": 302791.855876236
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1447,
+   "samples": 610,
+   "bus_errors": 0,
+   "time": 302792.00818497
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1445,
+   "samples": 613,
+   "bus_errors": 0,
+   "time": 302792.158491709
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1445,
+   "samples": 616,
+   "bus_errors": 0,
+   "time": 302792.308797627
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 619,
+   "bus_errors": 0,
+   "time": 302792.459130254
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1445,
+   "samples": 622,
+   "bus_errors": 0,
+   "time": 302792.609468412
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 625,
+   "bus_errors": 0,
+   "time": 302792.759816188
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 628,
+   "bus_errors": 0,
+   "time": 302792.910200372
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 631,
+   "bus_errors": 0,
+   "time": 302793.060551013
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 634,
+   "bus_errors": 0,
+   "time": 302793.210878501
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1444,
+   "samples": 638,
+   "bus_errors": 0,
+   "time": 302793.361226187
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 641,
+   "bus_errors": 0,
+   "time": 302793.511525532
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1445,
+   "samples": 644,
+   "bus_errors": 0,
+   "time": 302793.662078955
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1444,
+   "samples": 647,
+   "bus_errors": 0,
+   "time": 302793.812429355
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 650,
+   "bus_errors": 0,
+   "time": 302793.962739771
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 653,
+   "bus_errors": 0,
+   "time": 302794.113072108
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1445,
+   "samples": 656,
+   "bus_errors": 0,
+   "time": 302794.263492921
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 659,
+   "bus_errors": 0,
+   "time": 302794.41393235
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 662,
+   "bus_errors": 0,
+   "time": 302794.566307339
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 665,
+   "bus_errors": 0,
+   "time": 302794.717080194
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 668,
+   "bus_errors": 0,
+   "time": 302794.870191128
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 671,
+   "bus_errors": 0,
+   "time": 302795.021134023
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 674,
+   "bus_errors": 0,
+   "time": 302795.171691133
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 677,
+   "bus_errors": 0,
+   "time": 302795.325552809
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 681,
+   "bus_errors": 0,
+   "time": 302795.476330143
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 684,
+   "bus_errors": 0,
+   "time": 302795.627166107
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 687,
+   "bus_errors": 0,
+   "time": 302795.778436037
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 690,
+   "bus_errors": 0,
+   "time": 302795.929098505
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 693,
+   "bus_errors": 0,
+   "time": 302796.080434099
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 696,
+   "bus_errors": 0,
+   "time": 302796.231080026
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 699,
+   "bus_errors": 0,
+   "time": 302796.382341341
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 702,
+   "bus_errors": 0,
+   "time": 302796.533319282
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 705,
+   "bus_errors": 0,
+   "time": 302796.684394937
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 708,
+   "bus_errors": 0,
+   "time": 302796.835269734
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 711,
+   "bus_errors": 0,
+   "time": 302796.985765508
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 714,
+   "bus_errors": 0,
+   "time": 302797.136395375
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 717,
+   "bus_errors": 0,
+   "time": 302797.28718934
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 720,
+   "bus_errors": 0,
+   "time": 302797.438311502
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 724,
+   "bus_errors": 0,
+   "time": 302797.588920981
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 727,
+   "bus_errors": 0,
+   "time": 302797.740346925
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 730,
+   "bus_errors": 0,
+   "time": 302797.892165106
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 733,
+   "bus_errors": 0,
+   "time": 302798.04266061
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 736,
+   "bus_errors": 0,
+   "time": 302798.193250321
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 739,
+   "bus_errors": 0,
+   "time": 302798.344594421
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 742,
+   "bus_errors": 0,
+   "time": 302798.497868712
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 745,
+   "bus_errors": 0,
+   "time": 302798.64842471
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 748,
+   "bus_errors": 0,
+   "time": 302798.799258229
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 751,
+   "bus_errors": 0,
+   "time": 302798.949771637
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 754,
+   "bus_errors": 0,
+   "time": 302799.100350086
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 757,
+   "bus_errors": 0,
+   "time": 302799.253162609
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 761,
+   "bus_errors": 0,
+   "time": 302799.403799198
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1444,
+   "samples": 764,
+   "bus_errors": 0,
+   "time": 302799.554741863
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1445,
+   "samples": 767,
+   "bus_errors": 0,
+   "time": 302799.705470054
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1445,
+   "samples": 770,
+   "bus_errors": 0,
+   "time": 302799.856087427
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1445,
+   "samples": 773,
+   "bus_errors": 0,
+   "time": 302800.007195042
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 776,
+   "bus_errors": 0,
+   "time": 302800.1576928
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1445,
+   "samples": 779,
+   "bus_errors": 0,
+   "time": 302800.309523836
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 782,
+   "bus_errors": 0,
+   "time": 302800.461169343
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 785,
+   "bus_errors": 0,
+   "time": 302800.611742923
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1446,
+   "samples": 788,
+   "bus_errors": 0,
+   "time": 302800.763157646
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1446,
+   "samples": 791,
+   "bus_errors": 0,
+   "time": 302800.913676023
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1446,
+   "samples": 794,
+   "bus_errors": 0,
+   "time": 302801.067361828
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1446,
+   "samples": 797,
+   "bus_errors": 0,
+   "time": 302801.218945649
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1445,
+   "samples": 801,
+   "bus_errors": 0,
+   "time": 302801.36963641
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1446,
+   "samples": 804,
+   "bus_errors": 0,
+   "time": 302801.52519118
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1444,
+   "samples": 807,
+   "bus_errors": 0,
+   "time": 302801.684145275
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 810,
+   "bus_errors": 0,
+   "time": 302801.836445103
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 813,
+   "bus_errors": 0,
+   "time": 302801.98745265
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 816,
+   "bus_errors": 0,
+   "time": 302802.138033875
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 819,
+   "bus_errors": 0,
+   "time": 302802.289391059
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 822,
+   "bus_errors": 0,
+   "time": 302802.439963658
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 825,
+   "bus_errors": 0,
+   "time": 302802.59045303
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 828,
+   "bus_errors": 0,
+   "time": 302802.742354659
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 832,
+   "bus_errors": 0,
+   "time": 302802.892850684
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 835,
+   "bus_errors": 0,
+   "time": 302803.043563526
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 838,
+   "bus_errors": 0,
+   "time": 302803.195475484
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 841,
+   "bus_errors": 0,
+   "time": 302803.346063011
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 844,
+   "bus_errors": 0,
+   "time": 302803.496519331
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 847,
+   "bus_errors": 0,
+   "time": 302803.647043469
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 850,
+   "bus_errors": 0,
+   "time": 302803.79854233
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 853,
+   "bus_errors": 0,
+   "time": 302803.949066718
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 856,
+   "bus_errors": 0,
+   "time": 302804.100478936
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 859,
+   "bus_errors": 0,
+   "time": 302804.250993595
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 862,
+   "bus_errors": 0,
+   "time": 302804.40145766
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 865,
+   "bus_errors": 0,
+   "time": 302804.552080343
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 868,
+   "bus_errors": 0,
+   "time": 302804.704466783
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1441,
+   "samples": 872,
+   "bus_errors": 0,
+   "time": 302804.855271168
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 875,
+   "bus_errors": 0,
+   "time": 302805.006968142
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 878,
+   "bus_errors": 0,
+   "time": 302805.157485927
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 881,
+   "bus_errors": 0,
+   "time": 302805.308109752
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 884,
+   "bus_errors": 0,
+   "time": 302805.458701397
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 887,
+   "bus_errors": 0,
+   "time": 302805.610250923
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 890,
+   "bus_errors": 0,
+   "time": 302805.762573333
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 893,
+   "bus_errors": 0,
+   "time": 302805.913488547
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 896,
+   "bus_errors": 0,
+   "time": 302806.064135855
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 899,
+   "bus_errors": 0,
+   "time": 302806.215176855
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 902,
+   "bus_errors": 0,
+   "time": 302806.366165126
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1439,
+   "samples": 905,
+   "bus_errors": 0,
+   "time": 302806.517378811
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1440,
+   "samples": 908,
+   "bus_errors": 0,
+   "time": 302806.668500482
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 912,
+   "bus_errors": 0,
+   "time": 302806.820164053
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 915,
+   "bus_errors": 0,
+   "time": 302806.970763091
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 918,
+   "bus_errors": 0,
+   "time": 302807.12537069
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 921,
+   "bus_errors": 0,
+   "time": 302807.275907251
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1440,
+   "samples": 924,
+   "bus_errors": 0,
+   "time": 302807.426489007
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 927,
+   "bus_errors": 0,
+   "time": 302807.577213842
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 930,
+   "bus_errors": 0,
+   "time": 302807.727804374
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 933,
+   "bus_errors": 0,
+   "time": 302807.878263449
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1440,
+   "samples": 936,
+   "bus_errors": 0,
+   "time": 302808.028962766
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1440,
+   "samples": 939,
+   "bus_errors": 0,
+   "time": 302808.17941044
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 942,
+   "bus_errors": 0,
+   "time": 302808.329903779
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1440,
+   "samples": 945,
+   "bus_errors": 0,
+   "time": 302808.480407088
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 948,
+   "bus_errors": 0,
+   "time": 302808.631179071
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 952,
+   "bus_errors": 0,
+   "time": 302808.781575248
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 955,
+   "bus_errors": 0,
+   "time": 302808.934252486
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 958,
+   "bus_errors": 0,
+   "time": 302809.084717582
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 961,
+   "bus_errors": 0,
+   "time": 302809.235136481
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1442,
+   "samples": 964,
+   "bus_errors": 0,
+   "time": 302809.385468077
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 967,
+   "bus_errors": 0,
+   "time": 302809.537107081
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1443,
+   "samples": 970,
+   "bus_errors": 0,
+   "time": 302809.687455989
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 973,
+   "bus_errors": 0,
+   "time": 302809.838057091
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 976,
+   "bus_errors": 0,
+   "time": 302809.988510285
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 979,
+   "bus_errors": 0,
+   "time": 302810.139284804
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1443,
+   "samples": 982,
+   "bus_errors": 0,
+   "time": 302810.289626889
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 985,
+   "bus_errors": 0,
+   "time": 302810.440067579
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1442,
+   "samples": 988,
+   "bus_errors": 0,
+   "time": 302810.590522897
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 991,
+   "bus_errors": 0,
+   "time": 302810.741074356
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 994,
+   "bus_errors": 0,
+   "time": 302810.89143199
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 998,
+   "bus_errors": 0,
+   "time": 302811.043232969
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 1001,
+   "bus_errors": 0,
+   "time": 302811.193550799
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 1004,
+   "bus_errors": 0,
+   "time": 302811.34399721
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 1007,
+   "bus_errors": 0,
+   "time": 302811.494403906
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 1010,
+   "bus_errors": 0,
+   "time": 302811.644796747
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 1013,
+   "bus_errors": 0,
+   "time": 302811.795166333
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 1016,
+   "bus_errors": 0,
+   "time": 302811.945572178
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1019,
+   "bus_errors": 0,
+   "time": 302812.095974246
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1022,
+   "bus_errors": 0,
+   "time": 302812.246333834
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1025,
+   "bus_errors": 0,
+   "time": 302812.396758304
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 1028,
+   "bus_errors": 0,
+   "time": 302812.547184066
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1031,
+   "bus_errors": 0,
+   "time": 302812.697641648
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1034,
+   "bus_errors": 0,
+   "time": 302812.848036563
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1037,
+   "bus_errors": 0,
+   "time": 302812.998508592
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1040,
+   "bus_errors": 0,
+   "time": 302813.148876385
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1044,
+   "bus_errors": 0,
+   "time": 302813.2992659
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1047,
+   "bus_errors": 0,
+   "time": 302813.449655033
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1050,
+   "bus_errors": 0,
+   "time": 302813.600084332
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1053,
+   "bus_errors": 0,
+   "time": 302813.750535272
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1056,
+   "bus_errors": 0,
+   "time": 302813.901085468
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1059,
+   "bus_errors": 0,
+   "time": 302814.051506341
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1062,
+   "bus_errors": 0,
+   "time": 302814.201858645
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1065,
+   "bus_errors": 0,
+   "time": 302814.352264961
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1068,
+   "bus_errors": 0,
+   "time": 302814.502660987
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1071,
+   "bus_errors": 0,
+   "time": 302814.653112328
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1074,
+   "bus_errors": 0,
+   "time": 302814.803718369
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95737,
+   "temp_centi": 1439,
+   "samples": 1077,
+   "bus_errors": 0,
+   "time": 302814.954082826
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1080,
+   "bus_errors": 0,
+   "time": 302815.104418679
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1083,
+   "bus_errors": 0,
+   "time": 302815.254824785
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1086,
+   "bus_errors": 0,
+   "time": 302815.405311391
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1089,
+   "bus_errors": 0,
+   "time": 302815.555798008
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1093,
+   "bus_errors": 0,
+   "time": 302815.70614398
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1438,
+   "samples": 1096,
+   "bus_errors": 0,
+   "time": 302815.856571376
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95735,
+   "temp_centi": 1439,
+   "samples": 1099,
+   "bus_errors": 0,
+   "time": 302816.006953746
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 1102,
+   "bus_errors": 0,
+   "time": 302816.157293277
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 1105,
+   "bus_errors": 0,
+   "time": 302816.307714811
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 1108,
+   "bus_errors": 0,
+   "time": 302816.458216716
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 1111,
+   "bus_errors": 0,
+   "time": 302816.608586694
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1441,
+   "samples": 1114,
+   "bus_errors": 0,
+   "time": 302816.758955148
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 1117,
+   "bus_errors": 0,
+   "time": 302816.909344412
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1440,
+   "samples": 1120,
+   "bus_errors": 0,
+   "time": 302817.05974141
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1123,
+   "bus_errors": 0,
+   "time": 302817.21008074
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1126,
+   "bus_errors": 0,
+   "time": 302817.360455566
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1439,
+   "samples": 1129,
+   "bus_errors": 0,
+   "time": 302817.510902889
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1132,
+   "bus_errors": 0,
+   "time": 302817.661298184
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1135,
+   "bus_errors": 0,
+   "time": 302817.811703748
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1138,
+   "bus_errors": 0,
+   "time": 302817.962040423
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1142,
+   "bus_errors": 0,
+   "time": 302818.112336902
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1145,
+   "bus_errors": 0,
+   "time": 302818.262642638
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1436,
+   "samples": 1148,
+   "bus_errors": 0,
+   "time": 302818.413045177
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1436,
+   "samples": 1151,
+   "bus_errors": 0,
+   "time": 302818.563373767
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1436,
+   "samples": 1154,
+   "bus_errors": 0,
+   "time": 302818.713686606
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1436,
+   "samples": 1157,
+   "bus_errors": 0,
+   "time": 302818.864013873
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1436,
+   "samples": 1160,
+   "bus_errors": 0,
+   "time": 302819.014336321
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1437,
+   "samples": 1163,
+   "bus_errors": 0,
+   "time": 302819.164647047
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1436,
+   "samples": 1166,
+   "bus_errors": 0,
+   "time": 302819.314960398
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1436,
+   "samples": 1169,
+   "bus_errors": 0,
+   "time": 302819.465265603
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1435,
+   "samples": 1172,
+   "bus_errors": 0,
+   "time": 302819.615585597
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1435,
+   "samples": 1175,
+   "bus_errors": 0,
+   "time": 302819.765911962
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1435,
+   "samples": 1178,
+   "bus_errors": 0,
+   "time": 302819.9162715
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1433,
+   "samples": 1181,
+   "bus_errors": 0,
+   "time": 302820.066567017
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1433,
+   "samples": 1184,
+   "bus_errors": 0,
+   "time": 302820.216891088
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1434,
+   "samples": 1187,
+   "bus_errors": 0,
+   "time": 302820.36725312
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1434,
+   "samples": 1190,
+   "bus_errors": 0,
+   "time": 302820.517578063
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1433,
+   "samples": 1194,
+   "bus_errors": 0,
+   "time": 302820.667985661
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95735,
+   "temp_centi": 1432,
+   "samples": 1197,
+   "bus_errors": 0,
+   "time": 302820.818303851
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1433,
+   "samples": 1200,
+   "bus_errors": 0,
+   "time": 302820.968638271
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1433,
+   "samples": 1203,
+   "bus_errors": 0,
+   "time": 302821.119067369
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1432,
+   "samples": 1206,
+   "bus_errors": 0,
+   "time": 302821.269421146
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1432,
+   "samples": 1209,
+   "bus_errors": 0,
+   "time": 302821.419750537
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1432,
+   "samples": 1212,
+   "bus_errors": 0,
+   "time": 302821.570068867
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1215,
+   "bus_errors": 0,
+   "time": 302821.720406935
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1432,
+   "samples": 1218,
+   "bus_errors": 0,
+   "time": 302821.870711328
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1221,
+   "bus_errors": 0,
+   "time": 302822.021141198
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1224,
+   "bus_errors": 0,
+   "time": 302822.17156685
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1227,
+   "bus_errors": 0,
+   "time": 302822.323066392
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1230,
+   "bus_errors": 0,
+   "time": 302822.473416753
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1233,
+   "bus_errors": 0,
+   "time": 302822.623730715
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1236,
+   "bus_errors": 0,
+   "time": 302822.774098237
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1430,
+   "samples": 1240,
+   "bus_errors": 0,
+   "time": 302822.92443939
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95735,
+   "temp_centi": 1430,
+   "samples": 1243,
+   "bus_errors": 0,
+   "time": 302823.074785503
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1246,
+   "bus_errors": 0,
+   "time": 302823.225109203
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1430,
+   "samples": 1249,
+   "bus_errors": 0,
+   "time": 302823.375419578
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95735,
+   "temp_centi": 1430,
+   "samples": 1252,
+   "bus_errors": 0,
+   "time": 302823.525712951
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1430,
+   "samples": 1255,
+   "bus_errors": 0,
+   "time": 302823.67820507
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1430,
+   "samples": 1258,
+   "bus_errors": 0,
+   "time": 302823.828539411
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1261,
+   "bus_errors": 0,
+   "time": 302823.978981824
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1431,
+   "samples": 1264,
+   "bus_errors": 0,
+   "time": 302824.129331293
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1430,
+   "samples": 1267,
+   "bus_errors": 0,
+   "time": 302824.2796377
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1429,
+   "samples": 1270,
+   "bus_errors": 0,
+   "time": 302824.430013569
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1429,
+   "samples": 1273,
+   "bus_errors": 0,
+   "time": 302824.580360102
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95736,
+   "temp_centi": 1429,
+   "samples": 1276,
+   "bus_errors": 0,
+   "time": 302824.730712897
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95735,
+   "temp_centi": 1430,
+   "samples": 1279,
+   "bus_errors": 0,
+   "time": 302824.881109334
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95735,
+   "temp_centi": 1429,
+   "samples": 1282,
+   "bus_errors": 0,
+   "time": 302825.031414128
+  },
+  {
+   "sensor": "DPS310",
+   "pressure_pa": 95735,
+   "temp_centi": 1430,
+   "samples": 1285,
+   "bus_errors": 0,
+   "time": 302825.181745904
+  }
+ ],
+ "gyro": [
+  [
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 23694,
+    "done": 19668,
+    "aborted": 0,
+    "frames": 19636,
+    "min_us": 116,
+    "max_us": 132,
+    "dma_us": 15,
+    "gyro": "-5,-6,-4",
+    "acc": "485,144,1974",
+    "temp": "40",
+    "mid": 302764.8076502455,
+    "duration": 0.0502374810166657
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 24099,
+    "done": 20073,
+    "aborted": 0,
+    "frames": 20015,
+    "min_us": 116,
+    "max_us": 132,
+    "dma_us": 15,
+    "gyro": "-8,-4,-4",
+    "acc": "481,138,1976",
+    "temp": "40",
+    "mid": 302764.857894519,
+    "duration": 0.050247580045834184
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 24504,
+    "done": 20478,
+    "aborted": 0,
+    "frames": 20394,
+    "min_us": 116,
+    "max_us": 132,
+    "dma_us": 15,
+    "gyro": "-3,-6,-4",
+    "acc": "484,143,1975",
+    "temp": "40",
+    "mid": 302764.9081378655,
+    "duration": 0.05023578699911013
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 24908,
+    "done": 20882,
+    "aborted": 0,
+    "frames": 20773,
+    "min_us": 116,
+    "max_us": 132,
+    "dma_us": 15,
+    "gyro": "-7,-4,-5",
+    "acc": "483,139,1974",
+    "temp": "40",
+    "mid": 302764.958376233,
+    "duration": 0.05023778195027262
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 25313,
+    "done": 21287,
+    "aborted": 0,
+    "frames": 21152,
+    "min_us": 116,
+    "max_us": 132,
+    "dma_us": 15,
+    "gyro": "-7,-4,-7",
+    "acc": "482,137,1975",
+    "temp": "40",
+    "mid": 302765.00862272596,
+    "duration": 0.05025129596469924
+   }
+  ],
+  [
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 510049,
+    "done": 506023,
+    "aborted": 0,
+    "frames": 500638,
+    "min_us": 113,
+    "max_us": 135,
+    "dma_us": 20,
+    "gyro": "-6,-2,-5",
+    "acc": "480,136,1971",
+    "temp": "39",
+    "mid": 302825.206885383,
+    "duration": 0.05027012201026082
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 510454,
+    "done": 506428,
+    "aborted": 0,
+    "frames": 501017,
+    "min_us": 113,
+    "max_us": 135,
+    "dma_us": 20,
+    "gyro": "-5,-4,-6",
+    "acc": "481,138,1964",
+    "temp": "39",
+    "mid": 302825.25715393154,
+    "duration": 0.05026248696958646
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 510859,
+    "done": 506833,
+    "aborted": 0,
+    "frames": 501396,
+    "min_us": 113,
+    "max_us": 135,
+    "dma_us": 20,
+    "gyro": "-7,-2,-4",
+    "acc": "482,137,1971",
+    "temp": "39",
+    "mid": 302825.3074096915,
+    "duration": 0.0502459270064719
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 511263,
+    "done": 507237,
+    "aborted": 0,
+    "frames": 501775,
+    "min_us": 113,
+    "max_us": 135,
+    "dma_us": 20,
+    "gyro": "-3,-3,-7",
+    "acc": "483,142,1971",
+    "temp": "39",
+    "mid": 302825.3576537045,
+    "duration": 0.05023881298257038
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 511668,
+    "done": 507642,
+    "aborted": 0,
+    "frames": 502154,
+    "min_us": 113,
+    "max_us": 135,
+    "dma_us": 20,
+    "gyro": "-7,-6,-6",
+    "acc": "487,144,1968",
+    "temp": "39",
+    "mid": 302825.4079223585,
+    "duration": 0.05029526900034398
+   }
+  ]
+ ]
+}

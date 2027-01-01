@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "pilotConfig"
+pgn = 47
+version = 2
+registry_order = 63
+c_type = "pilotConfig_t"
+length = 1
+element_size = 102
+total_size = 102
+reset = "template"
+reset_bytes = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+fields = [
+  { offset = 0, name = "craftName", type = "u8", dim = [17] },
+  { offset = 17, name = "pilotName", type = "u8", dim = [17] },
+  { offset = 34, name = "message", type = "u8", dim = [4, 17] },
+]

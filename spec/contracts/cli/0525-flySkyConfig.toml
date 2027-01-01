@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 525
+pg = "flySkyConfig"
+values = [
+  { index = 659, name = "flysky_spi_tx_id", type = "u32", section = "master", mode = "direct", offset = 0, field = "txId", min = 0, max = 4294967295 },
+  { index = 660, name = "flysky_spi_rf_channels", type = "u8", section = "master", mode = "array", offset = 4, field = "rfChannelMap", length = 16 },
+]

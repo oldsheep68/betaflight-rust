@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "rxChannelRangeConfigs"
+pgn = 44
+version = 0
+registry_order = 9
+c_type = "rxChannelRangeConfig_t"
+length = 4
+element_size = 4
+total_size = 16
+reset = "function"
+reset_fn = "pgResetFn_rxChannelRangeConfigs"
+fields = [
+  { offset = 0, name = "min", type = "u16" },
+  { offset = 2, name = "max", type = "u16" },
+]

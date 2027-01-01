@@ -1,0 +1,70 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "ledStripStatusModeConfig"
+pgn = 545
+version = 0
+registry_order = 8
+c_type = "ledStripStatusModeConfig_t"
+length = 1
+element_size = 240
+total_size = 240
+reset = "function"
+reset_fn = "pgResetFn_ledStripStatusModeConfig"
+fields = [
+  { offset = 0, name = "ledConfigs", type = "u32", dim = [32] },
+  { offset = 128, name = "colors[0].h", type = "u16" },
+  { offset = 130, name = "colors[0].s", type = "u8" },
+  { offset = 131, name = "colors[0].v", type = "u8" },
+  { offset = 132, name = "colors[1].h", type = "u16" },
+  { offset = 134, name = "colors[1].s", type = "u8" },
+  { offset = 135, name = "colors[1].v", type = "u8" },
+  { offset = 136, name = "colors[2].h", type = "u16" },
+  { offset = 138, name = "colors[2].s", type = "u8" },
+  { offset = 139, name = "colors[2].v", type = "u8" },
+  { offset = 140, name = "colors[3].h", type = "u16" },
+  { offset = 142, name = "colors[3].s", type = "u8" },
+  { offset = 143, name = "colors[3].v", type = "u8" },
+  { offset = 144, name = "colors[4].h", type = "u16" },
+  { offset = 146, name = "colors[4].s", type = "u8" },
+  { offset = 147, name = "colors[4].v", type = "u8" },
+  { offset = 148, name = "colors[5].h", type = "u16" },
+  { offset = 150, name = "colors[5].s", type = "u8" },
+  { offset = 151, name = "colors[5].v", type = "u8" },
+  { offset = 152, name = "colors[6].h", type = "u16" },
+  { offset = 154, name = "colors[6].s", type = "u8" },
+  { offset = 155, name = "colors[6].v", type = "u8" },
+  { offset = 156, name = "colors[7].h", type = "u16" },
+  { offset = 158, name = "colors[7].s", type = "u8" },
+  { offset = 159, name = "colors[7].v", type = "u8" },
+  { offset = 160, name = "colors[8].h", type = "u16" },
+  { offset = 162, name = "colors[8].s", type = "u8" },
+  { offset = 163, name = "colors[8].v", type = "u8" },
+  { offset = 164, name = "colors[9].h", type = "u16" },
+  { offset = 166, name = "colors[9].s", type = "u8" },
+  { offset = 167, name = "colors[9].v", type = "u8" },
+  { offset = 168, name = "colors[10].h", type = "u16" },
+  { offset = 170, name = "colors[10].s", type = "u8" },
+  { offset = 171, name = "colors[10].v", type = "u8" },
+  { offset = 172, name = "colors[11].h", type = "u16" },
+  { offset = 174, name = "colors[11].s", type = "u8" },
+  { offset = 175, name = "colors[11].v", type = "u8" },
+  { offset = 176, name = "colors[12].h", type = "u16" },
+  { offset = 178, name = "colors[12].s", type = "u8" },
+  { offset = 179, name = "colors[12].v", type = "u8" },
+  { offset = 180, name = "colors[13].h", type = "u16" },
+  { offset = 182, name = "colors[13].s", type = "u8" },
+  { offset = 183, name = "colors[13].v", type = "u8" },
+  { offset = 184, name = "colors[14].h", type = "u16" },
+  { offset = 186, name = "colors[14].s", type = "u8" },
+  { offset = 187, name = "colors[14].v", type = "u8" },
+  { offset = 188, name = "colors[15].h", type = "u16" },
+  { offset = 190, name = "colors[15].s", type = "u8" },
+  { offset = 191, name = "colors[15].v", type = "u8" },
+  { offset = 192, name = "modeColors[0].color", type = "u8", dim = [6] },
+  { offset = 198, name = "modeColors[1].color", type = "u8", dim = [6] },
+  { offset = 204, name = "modeColors[2].color", type = "u8", dim = [6] },
+  { offset = 210, name = "modeColors[3].color", type = "u8", dim = [6] },
+  { offset = 216, name = "modeColors[4].color", type = "u8", dim = [6] },
+  { offset = 222, name = "modeColors[5].color", type = "u8", dim = [6] },
+  { offset = 228, name = "specialColors.color", type = "u8", dim = [11] },
+  { offset = 239, name = "ledstrip_aux_channel", type = "u8" },
+]

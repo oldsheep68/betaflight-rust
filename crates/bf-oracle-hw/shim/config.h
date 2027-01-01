@@ -1,0 +1,2 @@
+// Leere Boardkonfiguration
+#pragma once

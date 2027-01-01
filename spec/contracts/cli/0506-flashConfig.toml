@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 506
+pg = "flashConfig"
+values = [
+  { index = 618, name = "flash_spi_bus", type = "u8", section = "hardware", mode = "direct", offset = 1, field = "spiDevice", min = 0, max = 3 },
+]

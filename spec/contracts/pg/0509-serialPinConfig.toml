@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "serialPinConfig"
+pgn = 509
+version = 0
+registry_order = 2
+c_type = "serialPinConfig_t"
+length = 1
+element_size = 18
+total_size = 18
+reset = "function"
+reset_fn = "pgResetFn_serialPinConfig"
+fields = [
+  { offset = 0, name = "ioTagTx", type = "u8", dim = [6] },
+  { offset = 6, name = "ioTagRx", type = "u8", dim = [6] },
+  { offset = 12, name = "ioTagInverter", type = "u8", dim = [6] },
+]

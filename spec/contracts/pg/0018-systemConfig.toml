@@ -1,0 +1,28 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "systemConfig"
+pgn = 18
+version = 5
+registry_order = 39
+c_type = "systemConfig_t"
+length = 1
+element_size = 22
+total_size = 22
+reset = "template"
+reset_bytes = "00000001000005463430350000000000000000000100"
+fields = [
+  { offset = 0, name = "pidProfileIndex", type = "u8" },
+  { offset = 1, name = "activeRateProfile", type = "u8" },
+  { offset = 2, name = "debug_mode", type = "u8" },
+  { offset = 3, name = "task_statistics", type = "u8" },
+  { offset = 4, name = "rateProfile6PosSwitch", type = "u8" },
+  { offset = 5, name = "cpu_overclock", type = "u8" },
+  { offset = 6, name = "powerOnArmingGraceTime", type = "u8" },
+  { offset = 7, name = "boardIdentifier", type = "u8", dim = [6] },
+  { offset = 13, name = "hseMhz", type = "u8" },
+  { offset = 14, name = "configurationState", type = "u8" },
+  { offset = 15, name = "enableStickArming", type = "u8" },
+  { offset = 16, name = "activeBatteryProfile", type = "u8" },
+  { offset = 17, name = "configResetReason", type = "u8" },
+  { offset = 18, name = "configResetDetail", type = "u16" },
+  { offset = 20, name = "enableStickProfileSwitch", type = "u8" },
+]

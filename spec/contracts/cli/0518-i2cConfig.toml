@@ -1,0 +1,11 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 518
+pg = "i2cConfig"
+values = [
+  { index = 628, name = "i2c1_pullup", type = "u8", section = "hardware", mode = "lookup", offset = 2, field = "pullUp", table = 0 },
+  { index = 629, name = "i2c1_clockspeed_khz", type = "u16", section = "hardware", mode = "direct", offset = 4, field = "clockSpeed", min = 100, max = 1300 },
+  { index = 630, name = "i2c2_pullup", type = "u8", section = "hardware", mode = "lookup", offset = 8, field = "pullUp", table = 0 },
+  { index = 631, name = "i2c2_clockspeed_khz", type = "u16", section = "hardware", mode = "direct", offset = 10, field = "clockSpeed", min = 100, max = 1300 },
+  { index = 632, name = "i2c3_pullup", type = "u8", section = "hardware", mode = "lookup", offset = 14, field = "pullUp", table = 0 },
+  { index = 633, name = "i2c3_clockspeed_khz", type = "u16", section = "hardware", mode = "direct", offset = 16, field = "clockSpeed", min = 100, max = 1300 },
+]

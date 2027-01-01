@@ -1,0 +1,92 @@
+
+Entering CLI Mode, type 'exit' to reboot, or 'help'
+
+# version
+# Betaflight / STM32F405 (F405) 2026.12.2 Dec 29 2026 / 08:55:03 (f2dcc029b) MSP API: 1.49
+# config rev: a2e4725
+# board: manufacturer_id: JHEF, board_name: JHEF405PRO
+
+# status
+MCU: STM32F405xx CLK=168MHz (PLLP-HSE), Vref=3.30V, Core temp=47degC
+STACK: 2048b (0x1000fff0)
+CONFIG: CONFIGURED (4577b / 16384b), last reset: NONE
+
+DEVICES DETECTED: SPI=1 (0 errors), I2C=1 (0 errors)
+GYRO: (1) ICM42688P enabled locked dma
+ACC: ICM42688P
+BARO: DPS310
+GPS: NOT ENABLED
+OSD: MSP (53 x 20)
+FLASH: JEDEC ID=0x00ef4017 8M
+
+System Uptime: 6 seconds
+CPU:41%, cycle time: 124, GYRO rate: 8065, RX rate: 0, System rate: 10
+Voltage: 0.01V (0S battery - NOT PRESENT)
+Arming disable flags: RXLOSS CLI
+
+# get failsafe_delay
+failsafe_delay = 25
+Allowed range: 1 - 200
+Default value: 15
+
+# diff all
+
+# version
+# Betaflight / STM32F405 (F405) 2026.12.2 Dec 29 2026 / 08:55:03 (f2dcc029b) MSP API: 1.49
+# config rev: a2e4725
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+board_name JHEF405PRO
+manufacturer_id JHEF
+mcu_id 000000000000000000000000
+signature 
+
+# feature
+feature TELEMETRY
+feature LED_STRIP
+feature OSD
+
+# master
+set failsafe_delay = 25
+
+profile 0
+
+profile 1
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+battery_profile 0
+
+battery_profile 1
+
+battery_profile 2
+
+# restore original rateprofile selection
+rateprofile 0
+
+# restore original battery_profile selection
+battery_profile 0
+
+# save configuration
+save
+# exit noreboot
+
+# leaving CLI mode, no reboot

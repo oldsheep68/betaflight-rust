@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 502
+pg = "beeperConfig"
+values = [
+  { index = 167, name = "beeper_dshot_beacon_tone", type = "u8", section = "master", mode = "direct", offset = 4, field = "dshotBeaconTone", min = 1, max = 5 },
+]

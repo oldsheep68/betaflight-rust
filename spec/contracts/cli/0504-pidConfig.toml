@@ -1,0 +1,9 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 504
+pg = "pidConfig"
+values = [
+  { index = 256, name = "pid_process_denom", type = "u8", section = "master", mode = "direct", offset = 0, field = "pid_process_denom", min = 1, max = 16 },
+  { index = 257, name = "runaway_takeoff_prevention", type = "u8", section = "master", mode = "lookup", offset = 1, field = "runaway_takeoff_prevention", table = 0 },
+  { index = 258, name = "runaway_takeoff_deactivate_delay", type = "u16", section = "master", mode = "direct", offset = 2, field = "runaway_takeoff_deactivate_delay", min = 100, max = 1000 },
+  { index = 259, name = "runaway_takeoff_deactivate_throttle_percent", type = "u8", section = "master", mode = "direct", offset = 4, field = "runaway_takeoff_deactivate_throttle", min = 0, max = 100 },
+]

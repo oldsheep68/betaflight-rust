@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "boardAlignment"
+pgn = 2
+version = 1
+registry_order = 80
+c_type = "boardAlignment_t"
+length = 1
+element_size = 12
+total_size = 12
+reset = "template"
+reset_bytes = "000000000000000000000000"
+fields = [
+  { offset = 0, name = "rollDegrees", type = "i32" },
+  { offset = 4, name = "pitchDegrees", type = "i32" },
+  { offset = 8, name = "yawDegrees", type = "i32" },
+]

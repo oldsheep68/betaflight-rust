@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "serialUartConfig"
+pgn = 543
+version = 0
+registry_order = 88
+c_type = "serialUartConfig_t"
+length = 6
+element_size = 2
+total_size = 12
+reset = "function"
+reset_fn = "pgResetFn_serialUartConfig"
+fields = [
+  { offset = 0, name = "txDmaopt", type = "i8" },
+  { offset = 1, name = "rxDmaopt", type = "i8" },
+]

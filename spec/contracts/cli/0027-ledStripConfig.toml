@@ -1,0 +1,17 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 27
+pg = "ledStripConfig"
+values = [
+  { index = 418, name = "ledstrip_visual_beeper", type = "u8", section = "master", mode = "lookup", offset = 0, field = "ledstrip_visual_beeper", table = 0 },
+  { index = 419, name = "ledstrip_visual_beeper_color", type = "u8", section = "master", mode = "lookup", offset = 10, field = "ledstrip_visual_beeper_color", table = 53 },
+  { index = 420, name = "ledstrip_grb_rgb", type = "u8", section = "master", mode = "lookup", offset = 2, field = "ledstrip_grb_rgb", table = 41 },
+  { index = 421, name = "ledstrip_profile", type = "u8", section = "master", mode = "lookup", offset = 3, field = "ledstrip_profile", table = 52 },
+  { index = 422, name = "ledstrip_race_color", type = "u8", section = "master", mode = "lookup", offset = 4, field = "ledstrip_race_color", table = 53 },
+  { index = 423, name = "ledstrip_beacon_color", type = "u8", section = "master", mode = "lookup", offset = 5, field = "ledstrip_beacon_color", table = 53 },
+  { index = 424, name = "ledstrip_beacon_period_ms", type = "u16", section = "master", mode = "direct", offset = 6, field = "ledstrip_beacon_period_ms", min = 50, max = 10000 },
+  { index = 425, name = "ledstrip_beacon_percent", type = "u8", section = "master", mode = "direct", offset = 8, field = "ledstrip_beacon_percent", min = 0, max = 100 },
+  { index = 426, name = "ledstrip_beacon_armed_only", type = "u8", section = "master", mode = "lookup", offset = 9, field = "ledstrip_beacon_armed_only", table = 0 },
+  { index = 427, name = "ledstrip_brightness", type = "u8", section = "master", mode = "direct", offset = 11, field = "ledstrip_brightness", min = 5, max = 100 },
+  { index = 428, name = "ledstrip_rainbow_delta", type = "u16", section = "master", mode = "direct", offset = 12, field = "ledstrip_rainbow_delta", min = 0, max = 359 },
+  { index = 429, name = "ledstrip_rainbow_freq", type = "u16", section = "master", mode = "direct", offset = 14, field = "ledstrip_rainbow_freq", min = 1, max = 2000 },
+]

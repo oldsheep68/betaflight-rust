@@ -1,0 +1,30 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "motorConfig"
+pgn = 6
+version = 3
+registry_order = 4
+c_type = "motorConfig_t"
+length = 1
+element_size = 38
+total_size = 38
+reset = "function"
+reset_fn = "pgResetFn_motorConfig"
+fields = [
+  { offset = 0, name = "dev.motorPwmRate", type = "u16" },
+  { offset = 2, name = "dev.motorProtocol", type = "u8" },
+  { offset = 3, name = "dev.motorInversion", type = "u8" },
+  { offset = 4, name = "dev.useContinuousUpdate", type = "u8" },
+  { offset = 5, name = "dev.useBurstDshot", type = "u8" },
+  { offset = 6, name = "dev.useDshotTelemetry", type = "u8" },
+  { offset = 7, name = "dev.useDshotEdt", type = "u8" },
+  { offset = 8, name = "dev.ioTags", type = "u8", dim = [8] },
+  { offset = 16, name = "dev.motorTransportProtocol", type = "u8" },
+  { offset = 17, name = "dev.useDshotBitbang", type = "u8" },
+  { offset = 18, name = "dev.useDshotBitbangedTimer", type = "u8" },
+  { offset = 19, name = "dev.motorOutputReordering", type = "u8", dim = [8] },
+  { offset = 28, name = "motorIdle", type = "u16" },
+  { offset = 30, name = "maxthrottle", type = "u16" },
+  { offset = 32, name = "mincommand", type = "u16" },
+  { offset = 34, name = "kv", type = "u16" },
+  { offset = 36, name = "motorPoleCount", type = "u8" },
+]

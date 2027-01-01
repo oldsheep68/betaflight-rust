@@ -1,0 +1,151 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/bf-common",
+    "crates/bf-hal-api",
+    "crates/bf-config",
+    "crates/bf-msp",
+    "crates/bf-cli",
+    "crates/bf-core",
+    "crates/bf-flight",
+    "crates/bf-rx",
+    "crates/bf-drivers",
+    "crates/bf-sensors",
+    "crates/bf-io",
+    "crates/bf-nav",
+    "crates/bf-cms",
+    "crates/bf-elrs",
+    "crates/bf-fat",
+    "crates/bf-oracle",
+    "crates/bf-oracle-hw",
+    "crates/bf-oracle-fc",
+    "crates/bf-sitl",
+    "crates/bf-hal-stm32",
+    "crates/bf-hal-at32",
+    "crates/bf-hal-g4",
+    "crates/bf-fw-stm32",
+    "xtask",
+    "firmware/f405",
+    "firmware/f411",
+    "firmware/at32f435",
+    "firmware/g474",
+]
+default-members = [
+    "crates/bf-common",
+    "crates/bf-hal-api",
+    "crates/bf-config",
+    "crates/bf-msp",
+    "crates/bf-cli",
+    "crates/bf-core",
+    "crates/bf-flight",
+    "crates/bf-rx",
+    "crates/bf-drivers",
+    "crates/bf-sensors",
+    "crates/bf-io",
+    "crates/bf-nav",
+    "crates/bf-cms",
+    "crates/bf-elrs",
+    "crates/bf-fat",
+    "crates/bf-oracle",
+    "crates/bf-oracle-hw",
+    "crates/bf-oracle-fc",
+    "crates/bf-sitl",
+    "crates/bf-hal-stm32",
+    "crates/bf-hal-at32",
+    "crates/bf-hal-g4",
+    "crates/bf-fw-stm32",
+    "xtask",
+]
+exclude = ["ref", "spec"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+bf-common = { path = "crates/bf-common" }
+bf-hal-api = { path = "crates/bf-hal-api" }
+bf-config = { path = "crates/bf-config" }
+bf-msp = { path = "crates/bf-msp" }
+bf-cli = { path = "crates/bf-cli" }
+bf-core = { path = "crates/bf-core" }
+bf-flight = { path = "crates/bf-flight" }
+bf-rx = { path = "crates/bf-rx" }
+bf-drivers = { path = "crates/bf-drivers" }
+bf-sensors = { path = "crates/bf-sensors" }
+bf-io = { path = "crates/bf-io" }
+bf-nav = { path = "crates/bf-nav" }
+bf-cms = { path = "crates/bf-cms" }
+bf-elrs = { path = "crates/bf-elrs" }
+bf-fat = { path = "crates/bf-fat" }
+bf-oracle = { path = "crates/bf-oracle" }
+bf-oracle-hw = { path = "crates/bf-oracle-hw" }
+bf-oracle-fc = { path = "crates/bf-oracle-fc" }
+bf-hal-at32 = { path = "crates/bf-hal-at32" }
+bf-hal-g4 = { path = "crates/bf-hal-g4" }
+bf-hal-stm32 = { path = "crates/bf-hal-stm32" }
+bf-fw-stm32 = { path = "crates/bf-fw-stm32" }
+at32f4xx-pac = { version = "0.4", default-features = false }
+cc = "1"
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.5"
+libm = "0.2"
+serde = { version = "1", features = ["derive"] }
+stm32-metapac = { version = "21", default-features = false }
+stm32-usbd = "0.8"
+synopsys-usb-otg = { version = "0.5", features = ["fs"] }
+toml = "0.8"
+usb-device = "0.3"
+usbd-serial = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = 2
+overflow-checks = false
+
+# App-Seiten, Befehlszeile und Anzeige: Grösse vor Geschwindigkeit, sie laufen nie im Regeltakt.
+# Ihre Einstiegsfunktionen tragen `inline(never)`, sonst landen sie in schneller übersetzten Aufrufern.
+[profile.release.package.bf-cli]
+opt-level = "z"
+
+[profile.release.package.bf-io]
+opt-level = "z"
+
+[profile.release.package.bf-msp]
+opt-level = "z"
+
+# Im Regeltakt zählt Tempo, auch auf dem F411: Am CRAZYBEEF4DX sank die Last damit von 82 auf 63 Prozent.
+[profile.release.package.bf-common]
+opt-level = 2
+
+[profile.release.package.bf-core]
+opt-level = 2
+
+[profile.release.package.bf-flight]
+opt-level = 2
+
+[profile.release.package.bf-fw-stm32]
+opt-level = 2
+
+[profile.release.package.bf-hal-api]
+opt-level = 2
+
+[profile.release.package.bf-hal-stm32]
+opt-level = 2
+
+[profile.release.package.bf-sensors]
+opt-level = 2
+
+[profile.release.package.libm]
+opt-level = 2
+
+# Tests mit vielen Zufallsfällen sind unoptimiert zu langsam. Überlaufprüfungen bleiben an.
+[profile.test]
+opt-level = 1
+overflow-checks = true
+debug-assertions = true

@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 508
+pg = "pwmConfig"
+values = [
+  { index = 84, name = "input_filtering_mode", type = "i8", section = "master", mode = "lookup", offset = 8, field = "inputFilteringMode", table = 0 },
+]

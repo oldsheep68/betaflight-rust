@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "statusLedConfig"
+pgn = 505
+version = 0
+registry_order = 96
+c_type = "statusLedConfig_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "template"
+reset_bytes = "00000000"
+fields = [
+  { offset = 0, name = "ioTags", type = "u8", dim = [3] },
+  { offset = 3, name = "inversion", type = "u8" },
+]

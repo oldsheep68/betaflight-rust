@@ -1,0 +1,66 @@
+
+Entering CLI Mode, type 'exit' to reboot, or 'help'
+
+# version
+# Betaflight / STM32F405 (F405) 2026.12.2 Dec 27 2026 / 16:45:00 (f2dcc02) MSP API: 1.49
+
+# status
+###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###
+# get gyro_lpf1
+gyro_lpf1_type = PT1
+Allowed values: PT1, BIQUAD, PT2, PT3
+
+gyro_lpf1_static_hz = 250
+Allowed range: 0 - 1000
+
+gyro_lpf1_dyn_min_hz = 250
+Allowed range: 0 - 1000
+
+gyro_lpf1_dyn_max_hz = 500
+Allowed range: 0 - 1000
+
+gyro_lpf1_dyn_expo = 5
+Allowed range: 0 - 10
+
+# get failsafe_delay
+failsafe_delay = 15
+Allowed range: 1 - 200
+
+# diff all
+
+# version
+# Betaflight / STM32F405 (F405) 2026.12.2 Dec 27 2026 / 16:45:00 (f2dcc02) MSP API: 1.49
+# rust port: 98 of 98 groups available
+
+profile 0
+
+profile 1
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+battery_profile 0
+
+battery_profile 1
+
+battery_profile 2
+
+# restore original rateprofile selection
+rateprofile 0
+
+# restore original battery_profile selection
+battery_profile 0
+
+# 

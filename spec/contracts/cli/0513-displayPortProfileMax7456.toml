@@ -1,0 +1,10 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 513
+pg = "displayPortProfileMax7456"
+values = [
+  { index = 590, name = "displayport_max7456_col_adjust", type = "i8", section = "master", mode = "direct", offset = 0, field = "colAdjust", min = -6, max = 0 },
+  { index = 591, name = "displayport_max7456_row_adjust", type = "i8", section = "master", mode = "direct", offset = 1, field = "rowAdjust", min = -3, max = 0 },
+  { index = 592, name = "displayport_max7456_inv", type = "u8", section = "master", mode = "lookup", offset = 2, field = "invert", table = 0 },
+  { index = 593, name = "displayport_max7456_blk", type = "u8", section = "master", mode = "direct", offset = 3, field = "blackBrightness", min = 0, max = 3 },
+  { index = 594, name = "displayport_max7456_wht", type = "u8", section = "master", mode = "direct", offset = 4, field = "whiteBrightness", min = 0, max = 3 },
+]

@@ -1,0 +1,26 @@
+target/
+ref/
+dist/
+__pycache__/
+.runs/
+spec/evidence/T-005/
+spec/evidence/crazybeef4dx/
+spec/evidence/dakefpvf435/
+spec/evidence/betafpvg473/
+spec/evidence/jhef435/
+spec/evidence/jhef411/
+spec/evidence/T-1720/flash-vorher.bin
+spec/evidence/betafpvf405/
+spec/evidence/jhef411/
+spec/evidence/jhef7dual/
+
+# Nur lokal: persönliche Angaben und vollständige Abbilder fremder Firmware
+privat/
+.env
+*.key
+spec/evidence/**/flash.bin
+spec/evidence/**/original.bin
+spec/evidence/**/flash-*.bin
+spec/evidence/air65/vorher.txt
+spec/evidence/air65/nachher.txt
+spec/evidence/T-470/app-log-verteiler.png

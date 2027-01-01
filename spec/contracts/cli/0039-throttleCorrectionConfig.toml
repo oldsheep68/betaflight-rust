@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 39
+pg = "throttleCorrectionConfig"
+values = [
+  { index = 122, name = "thr_corr_value", type = "u8", section = "master", mode = "direct", offset = 2, field = "throttle_correction_value", min = 0, max = 150 },
+  { index = 123, name = "thr_corr_angle", type = "u16", section = "master", mode = "direct", offset = 0, field = "throttle_correction_angle", min = 1, max = 900 },
+]

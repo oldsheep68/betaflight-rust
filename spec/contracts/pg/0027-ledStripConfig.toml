@@ -1,0 +1,51 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "ledStripConfig"
+pgn = 27
+version = 3
+registry_order = 76
+c_type = "ledStripConfig_t"
+length = 1
+element_size = 16
+total_size = 16
+reset = "function"
+reset_fn = "pgResetFn_ledStripConfig"
+fields = [
+  { offset = 0, name = "ledstrip_visual_beeper", type = "u8" },
+  { offset = 1, name = "ioTag", type = "u8" },
+  { offset = 2, name = "ledstrip_grb_rgb", type = "u8", enum = "ledStripFormatRGB_e" },
+  { offset = 3, name = "ledstrip_profile", type = "u8", enum = "ledProfile_e" },
+  { offset = 4, name = "ledstrip_race_color", type = "u8", enum = "colorId_e" },
+  { offset = 5, name = "ledstrip_beacon_color", type = "u8", enum = "colorId_e" },
+  { offset = 6, name = "ledstrip_beacon_period_ms", type = "u16" },
+  { offset = 8, name = "ledstrip_beacon_percent", type = "u8" },
+  { offset = 9, name = "ledstrip_beacon_armed_only", type = "u8" },
+  { offset = 10, name = "ledstrip_visual_beeper_color", type = "u8", enum = "colorId_e" },
+  { offset = 11, name = "ledstrip_brightness", type = "u8" },
+  { offset = 12, name = "ledstrip_rainbow_delta", type = "u16" },
+  { offset = 14, name = "ledstrip_rainbow_freq", type = "u16" },
+]
+[enums.colorId_e]
+COLOR_BLACK = 0
+COLOR_WHITE = 1
+COLOR_RED = 2
+COLOR_ORANGE = 3
+COLOR_YELLOW = 4
+COLOR_LIME_GREEN = 5
+COLOR_GREEN = 6
+COLOR_MINT_GREEN = 7
+COLOR_CYAN = 8
+COLOR_LIGHT_BLUE = 9
+COLOR_BLUE = 10
+COLOR_DARK_VIOLET = 11
+COLOR_MAGENTA = 12
+COLOR_DEEP_PINK = 13
+COLOR_COUNT = 14
+[enums.ledProfile_e]
+LED_PROFILE_RACE = 0
+LED_PROFILE_BEACON = 1
+LED_PROFILE_STATUS = 2
+LED_PROFILE_COUNT = 3
+[enums.ledStripFormatRGB_e]
+LED_GRB = 0
+LED_RGB = 1
+LED_GRBW = 2

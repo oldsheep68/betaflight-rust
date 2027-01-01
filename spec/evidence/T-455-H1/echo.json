@@ -1,0 +1,14 @@
+{
+  "bytes": 1000000,
+  "date": "2026-12-28T20:30:27.752640+00:00",
+  "device": "/dev/ttyACM0",
+  "errors": 0,
+  "manufacturer": "Betaflight",
+  "pid": 22336,
+  "product": "Betaflight (BLACKPILLF411)",
+  "received": 1000000,
+  "seconds": 13.133610362012405,
+  "seed": 1,
+  "sent": 1000000,
+  "vid": 1155
+}

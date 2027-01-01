@@ -1,0 +1,62 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "osdConfig"
+pgn = 501
+version = 13
+registry_order = 51
+c_type = "osdConfig_t"
+length = 1
+element_size = 124
+total_size = 124
+reset = "function"
+reset_fn = "pgResetFn_osdConfig"
+fields = [
+  { offset = 0, name = "cap_alarm", type = "u16" },
+  { offset = 2, name = "alt_alarm", type = "u16" },
+  { offset = 4, name = "rssi_alarm", type = "u8" },
+  { offset = 5, name = "units", type = "u8" },
+  { offset = 6, name = "timers", type = "u16", dim = [2] },
+  { offset = 12, name = "enabledWarnings", type = "u32" },
+  { offset = 16, name = "ahMaxPitch", type = "u8" },
+  { offset = 17, name = "ahMaxRoll", type = "u8" },
+  { offset = 20, name = "enabled_stats", type = "u32" },
+  { offset = 24, name = "esc_temp_alarm", type = "u8" },
+  { offset = 26, name = "esc_rpm_alarm", type = "i16" },
+  { offset = 28, name = "esc_current_alarm", type = "i16" },
+  { offset = 30, name = "core_temp_alarm", type = "u8" },
+  { offset = 31, name = "ahInvert", type = "u8" },
+  { offset = 32, name = "osdProfileIndex", type = "u8" },
+  { offset = 33, name = "overlay_radio_mode", type = "u8" },
+  { offset = 34, name = "profile", type = "u8", dim = [3, 17] },
+  { offset = 86, name = "link_quality_alarm", type = "u16" },
+  { offset = 88, name = "rssi_dbm_alarm", type = "i16" },
+  { offset = 90, name = "rsnr_alarm", type = "i16" },
+  { offset = 92, name = "gps_sats_show_pdop", type = "u8" },
+  { offset = 93, name = "rcChannels", type = "i8", dim = [4] },
+  { offset = 97, name = "displayPortDevice", type = "u8" },
+  { offset = 98, name = "distance_alarm", type = "u16" },
+  { offset = 100, name = "logo_on_arming", type = "u8" },
+  { offset = 101, name = "logo_on_arming_duration", type = "u8" },
+  { offset = 102, name = "camera_frame_width", type = "u8" },
+  { offset = 103, name = "camera_frame_height", type = "u8" },
+  { offset = 104, name = "framerate_hz", type = "u16" },
+  { offset = 106, name = "cms_background_type", type = "u8" },
+  { offset = 107, name = "stat_show_cell_value", type = "u8" },
+  { offset = 108, name = "osd_craftname_msgs", type = "u8" },
+  { offset = 109, name = "aux_channel", type = "u8" },
+  { offset = 110, name = "aux_scale", type = "u16" },
+  { offset = 112, name = "aux_symbol", type = "u8" },
+  { offset = 113, name = "canvas_cols", type = "u8" },
+  { offset = 114, name = "canvas_rows", type = "u8" },
+  { offset = 115, name = "osd_use_quick_menu", type = "u8" },
+  { offset = 116, name = "osd_show_spec_prearm", type = "u8" },
+  { offset = 117, name = "arming_logo", type = "u8", enum = "displayPortSeverity_e" },
+  { offset = 118, name = "osd_uart", type = "i8" },
+  { offset = 119, name = "osd_custom_text_uart", type = "i8" },
+  { offset = 120, name = "osd_custom_text_baud", type = "u8" },
+]
+[enums.displayPortSeverity_e]
+DISPLAYPORT_SEVERITY_NORMAL = 0
+DISPLAYPORT_SEVERITY_INFO = 1
+DISPLAYPORT_SEVERITY_WARNING = 2
+DISPLAYPORT_SEVERITY_CRITICAL = 3
+DISPLAYPORT_SEVERITY_COUNT = 4

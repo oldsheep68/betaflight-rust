@@ -1,0 +1,19 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "rxExpressLrsSpiConfig"
+pgn = 555
+version = 0
+registry_order = 77
+c_type = "rxExpressLrsSpiConfig_t"
+length = 1
+element_size = 11
+total_size = 11
+reset = "template"
+reset_bytes = "00000000000000000000ff"
+fields = [
+  { offset = 0, name = "resetIoTag", type = "u8" },
+  { offset = 1, name = "busyIoTag", type = "u8" },
+  { offset = 2, name = "UID", type = "u8", dim = [6] },
+  { offset = 8, name = "domain", type = "u8" },
+  { offset = 9, name = "rateIndex", type = "u8" },
+  { offset = 10, name = "modelId", type = "u8" },
+]

@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "pinioBoxConfig"
+pgn = 530
+version = 1
+registry_order = 70
+c_type = "pinioBoxConfig_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "function"
+reset_fn = "pgResetFn_pinioBoxConfig"
+fields = [
+  { offset = 0, name = "permanentId", type = "u8", dim = [4] },
+]

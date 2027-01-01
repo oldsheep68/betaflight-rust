@@ -1,0 +1,18 @@
+{
+  "board": "STM32F411",
+  "command": "ident",
+  "count": 0,
+  "date": "2026-12-28T20:22:59.478937+00:00",
+  "deviations": [],
+  "firmware": "c",
+  "passed": true,
+  "raw": {
+    "1": "000131",
+    "160": "000000000000000000000000",
+    "2": "4254464c",
+    "3": "1a0c0209323032362e31322e32",
+    "4": "46343131000000410953544d3332463431310d424c41434b50494c4c4634313104435553540000000000000000000000000000000000000000000000000000000000000000fe00e803010000000000",
+    "cli": "\nEntering CLI Mode, type 'exit' to reboot, or 'help'\n\n# version\n# Betaflight / STM32F411 (F411) 2026.12.2 Dec 28 2026 / 16:01:39 (f2dcc029b) MSP API: 1.49\n# config reset: EMPTY\n# board: manufacturer_id: CUST, board_name: BLACKPILLF411\n\n# get failsafe_delay\nfailsafe_delay = 15\nAllowed range: 1 - 200\n\n# get failsafe_landing_time\nfailsafe_landing_time = 60\nAllowed range: 0 - 250\n\n# get failsafe_throttle\nfailsafe_throttle = 1000\nAllowed range: 750 - 2250\n\nfailsafe_throttle_low_delay = 100\nAllowed range: 0 - 300\n\n# get failsafe_switch_mode\nfailsafe_switch_mode = STAGE1\nAllowed values: STAGE1, KILL, STAGE2\n\n# get failsafe_throttle_low_delay\nfailsafe_throttle_low_delay = 100\nAllowed range: 0 - 300\n\n# get failsafe_procedure\nfailsafe_procedure = DROP\nAllowed values: AUTO-LAND, DROP, GPS-RESCUE\n\n# get failsafe_recovery_delay\nfailsafe_recovery_delay = 5\nAllowed range: 1 - 200\n\n# get imu_dcm_kp\nimu_dcm_kp = 2500\nAllowed range: 0 - 32000\n\n# get imu_dcm_ki\nimu_dcm_ki = 0\nAllowed range: 0 - 32000\n\n# get small_angle\nsmall_angle = 25\nAllowed range: 0 - 180\n\n# get imu_process_denom\nimu_process_denom = 2\nAllowed range: 1 - 4\n\n# get deadband\n3d_deadband_low = 1406\nAllowed range: 750 - 1500\n\n3d_deadband_high = 1514\nAllowed range: 1500 - 2250\n\n3d_deadband_throttle = 50\nAllowed range: 1 - 100\n\ndeadband = 0\nAllowed range: 0 - 32\n\nyaw_deadband = 0\nAllowed range: 0 - 100\n\n# get yaw_deadband\nyaw_deadband = 0\nAllowed range: 0 - 100\n\n# get auto_disarm_delay\nauto_disarm_delay = 5\nAllowed range: 0 - 60\n\n# get 3d_deadband_low\n3d_deadband_low = 1406\nAllowed range: 750 - 1500\n\n# get 3d_deadband_high\n3d_deadband_high = 1514\nAllowed range: 1500 - 2250\n\n# get 3d_neutral\n3d_neutral = 1460\nAllowed range: 750 - 2250\n\n# get 3d_limit_low\n3d_limit_low = 1000\nAllowed range: 750 - 1500\n\n# get 3d_limit_high\n3d_limit_high = 2000\nAllowed range: 1500 - 2250\n\n# get stats_total_flights\nstats_total_flights = 0\nAllowed range: 0 - 4294967295\n\n# "
+  },
+  "target": "fcport.find"
+}

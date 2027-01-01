@@ -1,0 +1,12 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 523
+pg = "rxCc2500SpiConfig"
+values = [
+  { index = 598, name = "frsky_spi_autobind", type = "u8", section = "master", mode = "lookup", offset = 0, field = "autoBind", table = 0 },
+  { index = 599, name = "frsky_spi_tx_id", type = "u8", section = "master", mode = "array", offset = 1, field = "bindTxId", length = 3 },
+  { index = 600, name = "frsky_spi_offset", type = "i8", section = "master", mode = "direct", offset = 4, field = "bindOffset", min = -127, max = 127 },
+  { index = 601, name = "frsky_spi_bind_hop_data", type = "u8", section = "master", mode = "array", offset = 5, field = "bindHopData", length = 50 },
+  { index = 602, name = "frsky_x_rx_num", type = "u8", section = "master", mode = "direct", offset = 55, field = "rxNum", min = 0, max = 255 },
+  { index = 603, name = "frsky_spi_a1_source", type = "u8", section = "master", mode = "lookup", offset = 56, field = "a1Source", table = 34 },
+  { index = 604, name = "cc2500_spi_chip_detect", type = "u8", section = "hardware", mode = "lookup", offset = 57, field = "chipDetectEnabled", table = 0 },
+]

@@ -1,0 +1,35 @@
+mcu_id
+mcu_id 000000000000000000000000
+
+# 
+version
+# Betaflight / STM32F405 (S405) 4.5.1 Dec 20 2024 / 20:59:36 (77d01ba3b) MSP API: 1.46
+# config rev: 16ac022
+# board: manufacturer_id: JHEF, board_name: JHEF405PRO
+
+# 
+status
+MCU F40X Clock=168MHz (PLLP-HSE), Vref=3.29V, Core temp=47degC
+Stack size: 2048, Stack address: 0x1000fff0
+Configuration: CONFIGURED, size: 3817, max available: 16384
+Devices detected: SPI:1, I2C:1
+Gyros detected: gyro 1 locked
+GYRO=ICM42688P, ACC=ICM42688P, BARO=DPS310
+OSD: MAX7456 (30 x 13)
+BUILD KEY: 17fd1eb219e19675de9d511545939f2c (4.5.1)
+System Uptime: 10 seconds
+CPU:43%, cycle time: 124, GYRO rate: 8064, RX rate: 15, System rate: 9
+Voltage: 1 * 0.01V (0S battery - NOT PRESENT)
+I2C Errors: 0
+FLASH: JEDEC ID=0x00ef4017 8M
+GPS: NOT ENABLED
+Arming disable flags: RXLOSS CLI DSHOT_TELEM NO_ACC_CAL
+
+# 
+flash_info
+Flash sectors=128, sectorSize=65536, pagesPerSector=256, pageSize=256, totalSize=8388608 JEDEC ID=0x00ef4017
+Partitions:
+  0: FLASHFS   0 127
+FlashFS size=8388608, usedSize=0
+
+# 

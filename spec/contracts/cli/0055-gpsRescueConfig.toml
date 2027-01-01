@@ -1,0 +1,16 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 55
+pg = "gpsRescueConfig"
+values = [
+  { index = 236, name = "gps_rescue_min_start_dist", type = "u16", section = "master", mode = "direct", offset = 0, field = "minStartDistM", min = 5, max = 30 },
+  { index = 237, name = "gps_rescue_alt_mode", type = "u8", section = "master", mode = "lookup", offset = 2, field = "altitudeMode", table = 11 },
+  { index = 238, name = "gps_rescue_initial_climb", type = "u16", section = "master", mode = "direct", offset = 4, field = "initialClimbM", min = 0, max = 100 },
+  { index = 239, name = "gps_rescue_ascend_rate", type = "u16", section = "master", mode = "direct", offset = 6, field = "ascendRate", min = 50, max = 2500 },
+  { index = 240, name = "gps_rescue_return_alt", type = "u16", section = "master", mode = "direct", offset = 8, field = "returnAltitudeM", min = 5, max = 1000 },
+  { index = 241, name = "gps_rescue_ground_speed", type = "u16", section = "master", mode = "direct", offset = 10, field = "groundSpeedCmS", min = 200, max = 3000 },
+  { index = 242, name = "gps_rescue_descent_dist", type = "u16", section = "master", mode = "direct", offset = 12, field = "descentDistanceM", min = 5, max = 500 },
+  { index = 243, name = "gps_rescue_descend_rate", type = "u16", section = "master", mode = "direct", offset = 14, field = "descendRate", min = 25, max = 500 },
+  { index = 244, name = "gps_rescue_sanity_checks", type = "u8", section = "master", mode = "lookup", offset = 16, field = "sanityChecks", table = 10 },
+  { index = 245, name = "gps_rescue_min_sats", type = "u8", section = "master", mode = "direct", offset = 17, field = "minSats", min = 5, max = 50 },
+  { index = 246, name = "gps_rescue_allow_arming_without_fix", type = "u8", section = "master", mode = "lookup", offset = 18, field = "allowArmingWithoutFix", table = 0 },
+]

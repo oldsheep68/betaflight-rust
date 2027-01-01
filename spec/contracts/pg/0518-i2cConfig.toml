@@ -1,0 +1,17 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "i2cConfig"
+pgn = 518
+version = 1
+registry_order = 56
+c_type = "i2cConfig_t"
+length = 3
+element_size = 6
+total_size = 18
+reset = "function"
+reset_fn = "pgResetFn_i2cConfig"
+fields = [
+  { offset = 0, name = "ioTagScl", type = "u8" },
+  { offset = 1, name = "ioTagSda", type = "u8" },
+  { offset = 2, name = "pullUp", type = "bool" },
+  { offset = 4, name = "clockSpeed", type = "u16" },
+]

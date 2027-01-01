@@ -1,0 +1,20 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "blackboxConfig"
+pgn = 5
+version = 4
+registry_order = 0
+c_type = "blackboxConfig_t"
+length = 1
+element_size = 12
+total_size = 12
+reset = "template"
+reset_bytes = "0000000002000000ff050000"
+fields = [
+  { offset = 0, name = "fields_disabled_mask", type = "u32" },
+  { offset = 4, name = "sample_rate", type = "u8" },
+  { offset = 5, name = "device", type = "u8" },
+  { offset = 6, name = "mode", type = "u8" },
+  { offset = 7, name = "high_resolution", type = "u8" },
+  { offset = 8, name = "blackbox_uart", type = "i8" },
+  { offset = 9, name = "blackbox_baud", type = "u8" },
+]

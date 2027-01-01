@@ -1,0 +1,17 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "posHoldConfig"
+pgn = 61
+version = 2
+registry_order = 47
+c_type = "posHoldConfig_t"
+length = 1
+element_size = 6
+total_size = 6
+reset = "template"
+reset_bytes = "05001e009001"
+fields = [
+  { offset = 0, name = "deadband", type = "u8" },
+  { offset = 1, name = "positionSource", type = "u8" },
+  { offset = 2, name = "opticalflowQualityMin", type = "u8" },
+  { offset = 4, name = "opticalflowMaxRange", type = "u16" },
+]

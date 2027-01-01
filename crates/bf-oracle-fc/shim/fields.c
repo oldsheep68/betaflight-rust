@@ -1,0 +1,312 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Einzelne Felder der C-Strukturen unter ihrem Namen, siehe Fc::field. Kein portierter Code.
+#include <string.h>
+
+#include "platform.h"
+
+#include "common/filter.h"
+#include "flight/imu.h"
+#include "flight/mixer.h"
+#include "flight/mixer_init.h"
+#include "flight/pid.h"
+#include "sensors/acceleration.h"
+#include "rx/rx.h"
+#include "sensors/gyro.h"
+
+#define F(x) { #x, &x, _Generic((x), float: 0, bool: 1, uint8_t: 1, int8_t: 2, uint16_t: 3, int16_t: 4, uint32_t: 5, int32_t: 6, default: 1) }
+static const struct {
+    const char *name;
+    void *addr;
+    int type;
+} bf_fields[] = {
+    F(pidRuntime.dT),
+    F(pidRuntime.pidFrequency),
+    F(pidRuntime.pidStabilisationEnabled),
+    F(pidRuntime.antiGravityEnabled),
+    F(pidRuntime.antiGravityLpf.k),
+    F(pidRuntime.antiGravityOsdCutoff),
+    F(pidRuntime.antiGravityThrottleD),
+    F(pidRuntime.itermAccelerator),
+    F(pidRuntime.antiGravityGain),
+    F(pidRuntime.antiGravityPGain),
+    F(pidRuntime.angleGain),
+    F(pidRuntime.angleFeedforwardGain),
+    F(pidRuntime.horizonGain),
+    F(pidRuntime.horizonLimitSticks),
+    F(pidRuntime.horizonLimitSticksInv),
+    F(pidRuntime.horizonLimitDegrees),
+    F(pidRuntime.horizonLimitDegreesInv),
+    F(pidRuntime.horizonIgnoreSticks),
+    F(pidRuntime.inCrashRecoveryMode),
+    F(pidRuntime.crashDetectedAtUs),
+    F(pidRuntime.crashTimeLimitUs),
+    F(pidRuntime.crashTimeDelayUs),
+    F(pidRuntime.crashRecoveryAngleDeciDegrees),
+    F(pidRuntime.crashRecoveryRate),
+    F(pidRuntime.crashGyroThreshold),
+    F(pidRuntime.crashDtermThreshold),
+    F(pidRuntime.crashSetpointThreshold),
+    F(pidRuntime.crashLimitYaw),
+    F(pidRuntime.itermLimit),
+    F(pidRuntime.itermLimitYaw),
+    F(pidRuntime.itermRotation),
+    F(pidRuntime.zeroThrottleItermReset),
+    F(pidRuntime.levelRaceMode),
+    F(pidRuntime.tpaFactor),
+    F(pidRuntime.tpaBreakpoint),
+    F(pidRuntime.tpaMultiplier),
+    F(pidRuntime.tpaLowBreakpoint),
+    F(pidRuntime.tpaLowMultiplier),
+    F(pidRuntime.tpaLowAlways),
+    F(pidRuntime.useEzDisarm),
+    F(pidRuntime.landingDisarmThreshold),
+    F(pidRuntime.itermRelax),
+    F(pidRuntime.itermRelaxType),
+    F(pidRuntime.itermRelaxCutoff),
+    F(pidRuntime.dMaxGyroGain),
+    F(pidRuntime.dMaxSetpointGain),
+    F(pidRuntime.dynLpfFilter),
+    F(pidRuntime.dynLpfMin),
+    F(pidRuntime.dynLpfMax),
+    F(pidRuntime.dynLpfCurveExpo),
+    F(pidRuntime.launchControlMode),
+    F(pidRuntime.launchControlAngleLimit),
+    F(pidRuntime.launchControlKi),
+    F(pidRuntime.thrustLinearization),
+    F(pidRuntime.feedforwardAveraging),
+    F(pidRuntime.feedforwardSmoothFactor),
+    F(pidRuntime.feedforwardJitterFactor),
+    F(pidRuntime.feedforwardJitterFactorInv),
+    F(pidRuntime.feedforwardBoostFactor),
+    F(pidRuntime.feedforwardTransition),
+    F(pidRuntime.feedforwardTransitionInv),
+    F(pidRuntime.feedforwardMaxRateLimit),
+    F(pidRuntime.feedforwardYawHoldGain),
+    F(pidRuntime.feedforwardYawHoldTime),
+    F(pidRuntime.feedforwardInterpolate),
+    F(pidRuntime.horizonSmoothingPt1.k),
+    F(pidRuntime.horizonDelayMs),
+    F(pidRuntime.angleYawSetpoint),
+    F(pidRuntime.angleEarthRef),
+    F(pidRuntime.ptermYawLowpass.k),
+    F(pidRuntime.previousPidSetpoint[0]),
+    F(pidRuntime.maxVelocity[0]),
+    F(pidRuntime.dMaxPercent[0]),
+    F(pidRuntime.axisInAngleMode[0]),
+    F(pidRuntime.windupLpf[0].k),
+    F(pidRuntime.dMaxRange[0].k),
+    F(pidRuntime.dMaxLowpass[0].k),
+    F(pidRuntime.pidCoefficient[0].Kp),
+    F(pidRuntime.pidCoefficient[0].Ki),
+    F(pidRuntime.pidCoefficient[0].Kd),
+    F(pidRuntime.pidCoefficient[0].Kf),
+    F(pidRuntime.dtermLowpass[0].pt1Filter.k),
+    F(pidRuntime.dtermLowpass2[0].pt1Filter.k),
+    F(pidRuntime.previousPidSetpoint[1]),
+    F(pidRuntime.maxVelocity[1]),
+    F(pidRuntime.dMaxPercent[1]),
+    F(pidRuntime.axisInAngleMode[1]),
+    F(pidRuntime.windupLpf[1].k),
+    F(pidRuntime.dMaxRange[1].k),
+    F(pidRuntime.dMaxLowpass[1].k),
+    F(pidRuntime.pidCoefficient[1].Kp),
+    F(pidRuntime.pidCoefficient[1].Ki),
+    F(pidRuntime.pidCoefficient[1].Kd),
+    F(pidRuntime.pidCoefficient[1].Kf),
+    F(pidRuntime.dtermLowpass[1].pt1Filter.k),
+    F(pidRuntime.dtermLowpass2[1].pt1Filter.k),
+    F(pidRuntime.previousPidSetpoint[2]),
+    F(pidRuntime.maxVelocity[2]),
+    F(pidRuntime.dMaxPercent[2]),
+    F(pidRuntime.axisInAngleMode[2]),
+    F(pidRuntime.windupLpf[2].k),
+    F(pidRuntime.dMaxRange[2].k),
+    F(pidRuntime.dMaxLowpass[2].k),
+    F(pidRuntime.pidCoefficient[2].Kp),
+    F(pidRuntime.pidCoefficient[2].Ki),
+    F(pidRuntime.pidCoefficient[2].Kd),
+    F(pidRuntime.pidCoefficient[2].Kf),
+    F(pidRuntime.dtermLowpass[2].pt1Filter.k),
+    F(pidRuntime.dtermLowpass2[2].pt1Filter.k),
+    F(pidRuntime.angleTarget[0]),
+    F(pidRuntime.attitudeFilter[0].k),
+    F(pidRuntime.angleFeedforwardPt3[0].k),
+    F(pidRuntime.angleTarget[1]),
+    F(pidRuntime.attitudeFilter[1].k),
+    F(pidRuntime.angleFeedforwardPt3[1].k),
+    F(gyro.sampleLooptime),
+    F(acc.dev.acc_1G),
+    F(mixerRuntime.motorCount),
+    F(mixerRuntime.feature3dEnabled),
+    F(mixerRuntime.motorOutputLow),
+    F(mixerRuntime.motorOutputHigh),
+    F(mixerRuntime.disarmMotorOutput),
+    F(mixerRuntime.deadbandMotor3dHigh),
+    F(mixerRuntime.deadbandMotor3dLow),
+    F(mixerRuntime.dynIdleMaxIncrease),
+    F(mixerRuntime.dynIdleStartIncrease),
+    F(mixerRuntime.dynIdleMinRps),
+    F(mixerRuntime.dynIdlePGain),
+    F(mixerRuntime.prevMinRps),
+    F(mixerRuntime.dynIdleIGain),
+    F(mixerRuntime.dynIdleDGain),
+    F(mixerRuntime.dynIdleI),
+    F(mixerRuntime.minRpsDelayK),
+    F(mixerRuntime.vbatSagCompensationFactor),
+    F(mixerRuntime.vbatFull),
+    F(mixerRuntime.vbatRangeToCompensate),
+    F(mixerRuntime.rpmLimiterRpmLimit),
+    F(mixerRuntime.rpmLimiterThrottleScale),
+    F(mixerRuntime.rpmLimiterInitialThrottleScale),
+    F(mixerRuntime.rpmLimiterPGain),
+    F(mixerRuntime.rpmLimiterIGain),
+    F(mixerRuntime.rpmLimiterDGain),
+    F(mixerRuntime.rpmLimiterI),
+    F(mixerRuntime.rpmLimiterAverageRpmFilter.k),
+    F(mixerRuntime.rpmLimiterThrottleScaleOffsetFilter.k),
+    F(mixerRuntime.ezLandingThreshold),
+    F(mixerRuntime.ezLandingLimit),
+    F(mixerRuntime.ezLandingSpeed),
+    F(mixerRuntime.currentMixer[0].throttle),
+    F(mixerRuntime.currentMixer[0].roll),
+    F(mixerRuntime.currentMixer[0].pitch),
+    F(mixerRuntime.currentMixer[0].yaw),
+    F(mixerRuntime.launchControlMixer[0].throttle),
+    F(mixerRuntime.launchControlMixer[0].roll),
+    F(mixerRuntime.launchControlMixer[0].pitch),
+    F(mixerRuntime.launchControlMixer[0].yaw),
+    F(mixerRuntime.currentMixer[1].throttle),
+    F(mixerRuntime.currentMixer[1].roll),
+    F(mixerRuntime.currentMixer[1].pitch),
+    F(mixerRuntime.currentMixer[1].yaw),
+    F(mixerRuntime.launchControlMixer[1].throttle),
+    F(mixerRuntime.launchControlMixer[1].roll),
+    F(mixerRuntime.launchControlMixer[1].pitch),
+    F(mixerRuntime.launchControlMixer[1].yaw),
+    F(mixerRuntime.currentMixer[2].throttle),
+    F(mixerRuntime.currentMixer[2].roll),
+    F(mixerRuntime.currentMixer[2].pitch),
+    F(mixerRuntime.currentMixer[2].yaw),
+    F(mixerRuntime.launchControlMixer[2].throttle),
+    F(mixerRuntime.launchControlMixer[2].roll),
+    F(mixerRuntime.launchControlMixer[2].pitch),
+    F(mixerRuntime.launchControlMixer[2].yaw),
+    F(mixerRuntime.currentMixer[3].throttle),
+    F(mixerRuntime.currentMixer[3].roll),
+    F(mixerRuntime.currentMixer[3].pitch),
+    F(mixerRuntime.currentMixer[3].yaw),
+    F(mixerRuntime.launchControlMixer[3].throttle),
+    F(mixerRuntime.launchControlMixer[3].roll),
+    F(mixerRuntime.launchControlMixer[3].pitch),
+    F(mixerRuntime.launchControlMixer[3].yaw),
+    F(mixerRuntime.currentMixer[4].throttle),
+    F(mixerRuntime.currentMixer[4].roll),
+    F(mixerRuntime.currentMixer[4].pitch),
+    F(mixerRuntime.currentMixer[4].yaw),
+    F(mixerRuntime.launchControlMixer[4].throttle),
+    F(mixerRuntime.launchControlMixer[4].roll),
+    F(mixerRuntime.launchControlMixer[4].pitch),
+    F(mixerRuntime.launchControlMixer[4].yaw),
+    F(mixerRuntime.currentMixer[5].throttle),
+    F(mixerRuntime.currentMixer[5].roll),
+    F(mixerRuntime.currentMixer[5].pitch),
+    F(mixerRuntime.currentMixer[5].yaw),
+    F(mixerRuntime.launchControlMixer[5].throttle),
+    F(mixerRuntime.launchControlMixer[5].roll),
+    F(mixerRuntime.launchControlMixer[5].pitch),
+    F(mixerRuntime.launchControlMixer[5].yaw),
+    F(mixerRuntime.currentMixer[6].throttle),
+    F(mixerRuntime.currentMixer[6].roll),
+    F(mixerRuntime.currentMixer[6].pitch),
+    F(mixerRuntime.currentMixer[6].yaw),
+    F(mixerRuntime.launchControlMixer[6].throttle),
+    F(mixerRuntime.launchControlMixer[6].roll),
+    F(mixerRuntime.launchControlMixer[6].pitch),
+    F(mixerRuntime.launchControlMixer[6].yaw),
+    F(mixerRuntime.currentMixer[7].throttle),
+    F(mixerRuntime.currentMixer[7].roll),
+    F(mixerRuntime.currentMixer[7].pitch),
+    F(mixerRuntime.currentMixer[7].yaw),
+    F(mixerRuntime.launchControlMixer[7].throttle),
+    F(mixerRuntime.launchControlMixer[7].roll),
+    F(mixerRuntime.launchControlMixer[7].pitch),
+    F(mixerRuntime.launchControlMixer[7].yaw),
+    F(gyro.gyroADCf[0]),
+    F(gyro.gyroADCf[1]),
+    F(gyro.gyroADCf[2]),
+    F(gyro.targetLooptime),
+    F(gyro.sampleRateHz),
+    F(rxRuntimeState.channelCount),
+    F(acc.accADC.v[0]),
+    F(acc.accADC.v[1]),
+    F(acc.accADC.v[2]),
+    F(acc.accMagnitude),
+    F(acc.jerkMagnitude),
+    F(acc.isAccelUpdatedAtLeastOnce),
+    F(pidData[0].P),
+    F(pidData[0].I),
+    F(pidData[0].D),
+    F(pidData[0].F),
+    F(pidData[0].S),
+    F(pidData[0].Sum),
+    F(pidData[1].P),
+    F(pidData[1].I),
+    F(pidData[1].D),
+    F(pidData[1].F),
+    F(pidData[1].S),
+    F(pidData[1].Sum),
+    F(pidData[2].P),
+    F(pidData[2].I),
+    F(pidData[2].D),
+    F(pidData[2].F),
+    F(pidData[2].S),
+    F(pidData[2].Sum),
+    F(rMat.m[0][0]),
+    F(rMat.m[0][1]),
+    F(rMat.m[0][2]),
+    F(rMat.m[1][0]),
+    F(rMat.m[1][1]),
+    F(rMat.m[1][2]),
+    F(rMat.m[2][0]),
+    F(rMat.m[2][1]),
+    F(rMat.m[2][2]),
+};
+
+static int bf_field_find(const char *name)
+{
+    for (unsigned i = 0; i < sizeof(bf_fields) / sizeof(bf_fields[0]); i++) {
+        if (!strcmp(name, bf_fields[i].name)) return i;
+    }
+    return -1;
+}
+
+#define ACCESS(T, stmt) { T *p = bf_fields[i].addr; stmt; break; }
+#define EACH(stmt)                      \
+    switch (bf_fields[i].type) {        \
+    case 0: ACCESS(float, stmt)         \
+    case 1: ACCESS(uint8_t, stmt)       \
+    case 2: ACCESS(int8_t, stmt)        \
+    case 3: ACCESS(uint16_t, stmt)      \
+    case 4: ACCESS(int16_t, stmt)       \
+    case 5: ACCESS(uint32_t, stmt)      \
+    case 6: ACCESS(int32_t, stmt)       \
+    }
+
+bool bf_field_get(const char *name, double *out)
+{
+    const int i = bf_field_find(name);
+    if (i < 0) return false;
+    EACH(*out = *p)
+    return true;
+}
+bool bf_field_set(const char *name, double value)
+{
+    const int i = bf_field_find(name);
+    if (i < 0) return false;
+    EACH(*p = value)
+    return true;
+}
+const char *bf_field_name(uint32_t i)
+{
+    return i < sizeof(bf_fields) / sizeof(bf_fields[0]) ? bf_fields[i].name : NULL;
+}

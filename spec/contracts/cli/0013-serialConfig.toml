@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 13
+pg = "serialConfig"
+values = [
+  { index = 210, name = "reboot_character", type = "u8", section = "master", mode = "direct", offset = 2, field = "reboot_character", min = 48, max = 126 },
+  { index = 211, name = "serial_update_rate_hz", type = "u16", section = "master", mode = "direct", offset = 0, field = "serial_update_rate_hz", min = 100, max = 2000 },
+]

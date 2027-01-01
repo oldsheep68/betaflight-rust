@@ -1,0 +1,599 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "name": "UART1",
+   "ok": true,
+   "soll": "12x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "12x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "UART2",
+   "ok": true,
+   "soll": "12x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "12x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "UART3",
+   "ok": true,
+   "soll": "12x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "12x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "UART4",
+   "ok": true,
+   "soll": "12x 4688 Bytes fehlerfrei, <= 5 Promille",
+   "ist": "12x, schlechtester {'bytes': 4688, 'missing': 0, 'wrong': 0, 'lost': 0, 'off_permille': 0}"
+  },
+  {
+   "name": "UART5",
+   "ok": true,
+   "soll": "nicht vorhanden",
+   "ist": "None"
+  },
+  {
+   "name": "UART6",
+   "ok": true,
+   "soll": "nicht vorhanden",
+   "ist": "None"
+  },
+  {
+   "name": "Gyro verloren",
+   "ok": true,
+   "soll": "0",
+   "ist": "0"
+  }
+ ],
+ "results": [
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  },
+  {
+   "1": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "2": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "3": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "4": {
+    "bytes": 4688,
+    "missing": 0,
+    "wrong": 0,
+    "lost": 0,
+    "off_permille": 0
+   },
+   "5": null,
+   "6": null
+  }
+ ],
+ "gyro": [
+  [
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1334797,
+    "done": 1330781,
+    "aborted": 0,
+    "frames": 1241851,
+    "min_us": 101,
+    "max_us": 148,
+    "dma_us": 34,
+    "gyro": "7,-6,17",
+    "acc": "1466,-1041,-1028",
+    "temp": "44",
+    "mid": 471337.15162246197,
+    "duration": 0.050337176013272256
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1335183,
+    "done": 1331167,
+    "aborted": 0,
+    "frames": 1242196,
+    "min_us": 101,
+    "max_us": 148,
+    "dma_us": 34,
+    "gyro": "8,-5,17",
+    "acc": "1463,-1039,-1032",
+    "temp": "44",
+    "mid": 471337.202008676,
+    "duration": 0.05043052200926468
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1335697,
+    "done": 1331681,
+    "aborted": 0,
+    "frames": 1242669,
+    "min_us": 99,
+    "max_us": 150,
+    "dma_us": 34,
+    "gyro": "10,-3,17",
+    "acc": "1461,-1041,-1027",
+    "temp": "44",
+    "mid": 471337.252405675,
+    "duration": 0.05036113201640546
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1336082,
+    "done": 1332066,
+    "aborted": 0,
+    "frames": 1243014,
+    "min_us": 99,
+    "max_us": 150,
+    "dma_us": 34,
+    "gyro": "9,-2,16",
+    "acc": "1466,-1039,-1031",
+    "temp": "44",
+    "mid": 471337.30274349346,
+    "duration": 0.05031207896536216
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1336339,
+    "done": 1332323,
+    "aborted": 0,
+    "frames": 1243230,
+    "min_us": 99,
+    "max_us": 150,
+    "dma_us": 34,
+    "gyro": "9,-3,18",
+    "acc": "1465,-1043,-1031",
+    "temp": "45",
+    "mid": 471337.3530547115,
+    "duration": 0.050306788994930685
+   }
+  ],
+  [
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1426709,
+    "done": 1422693,
+    "aborted": 0,
+    "frames": 1246762,
+    "min_us": 99,
+    "max_us": 150,
+    "dma_us": 34,
+    "gyro": "9,-4,17",
+    "acc": "1463,-1038,-1032",
+    "temp": "44",
+    "mid": 471348.539939557,
+    "duration": 0.050373653997667134
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1427223,
+    "done": 1423207,
+    "aborted": 0,
+    "frames": 1247234,
+    "min_us": 99,
+    "max_us": 150,
+    "dma_us": 34,
+    "gyro": "9,-4,18",
+    "acc": "1463,-1043,-1030",
+    "temp": "44",
+    "mid": 471348.590392616,
+    "duration": 0.05052831600187346
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1427480,
+    "done": 1423464,
+    "aborted": 0,
+    "frames": 1247450,
+    "min_us": 99,
+    "max_us": 150,
+    "dma_us": 34,
+    "gyro": "8,-4,17",
+    "acc": "1461,-1043,-1036",
+    "temp": "44",
+    "mid": 471348.6410031355,
+    "duration": 0.05068981897784397
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1427866,
+    "done": 1423850,
+    "aborted": 0,
+    "frames": 1247794,
+    "min_us": 99,
+    "max_us": 150,
+    "dma_us": 34,
+    "gyro": "9,-3,17",
+    "acc": "1466,-1043,-1032",
+    "temp": "44",
+    "mid": 471348.6914952535,
+    "duration": 0.05029102897970006
+   },
+   {
+    "sensor": "ICM42688P",
+    "mode": "INT_DMA",
+    "exti": 1428380,
+    "done": 1424364,
+    "aborted": 0,
+    "frames": 1248267,
+    "min_us": 99,
+    "max_us": 150,
+    "dma_us": 34,
+    "gyro": "9,-3,18",
+    "acc": "1462,-1043,-1033",
+    "temp": "44",
+    "mid": 471348.741800459,
+    "duration": 0.05031655798666179
+   }
+  ]
+ ]
+}

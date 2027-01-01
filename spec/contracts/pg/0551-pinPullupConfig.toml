@@ -1,0 +1,14 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "pinPullupConfig"
+pgn = 551
+version = 0
+registry_order = 60
+c_type = "pinPullUpDownConfig_t"
+length = 4
+element_size = 1
+total_size = 4
+reset = "function"
+reset_fn = "pgResetFn_pinPullupConfig"
+fields = [
+  { offset = 0, name = "ioTag", type = "u8" },
+]

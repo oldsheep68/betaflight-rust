@@ -1,0 +1,18 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "boardConfig"
+pgn = 538
+version = 0
+registry_order = 65
+c_type = "boardConfig_t"
+length = 1
+element_size = 60
+total_size = 60
+reset = "function"
+reset_fn = "pgResetFn_boardConfig"
+fields = [
+  { offset = 0, name = "signature", type = "u8", dim = [32] },
+  { offset = 32, name = "manufacturerId", type = "u8", dim = [5] },
+  { offset = 37, name = "boardName", type = "u8", dim = [21] },
+  { offset = 58, name = "boardInformationSet", type = "u8" },
+  { offset = 59, name = "signatureSet", type = "u8" },
+]

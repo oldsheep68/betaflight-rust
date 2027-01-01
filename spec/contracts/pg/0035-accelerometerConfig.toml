@@ -1,0 +1,24 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "accelerometerConfig"
+pgn = 35
+version = 2
+registry_order = 25
+c_type = "accelerometerConfig_t"
+length = 1
+element_size = 16
+total_size = 16
+reset = "function"
+reset_fn = "pgResetFn_accelerometerConfig"
+fields = [
+  { offset = 0, name = "acc_lpf_hz", type = "u16" },
+  { offset = 2, name = "acc_hardware", type = "u8" },
+  { offset = 3, name = "acc_high_fsr", type = "bool" },
+  { offset = 4, name = "accZero.raw", type = "i16", dim = [4] },
+  { offset = 4, name = "accZero.values.roll", type = "i16" },
+  { offset = 6, name = "accZero.values.pitch", type = "i16" },
+  { offset = 8, name = "accZero.values.yaw", type = "i16" },
+  { offset = 10, name = "accZero.values.calibrationCompleted", type = "i16" },
+  { offset = 12, name = "accelerometerTrims.raw", type = "i16", dim = [2] },
+  { offset = 12, name = "accelerometerTrims.values.roll", type = "i16" },
+  { offset = 14, name = "accelerometerTrims.values.pitch", type = "i16" },
+]

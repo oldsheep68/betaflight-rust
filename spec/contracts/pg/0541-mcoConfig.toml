@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "mcoConfig"
+pgn = 541
+version = 0
+registry_order = 31
+c_type = "mcoConfig_t"
+length = 2
+element_size = 3
+total_size = 6
+reset = "zero"
+fields = [
+  { offset = 0, name = "enabled", type = "u8" },
+  { offset = 1, name = "source", type = "u8" },
+  { offset = 2, name = "divider", type = "u8" },
+]

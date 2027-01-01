@@ -1,0 +1,11 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 544
+pg = "rpmFilterConfig"
+values = [
+  { index = 653, name = "rpm_filter_harmonics", type = "u8", section = "master", mode = "direct", offset = 0, field = "rpm_filter_harmonics", min = 0, max = 3 },
+  { index = 654, name = "rpm_filter_weights", type = "u8", section = "master", mode = "array", offset = 1, field = "rpm_filter_weights", length = 3 },
+  { index = 655, name = "rpm_filter_q", type = "u16", section = "master", mode = "direct", offset = 8, field = "rpm_filter_q", min = 250, max = 3000 },
+  { index = 656, name = "rpm_filter_min_hz", type = "u8", section = "master", mode = "direct", offset = 4, field = "rpm_filter_min_hz", min = 30, max = 200 },
+  { index = 657, name = "rpm_filter_fade_range_hz", type = "u16", section = "master", mode = "direct", offset = 6, field = "rpm_filter_fade_range_hz", min = 0, max = 1000 },
+  { index = 658, name = "rpm_filter_lpf_hz", type = "u16", section = "master", mode = "direct", offset = 10, field = "rpm_filter_lpf_hz", min = 100, max = 500 },
+]

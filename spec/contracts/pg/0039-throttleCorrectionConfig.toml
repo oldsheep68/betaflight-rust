@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "throttleCorrectionConfig"
+pgn = 39
+version = 0
+registry_order = 14
+c_type = "throttleCorrectionConfig_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "template"
+reset_bytes = "20030000"
+fields = [
+  { offset = 0, name = "throttle_correction_angle", type = "u16" },
+  { offset = 2, name = "throttle_correction_value", type = "u8" },
+]

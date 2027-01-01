@@ -1,0 +1,9 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 560
+pg = "opticalflowConfig"
+values = [
+  { index = 610, name = "opticalflow_hardware", type = "u8", section = "master", mode = "lookup", offset = 0, field = "opticalflow_hardware", table = 36 },
+  { index = 611, name = "opticalflow_uart", type = "i8", section = "master", mode = "identifier", offset = 5, field = "opticalflow_uart", identifier_kind = 0 },
+  { index = 612, name = "opticalflow_rotation", type = "i16", section = "master", mode = "direct", offset = 2, field = "rotation", min = 0, max = 359 },
+  { index = 613, name = "opticalflow_flip_x", type = "u8", section = "master", mode = "lookup", offset = 4, field = "flip_x", table = 0 },
+]

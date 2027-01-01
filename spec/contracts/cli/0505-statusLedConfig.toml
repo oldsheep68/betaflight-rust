@@ -1,0 +1,6 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 505
+pg = "statusLedConfig"
+values = [
+  { index = 605, name = "led_inversion", type = "u8", section = "hardware", mode = "direct", offset = 3, field = "inversion", min = 0, max = 7 },
+]

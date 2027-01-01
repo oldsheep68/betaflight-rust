@@ -1,0 +1,15 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 20
+pg = "mixerConfig"
+values = [
+  { index = 168, name = "yaw_motors_reversed", type = "i8", section = "master", mode = "lookup", offset = 1, field = "yaw_motors_reversed", table = 0 },
+  { index = 169, name = "mixer_type", type = "u8", section = "master", mode = "lookup", offset = 5, field = "mixer_type", table = 63 },
+  { index = 170, name = "crashflip_motor_percent", type = "u8", section = "master", mode = "direct", offset = 2, field = "crashflip_motor_percent", min = 0, max = 100 },
+  { index = 171, name = "crashflip_rate", type = "u8", section = "master", mode = "direct", offset = 3, field = "crashflip_rate", min = 0, max = 250 },
+  { index = 172, name = "crashflip_auto_rearm", type = "i8", section = "master", mode = "lookup", offset = 4, field = "crashflip_auto_rearm", table = 0 },
+  { index = 173, name = "rpm_limit", type = "i8", section = "master", mode = "lookup", offset = 6, field = "rpm_limit", table = 0 },
+  { index = 174, name = "rpm_limit_p", type = "u16", section = "master", mode = "direct", offset = 8, field = "rpm_limit_p", min = 0, max = 100 },
+  { index = 175, name = "rpm_limit_i", type = "u16", section = "master", mode = "direct", offset = 10, field = "rpm_limit_i", min = 0, max = 1000 },
+  { index = 176, name = "rpm_limit_d", type = "u16", section = "master", mode = "direct", offset = 12, field = "rpm_limit_d", min = 0, max = 100 },
+  { index = 177, name = "rpm_limit_value", type = "u16", section = "master", mode = "direct", offset = 14, field = "rpm_limit_value", min = 1, max = 65535 },
+]

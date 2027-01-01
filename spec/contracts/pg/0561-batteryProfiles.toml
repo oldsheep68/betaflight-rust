@@ -1,0 +1,21 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "batteryProfiles"
+pgn = 561
+version = 1
+registry_order = 18
+c_type = "batteryProfile_t"
+length = 3
+element_size = 22
+total_size = 66
+reset = "function"
+reset_fn = "pgResetFn_batteryProfiles"
+fields = [
+  { offset = 0, name = "vbatmaxcellvoltage", type = "u16" },
+  { offset = 2, name = "vbatmincellvoltage", type = "u16" },
+  { offset = 4, name = "vbatwarningcellvoltage", type = "u16" },
+  { offset = 6, name = "vbatfullcellvoltage", type = "u16" },
+  { offset = 8, name = "batteryCapacity", type = "u16" },
+  { offset = 10, name = "forceBatteryCellCount", type = "u8" },
+  { offset = 11, name = "consumptionWarningPercentage", type = "u8" },
+  { offset = 12, name = "profileName", type = "u8", dim = [9] },
+]

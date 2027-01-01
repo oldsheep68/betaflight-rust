@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "vcdProfile"
+pgn = 514
+version = 0
+registry_order = 53
+c_type = "vcdProfile_t"
+length = 1
+element_size = 3
+total_size = 3
+reset = "function"
+reset_fn = "pgResetFn_vcdProfile"
+fields = [
+  { offset = 0, name = "video_system", type = "u8" },
+  { offset = 1, name = "h_offset", type = "i8" },
+  { offset = 2, name = "v_offset", type = "i8" },
+]

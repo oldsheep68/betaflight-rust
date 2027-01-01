@@ -1,0 +1,17 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "usbDevConfig"
+pgn = 531
+version = 0
+registry_order = 1
+c_type = "usbDev_t"
+length = 1
+element_size = 4
+total_size = 4
+reset = "template"
+reset_bytes = "00000100"
+fields = [
+  { offset = 0, name = "type", type = "u8" },
+  { offset = 1, name = "mscButtonPin", type = "u8" },
+  { offset = 2, name = "mscButtonUsePullup", type = "u8" },
+  { offset = 3, name = "detectPin", type = "u8" },
+]

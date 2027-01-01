@@ -1,0 +1,14 @@
+{
+  "bytes": 1000000,
+  "date": "2026-12-29T08:05:26.829524+00:00",
+  "device": "/dev/ttyACM0",
+  "errors": 0,
+  "manufacturer": "Betaflight",
+  "pid": 22336,
+  "product": "Betaflight (JHEF405PRO)",
+  "received": 1000000,
+  "seconds": 13.195965527003864,
+  "seed": 1,
+  "sent": 1000000,
+  "vid": 1155
+}

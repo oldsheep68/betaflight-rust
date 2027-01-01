@@ -1,0 +1,20 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 6
+pg = "motorConfig"
+values = [
+  { index = 107, name = "max_throttle", type = "u16", section = "master", mode = "direct", offset = 30, field = "maxthrottle", min = 750, max = 2250 },
+  { index = 108, name = "min_command", type = "u16", section = "master", mode = "direct", offset = 32, field = "mincommand", min = 750, max = 2250 },
+  { index = 109, name = "motor_kv", type = "u16", section = "hardware", mode = "direct", offset = 34, field = "kv", min = 1, max = 40000 },
+  { index = 110, name = "motor_idle", type = "u16", section = "master", mode = "direct", offset = 28, field = "motorIdle", min = 0, max = 2000 },
+  { index = 111, name = "dshot_burst", type = "u8", section = "hardware", mode = "lookup", offset = 5, field = "dev.useBurstDshot", table = 56 },
+  { index = 112, name = "dshot_bidir", type = "u8", section = "master", mode = "lookup", offset = 6, field = "dev.useDshotTelemetry", table = 0 },
+  { index = 113, name = "dshot_edt", type = "u8", section = "master", mode = "lookup", offset = 7, field = "dev.useDshotEdt", table = 26 },
+  { index = 114, name = "dshot_bitbang", type = "u8", section = "hardware", mode = "lookup", offset = 17, field = "dev.useDshotBitbang", table = 56 },
+  { index = 115, name = "dshot_bitbang_timer", type = "u8", section = "hardware", mode = "lookup", offset = 18, field = "dev.useDshotBitbangedTimer", table = 58 },
+  { index = 116, name = "use_unsynced_pwm", type = "u8", section = "master", mode = "lookup", offset = 4, field = "dev.useContinuousUpdate", table = 0 },
+  { index = 117, name = "motor_pwm_protocol", type = "u8", section = "master", mode = "lookup", offset = 2, field = "dev.motorProtocol", table = 25 },
+  { index = 118, name = "motor_pwm_rate", type = "u16", section = "master", mode = "direct", offset = 0, field = "dev.motorPwmRate", min = 200, max = 32000 },
+  { index = 119, name = "motor_pwm_inversion", type = "u8", section = "master", mode = "lookup", offset = 3, field = "dev.motorInversion", table = 0 },
+  { index = 120, name = "motor_poles", type = "u8", section = "master", mode = "direct", offset = 36, field = "motorPoleCount", min = 4, max = 255 },
+  { index = 121, name = "motor_output_reordering", type = "u8", section = "master", mode = "array", offset = 19, field = "dev.motorOutputReordering", length = 8 },
+]

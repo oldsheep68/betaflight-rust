@@ -1,0 +1,13 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 18
+pg = "systemConfig"
+values = [
+  { index = 561, name = "system_hse_mhz", type = "u8", section = "hardware", mode = "direct", offset = 13, field = "hseMhz", min = 0, max = 30 },
+  { index = 562, name = "task_statistics", type = "i8", section = "master", mode = "lookup", offset = 3, field = "task_statistics", table = 0 },
+  { index = 563, name = "debug_mode", type = "u8", section = "master", mode = "lookup", offset = 2, field = "debug_mode", table = 24 },
+  { index = 564, name = "rate_6pos_switch", type = "u8", section = "master", mode = "lookup", offset = 4, field = "rateProfile6PosSwitch", table = 0 },
+  { index = 565, name = "cpu_overclock", type = "u8", section = "master", mode = "lookup", offset = 5, field = "cpu_overclock", table = 40 },
+  { index = 566, name = "pwr_on_arm_grace", type = "u8", section = "master", mode = "direct", offset = 6, field = "powerOnArmingGraceTime", min = 0, max = 30 },
+  { index = 567, name = "enable_stick_arming", type = "u8", section = "master", mode = "lookup", offset = 15, field = "enableStickArming", table = 0 },
+  { index = 568, name = "enable_stick_profile_switch", type = "u8", section = "master", mode = "lookup", offset = 20, field = "enableStickProfileSwitch", table = 0 },
+]

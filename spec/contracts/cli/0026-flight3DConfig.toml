@@ -1,0 +1,12 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 26
+pg = "flight3DConfig"
+values = [
+  { index = 178, name = "3d_deadband_low", type = "u16", section = "master", mode = "direct", offset = 0, field = "deadband3d_low", min = 750, max = 1500 },
+  { index = 179, name = "3d_deadband_high", type = "u16", section = "master", mode = "direct", offset = 2, field = "deadband3d_high", min = 1500, max = 2250 },
+  { index = 180, name = "3d_neutral", type = "u16", section = "master", mode = "direct", offset = 4, field = "neutral3d", min = 750, max = 2250 },
+  { index = 181, name = "3d_deadband_throttle", type = "u16", section = "master", mode = "direct", offset = 6, field = "deadband3d_throttle", min = 1, max = 100 },
+  { index = 182, name = "3d_limit_low", type = "u16", section = "master", mode = "direct", offset = 8, field = "limit3d_low", min = 750, max = 1500 },
+  { index = 183, name = "3d_limit_high", type = "u16", section = "master", mode = "direct", offset = 10, field = "limit3d_high", min = 1500, max = 2250 },
+  { index = 184, name = "3d_switched_mode", type = "u8", section = "master", mode = "lookup", offset = 12, field = "switched_mode3d", table = 0 },
+]

@@ -1,0 +1,7 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 47
+pg = "pilotConfig"
+values = [
+  { index = 667, name = "craft_name", type = "u8", section = "master", mode = "string", offset = 0, field = "craftName", min_len = 1, max_len = 16, flags = 0 },
+  { index = 668, name = "pilot_name", type = "u8", section = "master", mode = "string", offset = 17, field = "pilotName", min_len = 1, max_len = 16, flags = 0 },
+]

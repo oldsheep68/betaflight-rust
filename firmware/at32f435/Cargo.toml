@@ -1,0 +1,22 @@
+[package]
+name = "fw-at32f435"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Board DAKEFPVF435 statt JHEF435
+dakefpvf435 = []
+
+[dependencies]
+bf-hal-api.workspace = true
+bf-hal-at32 = { workspace = true, features = ["at32f435"] }
+at32f4xx-pac = { workspace = true, features = ["at32f435", "rt"] }
+cortex-m = { workspace = true, features = ["critical-section-single-core"] }
+cortex-m-rt = { workspace = true, features = ["set-sp", "set-vtor"] }
+
+[[bin]]
+name = "fw-at32f435"
+test = false
+bench = false

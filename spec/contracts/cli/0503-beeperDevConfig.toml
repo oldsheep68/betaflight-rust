@@ -1,0 +1,8 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 503
+pg = "beeperDevConfig"
+values = [
+  { index = 164, name = "beeper_inversion", type = "u8", section = "hardware", mode = "lookup", offset = 1, field = "isInverted", table = 0 },
+  { index = 165, name = "beeper_od", type = "u8", section = "hardware", mode = "lookup", offset = 2, field = "isOpenDrain", table = 0 },
+  { index = 166, name = "beeper_frequency", type = "i16", section = "hardware", mode = "direct", offset = 4, field = "frequency", min = 0, max = 16000 },
+]

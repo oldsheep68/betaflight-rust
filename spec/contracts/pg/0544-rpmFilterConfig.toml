@@ -1,0 +1,19 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "rpmFilterConfig"
+pgn = 544
+version = 6
+registry_order = 62
+c_type = "rpmFilterConfig_t"
+length = 1
+element_size = 12
+total_size = 12
+reset = "template"
+reset_bytes = "0364646464003200f4019600"
+fields = [
+  { offset = 0, name = "rpm_filter_harmonics", type = "u8" },
+  { offset = 1, name = "rpm_filter_weights", type = "u8", dim = [3] },
+  { offset = 4, name = "rpm_filter_min_hz", type = "u8" },
+  { offset = 6, name = "rpm_filter_fade_range_hz", type = "u16" },
+  { offset = 8, name = "rpm_filter_q", type = "u16" },
+  { offset = 10, name = "rpm_filter_lpf_hz", type = "u16" },
+]

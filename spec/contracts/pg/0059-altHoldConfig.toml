@@ -1,0 +1,15 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "altHoldConfig"
+pgn = 59
+version = 4
+registry_order = 46
+c_type = "altHoldConfig_t"
+length = 1
+element_size = 2
+total_size = 2
+reset = "template"
+reset_bytes = "3214"
+fields = [
+  { offset = 0, name = "climbRate", type = "u8" },
+  { offset = 1, name = "deadband", type = "u8" },
+]

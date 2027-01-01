@@ -1,0 +1,14 @@
+{
+  "bytes": 1000000,
+  "date": "2026-12-30T10:36:21.661356+00:00",
+  "device": "/dev/ttyACM0",
+  "errors": 0,
+  "manufacturer": "Betaflight",
+  "pid": 22336,
+  "product": "Betaflight (BETAFPVG473)",
+  "received": 1000000,
+  "seconds": 13.085861883009784,
+  "seed": 3,
+  "sent": 1000000,
+  "vid": 1155
+}

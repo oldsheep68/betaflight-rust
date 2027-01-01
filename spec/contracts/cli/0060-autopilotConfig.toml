@@ -1,0 +1,26 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 60
+pg = "autopilotConfig"
+values = [
+  { index = 674, name = "ap_landing_altitude_m", type = "u8", section = "master", mode = "direct", offset = 0, field = "landingAltitudeM", min = 5, max = 200 },
+  { index = 675, name = "ap_hover_throttle", type = "u16", section = "master", mode = "direct", offset = 2, field = "hoverThrottle", min = 0, max = 1700 },
+  { index = 676, name = "ap_throttle_min", type = "u16", section = "master", mode = "direct", offset = 4, field = "throttleMin", min = 1050, max = 1400 },
+  { index = 677, name = "ap_throttle_max", type = "u16", section = "master", mode = "direct", offset = 6, field = "throttleMax", min = 1400, max = 2000 },
+  { index = 678, name = "ap_altitude_p", type = "u8", section = "master", mode = "direct", offset = 8, field = "altitudeP", min = 0, max = 200 },
+  { index = 679, name = "ap_altitude_i", type = "u8", section = "master", mode = "direct", offset = 9, field = "altitudeI", min = 0, max = 200 },
+  { index = 680, name = "ap_altitude_d", type = "u8", section = "master", mode = "direct", offset = 10, field = "altitudeD", min = 0, max = 200 },
+  { index = 681, name = "ap_altitude_a", type = "u8", section = "master", mode = "direct", offset = 11, field = "altitudeA", min = 0, max = 200 },
+  { index = 682, name = "ap_altitude_f", type = "u8", section = "master", mode = "direct", offset = 12, field = "altitudeF", min = 0, max = 200 },
+  { index = 683, name = "ap_position_p", type = "u8", section = "master", mode = "direct", offset = 13, field = "positionP", min = 0, max = 200 },
+  { index = 684, name = "ap_position_i", type = "u8", section = "master", mode = "direct", offset = 14, field = "positionI", min = 0, max = 200 },
+  { index = 685, name = "ap_position_d", type = "u8", section = "master", mode = "direct", offset = 15, field = "positionD", min = 0, max = 200 },
+  { index = 686, name = "ap_position_a", type = "u8", section = "master", mode = "direct", offset = 16, field = "positionA", min = 0, max = 200 },
+  { index = 687, name = "ap_position_f", type = "u8", section = "master", mode = "direct", offset = 17, field = "positionF", min = 0, max = 200 },
+  { index = 688, name = "ap_position_cutoff", type = "u8", section = "master", mode = "direct", offset = 18, field = "positionCutoff", min = 10, max = 50 },
+  { index = 689, name = "ap_stop_threshold", type = "u8", section = "master", mode = "direct", offset = 19, field = "stopThreshold", min = 5, max = 50 },
+  { index = 690, name = "ap_max_angle", type = "u8", section = "master", mode = "direct", offset = 20, field = "maxAngle", min = 10, max = 70 },
+  { index = 691, name = "ap_max_yaw_rate", type = "u8", section = "master", mode = "direct", offset = 48, field = "maxYawRate", min = 10, max = 250 },
+  { index = 692, name = "ap_yaw_p", type = "u8", section = "master", mode = "direct", offset = 47, field = "yawP", min = 0, max = 200 },
+  { index = 693, name = "ap_velocity_drag_coeff", type = "u8", section = "master", mode = "direct", offset = 21, field = "velocityDragCoeff", min = 0, max = 100 },
+  { index = 694, name = "ap_max_velocity", type = "u16", section = "master", mode = "direct", offset = 22, field = "maxVelocity", min = 100, max = 5000 },
+]

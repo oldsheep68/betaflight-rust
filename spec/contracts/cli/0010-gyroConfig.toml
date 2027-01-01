@@ -1,0 +1,26 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 10
+pg = "gyroConfig"
+values = [
+  { index = 0, name = "gyro_hardware_lpf", type = "u8", section = "master", mode = "lookup", offset = 1, field = "gyro_hardware_lpf", table = 20 },
+  { index = 1, name = "gyro_lpf1_type", type = "u8", section = "master", mode = "lookup", offset = 19, field = "gyro_lpf1_type", table = 27 },
+  { index = 2, name = "gyro_lpf1_static_hz", type = "u16", section = "master", mode = "direct", offset = 4, field = "gyro_lpf1_static_hz", min = 0, max = 1000 },
+  { index = 3, name = "gyro_lpf2_type", type = "u8", section = "master", mode = "lookup", offset = 20, field = "gyro_lpf2_type", table = 27 },
+  { index = 4, name = "gyro_lpf2_static_hz", type = "u16", section = "master", mode = "direct", offset = 6, field = "gyro_lpf2_static_hz", min = 0, max = 1000 },
+  { index = 5, name = "gyro_notch1_hz", type = "u16", section = "master", mode = "direct", offset = 8, field = "gyro_soft_notch_hz_1", min = 0, max = 1000 },
+  { index = 6, name = "gyro_notch1_cutoff", type = "u16", section = "master", mode = "direct", offset = 10, field = "gyro_soft_notch_cutoff_1", min = 0, max = 1000 },
+  { index = 7, name = "gyro_notch2_hz", type = "u16", section = "master", mode = "direct", offset = 12, field = "gyro_soft_notch_hz_2", min = 0, max = 1000 },
+  { index = 8, name = "gyro_notch2_cutoff", type = "u16", section = "master", mode = "direct", offset = 14, field = "gyro_soft_notch_cutoff_2", min = 0, max = 1000 },
+  { index = 9, name = "gyro_calib_duration", type = "u16", section = "master", mode = "direct", offset = 24, field = "gyroCalibrationDuration", min = 50, max = 3000 },
+  { index = 10, name = "gyro_calib_noise_limit", type = "u8", section = "master", mode = "direct", offset = 0, field = "gyroMovementCalibrationThreshold", min = 0, max = 200 },
+  { index = 11, name = "gyro_offset_yaw", type = "i16", section = "master", mode = "direct", offset = 16, field = "gyro_offset_yaw", min = -1000, max = 1000 },
+  { index = 12, name = "gyro_overflow_detect", type = "u8", section = "master", mode = "lookup", offset = 18, field = "checkOverflow", table = 38 },
+  { index = 13, name = "yaw_spin_recovery", type = "u8", section = "master", mode = "lookup", offset = 21, field = "yaw_spin_recovery", table = 56 },
+  { index = 14, name = "yaw_spin_threshold", type = "u16", section = "master", mode = "direct", offset = 22, field = "yaw_spin_threshold", min = 500, max = 1950 },
+  { index = 19, name = "gyro_lpf1_dyn_min_hz", type = "u16", section = "master", mode = "direct", offset = 26, field = "gyro_lpf1_dyn_min_hz", min = 0, max = 1000 },
+  { index = 20, name = "gyro_lpf1_dyn_max_hz", type = "u16", section = "master", mode = "direct", offset = 28, field = "gyro_lpf1_dyn_max_hz", min = 0, max = 1000 },
+  { index = 21, name = "gyro_lpf1_dyn_expo", type = "u8", section = "master", mode = "direct", offset = 32, field = "gyro_lpf1_dyn_expo", min = 0, max = 10 },
+  { index = 22, name = "gyro_filter_debug_axis", type = "u8", section = "master", mode = "lookup", offset = 30, field = "gyro_filter_debug_axis", table = 54 },
+  { index = 356, name = "simplified_gyro_filter", type = "u8", section = "master", mode = "lookup", offset = 33, field = "simplified_gyro_filter", table = 0 },
+  { index = 357, name = "simplified_gyro_filter_multiplier", type = "u8", section = "master", mode = "direct", offset = 34, field = "simplified_gyro_filter_multiplier", min = 10, max = 200 },
+]

@@ -1,0 +1,13 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "modeActivationConfig"
+pgn = 553
+version = 0
+registry_order = 74
+c_type = "modeActivationConfig_t"
+length = 1
+element_size = 64
+total_size = 64
+reset = "zero"
+fields = [
+  { offset = 0, name = "box_user_names", type = "u8", dim = [4, 16] },
+]

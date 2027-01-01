@@ -1,0 +1,13 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "gimbalConfig"
+pgn = 3
+version = 0
+registry_order = 83
+c_type = "gimbalConfig_t"
+length = 1
+element_size = 1
+total_size = 1
+reset = "zero"
+fields = [
+  { offset = 0, name = "mode", type = "u8" },
+]

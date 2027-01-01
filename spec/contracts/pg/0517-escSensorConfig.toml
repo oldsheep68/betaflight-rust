@@ -1,0 +1,16 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "escSensorConfig"
+pgn = 517
+version = 0
+registry_order = 23
+c_type = "escSensorConfig_t"
+length = 1
+element_size = 6
+total_size = 6
+reset = "template"
+reset_bytes = "00000000ff00"
+fields = [
+  { offset = 0, name = "halfDuplex", type = "u8" },
+  { offset = 2, name = "offset", type = "u16" },
+  { offset = 4, name = "esc_sensor_uart", type = "i8" },
+]

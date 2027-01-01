@@ -1,0 +1,25 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 12
+pg = "controlRateProfiles"
+values = [
+  { index = 190, name = "rateprofile_name", type = "u8", section = "rateprofile", mode = "string", offset = 20, field = "profileName", min_len = 1, max_len = 8, flags = 0 },
+  { index = 191, name = "thr_mid", type = "u8", section = "rateprofile", mode = "direct", offset = 0, field = "thrMid8", min = 0, max = 100 },
+  { index = 192, name = "thr_expo", type = "u8", section = "rateprofile", mode = "direct", offset = 1, field = "thrExpo8", min = 0, max = 100 },
+  { index = 193, name = "thr_hover", type = "u8", section = "rateprofile", mode = "direct", offset = 30, field = "thrHover8", min = 0, max = 100 },
+  { index = 194, name = "rates_type", type = "u8", section = "rateprofile", mode = "lookup", offset = 2, field = "rates_type", table = 39 },
+  { index = 195, name = "quickrates_rc_expo", type = "u8", section = "rateprofile", mode = "lookup", offset = 29, field = "quickRatesRcExpo", table = 0 },
+  { index = 196, name = "roll_rc_rate", type = "u8", section = "rateprofile", mode = "direct", offset = 3, field = "rcRates", min = 1, max = 255 },
+  { index = 197, name = "pitch_rc_rate", type = "u8", section = "rateprofile", mode = "direct", offset = 4, field = "", min = 1, max = 255 },
+  { index = 198, name = "yaw_rc_rate", type = "u8", section = "rateprofile", mode = "direct", offset = 5, field = "", min = 1, max = 255 },
+  { index = 199, name = "roll_expo", type = "u8", section = "rateprofile", mode = "direct", offset = 6, field = "rcExpo", min = 0, max = 100 },
+  { index = 200, name = "pitch_expo", type = "u8", section = "rateprofile", mode = "direct", offset = 7, field = "", min = 0, max = 100 },
+  { index = 201, name = "yaw_expo", type = "u8", section = "rateprofile", mode = "direct", offset = 8, field = "", min = 0, max = 100 },
+  { index = 202, name = "roll_srate", type = "u8", section = "rateprofile", mode = "direct", offset = 9, field = "rates", min = 0, max = 255 },
+  { index = 203, name = "pitch_srate", type = "u8", section = "rateprofile", mode = "direct", offset = 10, field = "", min = 0, max = 255 },
+  { index = 204, name = "yaw_srate", type = "u8", section = "rateprofile", mode = "direct", offset = 11, field = "", min = 0, max = 255 },
+  { index = 205, name = "throttle_limit_type", type = "u8", section = "rateprofile", mode = "lookup", offset = 12, field = "throttle_limit_type", table = 42 },
+  { index = 206, name = "throttle_limit_percent", type = "u8", section = "rateprofile", mode = "direct", offset = 13, field = "throttle_limit_percent", min = 25, max = 100 },
+  { index = 207, name = "roll_rate_limit", type = "u16", section = "rateprofile", mode = "direct", offset = 14, field = "rate_limit", min = 200, max = 1998 },
+  { index = 208, name = "pitch_rate_limit", type = "u16", section = "rateprofile", mode = "direct", offset = 16, field = "", min = 200, max = 1998 },
+  { index = 209, name = "yaw_rate_limit", type = "u16", section = "rateprofile", mode = "direct", offset = 18, field = "", min = 200, max = 1998 },
+]

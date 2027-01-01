@@ -1,0 +1,42 @@
+# Anforderungen ab M2. Sie wandern nach requirements.toml, sobald der Meilenstein ausgearbeitet wird,
+# damit speccheck.py dann zugehörige Tests verlangt.
+[[req]]
+id = "REQ-PID-002"
+milestone = "M2"
+text = "Regelzyklus auf F405 mit pid_process_denom des Boards: CPU-Last höchstens 10 Prozentpunkte über dem C-Original."
+verify = ["hil"]
+[[req]]
+id = "REQ-MOT-001"
+milestone = "M2"
+text = "DShot150/300/600: Bitzeiten und Tastverhältnis innerhalb von 5 % des C-Originals, Prüfsumme in 100 % der Rahmen richtig."
+verify = ["hil"]
+[[req]]
+id = "REQ-MSP-010"
+milestone = "M3"
+text = "Alle 172 implementierten MSP-Nachrichten antworten bei gleicher Konfiguration bytegleich."
+verify = ["host", "hil"]
+[[req]]
+id = "REQ-BBX-001"
+milestone = "M3"
+text = "Blackbox-Dateien lassen sich mit den unveränderten blackbox-tools fehlerfrei dekodieren."
+verify = ["host"]
+[[req]]
+id = "REQ-IMG-001"
+milestone = "M4"
+text = "Je MCU entsteht dasselbe Abbildformat wie im Original: hex, EXST mit MD5 (H730, H750), UF2 (RP2350), ESP-Abbild."
+verify = ["host"]
+[[req]]
+id = "REQ-BRD-001"
+milestone = "M4"
+text = "Alle Board-Definitionen mit unterstützter MCU bauen fehlerfrei; bei F411 und F722 mit den Standardoptionen des Boards."
+verify = ["host"]
+[[req]]
+id = "REQ-MOT-004"
+milestone = "M2"
+text = "Bei Panic, Fault, Watchdog und Verbindungsverlust fallen die gemessenen Motorsignale am Board in den Ruhezustand, Frist wie im C-Original."
+verify = ["hil"]
+[[req]]
+id = "REQ-RX-003"
+milestone = "M3"
+text = "Jeti EX Bus und MAVLink als Empfänger, CRSF-Baudaushandlung und Telemetrie auf der Empfängerleitung verhalten sich wie im C-Original."
+verify = ["host", "hil"]

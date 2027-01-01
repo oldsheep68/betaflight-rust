@@ -1,0 +1,18 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "imuConfig"
+pgn = 22
+version = 3
+registry_order = 78
+c_type = "imuConfig_t"
+length = 1
+element_size = 8
+total_size = 8
+reset = "template"
+reset_bytes = "c409000019020000"
+fields = [
+  { offset = 0, name = "imu_dcm_kp", type = "u16" },
+  { offset = 2, name = "imu_dcm_ki", type = "u16" },
+  { offset = 4, name = "small_angle", type = "u8" },
+  { offset = 5, name = "imu_process_denom", type = "u8" },
+  { offset = 6, name = "mag_declination", type = "i16" },
+]

@@ -1,0 +1,24 @@
+# Automatisch erzeugt aus der C-ELF (STM32F405). Nicht von Hand ändern.
+name = "gpsRescueConfig"
+pgn = 55
+version = 8
+registry_order = 49
+c_type = "gpsRescueConfig_t"
+length = 1
+element_size = 20
+total_size = 20
+reset = "template"
+reset_bytes = "0f0000000a00ee021e00ee021400960002080000"
+fields = [
+  { offset = 0, name = "minStartDistM", type = "u16" },
+  { offset = 2, name = "altitudeMode", type = "u8" },
+  { offset = 4, name = "initialClimbM", type = "u16" },
+  { offset = 6, name = "ascendRate", type = "u16" },
+  { offset = 8, name = "returnAltitudeM", type = "u16" },
+  { offset = 10, name = "groundSpeedCmS", type = "u16" },
+  { offset = 12, name = "descentDistanceM", type = "u16" },
+  { offset = 14, name = "descendRate", type = "u16" },
+  { offset = 16, name = "sanityChecks", type = "u8" },
+  { offset = 17, name = "minSats", type = "u8" },
+  { offset = 18, name = "allowArmingWithoutFix", type = "u8" },
+]

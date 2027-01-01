@@ -1,0 +1,9 @@
+# Automatisch erzeugt. index = Position in 'get'/'dump'.
+pgn = 510
+pg = "adcConfig"
+values = [
+  { index = 80, name = "adc_device", type = "i8", section = "hardware", mode = "direct", offset = 12, field = "device", min = 0, max = 3 },
+  { index = 81, name = "adc_vrefint_calibration", type = "u16", section = "master", mode = "direct", offset = 14, field = "vrefIntCalibration", min = 0, max = 2000 },
+  { index = 82, name = "adc_tempsensor_calibration30", type = "u16", section = "master", mode = "direct", offset = 16, field = "tempSensorCalibration1", min = 0, max = 2000 },
+  { index = 83, name = "adc_tempsensor_calibration110", type = "u16", section = "master", mode = "direct", offset = 18, field = "tempSensorCalibration2", min = 0, max = 2000 },
+]
