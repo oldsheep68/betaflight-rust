@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! T-862: SUMD gegen den C-Code, Byte für Byte.
 
 use bf_common::crc::crc16_ccitt_update;

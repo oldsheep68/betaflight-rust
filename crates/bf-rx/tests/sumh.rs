@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! T-862: SUMH gegen den C-Code, Byte für Byte.
 
 use bf_oracle_fc::flight::{test_config, CReceiver};

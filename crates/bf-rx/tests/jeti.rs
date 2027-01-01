@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! T-1325: Jeti EX Bus gegen den C-Code, Byte für Byte.
 //!
 //! Die C-Seite nutzt `Fc::full`, weil die Basis-Bibliothek (`Fc::new`) ohne

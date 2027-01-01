@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 use bf_cli::dma::print_dma;
 use bf_cli::dma_cmd::cmd_dma;
 use bf_cli::print::Out;

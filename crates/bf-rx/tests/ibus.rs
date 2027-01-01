@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! T-860: IBUS (FlySky, IA6B und IA6) gegen den C-Code, Byte für Byte.
 
 use bf_config::gen_pg::RxConfig;

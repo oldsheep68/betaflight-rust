@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Knüppelwerte aus den Empfängerkanälen, `src/main/fc/rc.c`.
 
 use bf_common::maths::fapply_deadband;

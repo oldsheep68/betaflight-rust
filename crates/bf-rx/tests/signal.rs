@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! T-895: Signalverlust, Schalter und Failsafe-Ersatzwerte gegen den C-Code, bitgleich.
 
 use bf_config::gen_pg::{
